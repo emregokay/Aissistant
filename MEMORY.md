@@ -53,7 +53,7 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   limit 20/min/IP; 5 wrong passwords lock the account. DR1 partial (per-IP only), DR2 open.
 - Next: domain modules (sync, planning,
   tasks, course, workouts, nutrition, notes) → mobile scaffold (needs Flutter SDK here; iOS
-  builds need owner's Mac) → deploy (after D1/D2).
+  builds need owner's Mac) → deploy (after D2).
 
 ## Environment facts
 - Cloud container, ephemeral: anything not pushed is lost. Push after every task once a
@@ -61,7 +61,7 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 - Node 26 at `/opt/node26/bin` (prepend to PATH; system node is 22). Docker daemon is not
   started by default: `nohup dockerd >/tmp/dockerd.log 2>&1 &` (root). Both are lost with
   the container; reinstall: nodejs.org/dist tarball.
-- `.claude/agents/` loads only when a session starts inside `/home/user/planlayici`; this
+- `.claude/agents/` loads only when a session starts inside `/home/user/aissistant`; this
   session started in `/home/user`, so spawn general-purpose with an explicit `model`.
 - Never `git commit -a` or `git switch` while a subagent is writing: either one changes its
   working tree. Snapshot WIP with `git stash create` + push of that ref, or just wait. (1b306dc pushed
