@@ -30,8 +30,9 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 
 ## State
 - Remote: GitHub `emregokay/aissistant` (private), branch `main`, pushed 2026-12-12.
-  Push after every task. The session expects the checkout at `/home/user/aissistant`:
-  move `/home/user/planlayici` there once no agent is writing (then register_repo_root).
+  Push after every task. Checkout: `/home/user/aissistant` (`/home/user/planlayici` is a
+  symlink to it). Remote branch `wip/auth` is stale; the git proxy refuses deletes — the
+  owner can delete it on GitHub.
 - 2026-12-12 Interview confirmed; plan approved. `ai-context/` generated for `backend/` (75
   docs) and `mobile/` (58 docs) with `altek-context/tool/assemble.py`; answers in
   `docs/kit-answers.json` (re-run with `--force` to regenerate). 19 fill comments written by
