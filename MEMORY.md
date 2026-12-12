@@ -18,13 +18,20 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   `altek-context` kit (`altek-context/`, v3.12.0): backend template = TypeScript, NestJS 12
   on Fastify 5, Prisma, PostgreSQL, Redis. Kit private folders (fleet/, knowledge/) are
   excluded by `git archive`; never copy them in.
+- 2026-12-12 — Auth (owner, replaces Sign in with Apple): single user, username + password
+  (`POST /auth/login`, owner seeded by `bootstrap:owner` from env). Dev-only `X-Api-Key`
+  (`DEV_API_KEY`) logs in as the owner for simulator testing; env refuses it in production.
+  Mobile dev flavor keeps the key in a gitignored config file.
 - 2026-12-12 — Token-saving mode and agent model policy live in `CLAUDE.md`.
 
 ## Open questions (waiting on owner)
-- D1 Remote git repo (container is ephemeral). D2 Deploy target/domain. D3 Deep-link domain
+D2 Deploy target/domain. D3 Deep-link domain
   (placeholder `planlayici.example.com`, deep links off). Tracked in backend MAINTENANCE_NOTES.
 
 ## State
+- Remote: GitHub `emregokay/aissistant` (private), branch `main`, pushed 2026-12-12.
+  Push after every task. The session expects the checkout at `/home/user/aissistant`:
+  move `/home/user/planlayici` there once no agent is writing (then register_repo_root).
 - 2026-12-12 Interview confirmed; plan approved. `ai-context/` generated for `backend/` (75
   docs) and `mobile/` (58 docs) with `altek-context/tool/assemble.py`; answers in
   `docs/kit-answers.json` (re-run with `--force` to regenerate). 19 fill comments written by
@@ -38,7 +45,8 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   unknown route → tr-TR NOT_FOUND envelope. Stand-ins DR1–DR4 in backend MAINTENANCE_NOTES.
   Start: `cd backend && docker compose -f compose.dev.yml up -d && npm run dev` (Node 26 PATH).
   Dev secrets: `backend/.env`, `backend/.dev-keys/` (both gitignored).
-- Next: commit scaffold → domain modules (identity w/ Sign in with Apple, sync, planning,
+- In progress: auth (opus subagent): login/refresh/sessions/me, dev API key, tests, docs.
+- Next: domain modules (sync, planning,
   tasks, course, workouts, nutrition, notes) → mobile scaffold (needs Flutter SDK here; iOS
   builds need owner's Mac) → deploy (after D1/D2).
 
