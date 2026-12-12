@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "kit": "altek-context",
+  "kitVersion": "3.12.0",
+  "generatedAt": "2026-12-12",
+  "upgradedAt": null,
+  "adaptedFrom": null,
+  "template": "backend",
+  "profile": null,
+  "family": "none",
+  "lane": null,
+  "uiKit": null,
+  "style": null,
+  "look": null,
+  "docLanguage": "en",
+  "conditions": {
+    "backend.arch_style": "modular-monolith",
+    "auth.enabled": true,
+    "auth.transport": "dual",
+    "auth.session_model": "jwt",
+    "auth.oauth": true,
+    "backend.external_clients": true,
+    "ops.ci": "gitlab",
+    "backend.framework": "nestjs"
+  }
+}

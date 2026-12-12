@@ -7,8 +7,8 @@
   "APP_DISPLAY_NAME": "Planlayıcı",
   "PACKAGE_NAME": "planlayici",
   "APP_ID": "com.altek.planlayici",
-  "API_BASE_URL": "http://localhost:3000",
-  "API_VERSION_PREFIX": "/api/v1",
+  "API_BASE_URL": "http://localhost:3000/api",
+  "API_VERSION_PREFIX": "/v1",
   "BRAND_COLOR": "#2E7D7A",
   "THEME_MODE": "both",
   "FLAVORS": "dev,prod",
@@ -19,7 +19,7 @@
   "RESOURCE_UPPER": "TASK",
   "RESOURCE_CLASS": "Task"
  },
- "router": "Planlayıcı monorepo — router.",
+ "router": "/tmp/claude-0/s/031123752681/scratchpad/gen/router.md",
  "packages": [
   {
    "dir": "backend",

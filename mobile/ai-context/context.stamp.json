@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kit": "altek-context",
+  "kitVersion": "3.12.0",
+  "generatedAt": "2026-12-12",
+  "upgradedAt": null,
+  "adaptedFrom": null,
+  "template": "mobile",
+  "profile": "enterprise",
+  "family": null,
+  "lane": null,
+  "uiKit": null,
+  "style": "cupertino-native",
+  "look": null,
+  "docLanguage": "en",
+  "conditions": {
+    "mobile.platform.ios": true,
+    "mobile.platform.android": true,
+    "mobile.state": "bloc",
+    "mobile.backend": "rest",
+    "auth.enabled": true,
+    "auth.oauth": true,
+    "auth.biometric": true,
+    "auth.sso": false,
+    "mobile.offline": "offline-first",
+    "mobile.local_db": "drift",
+    "mobile.deep_links": false,
+    "mobile.crash_reporter": "sentry",
+    "mobile.ci": "none",
+    "theme.dark": true
+  }
+}
