@@ -1,6 +1,6 @@
 # MEMORY — project state (keep ≤150 lines; prune, don't append forever)
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 ## Product
 Personal weekly planner for the owner (founder with partners + one remaining university
@@ -66,15 +66,31 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   (biometric, background sync, conflict review, icons, Android release signing). Mac run
   steps: mobile/ai-context/development/dev-workflow.md §2 (Android emulator: API_BASE_URL
   http://10.0.2.2:3000 in dev.local.json).
-- Simulator plan (2026-12-12): Remote Control is not in the owner's desktop settings, so the
-  owner opens a LOCAL Code session on the Mac on a clone of this repo and asks it to read
-  MEMORY.md, start the backend (Docker + Node 26 + backend/.env from .env.example, then
-  bootstrap:owner, seed) and run the app in the iOS simulator (dev flavor, key in
-  mobile/config/dev.local.json).
+- Mac local run (2026-12-13, local Code session on the owner's Mac): clone at
+  `~/development/aissistant`. Backend up (Docker compose, Node 26, migrations, owner, seed),
+  /health + /ready 200, `/api/v1/me` 200 with the dev key, 31 backend tests pass on the Mac.
+  Fixes found on first clone: `pino-pretty` was missing (dev logger uses it on a TTY) → added
+  as devDependency; `npx prisma generate` is a required first step (client gitignored);
+  `compose.dev.yml` host port now `${PG_HOST_PORT:-5432}` (tests read it too). Docs updated:
+  backend environments/dev.md, mobile dev-workflow.md §2. Owner username `emre`, password and
+  dev key only in `backend/.env` (gitignored); key also in `mobile/config/dev.local.json`.
+  App runs in the iOS simulator (dev flavor, dev key). Mobile fixes found there: pubspec lacked
+  `uses-material-design: true` (all Icons.* rendered as tofu); `SessionManagerImpl._set`
+  published Authenticated before enabling SyncEngine, so the first sync after start/sign-in
+  was dropped ("Duraklatıldı") → engine enabled first + regression test (46 tests pass).
+  Doc drift: dev-workflow names `tool/check_imports.dart`, which does not exist.
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Panel, Ders, Beslenme, Notlar) →
   read models if needed → deploy (after D2).
 
 ## Environment facts
+- Owner's Mac (local sessions): Xcode 27, simulators iOS 26/27 (used iPhone 18 Pro, iOS 27).
+  Node 26 from Homebrew (`/opt/homebrew/bin` is before the old v20 in `/usr/local/bin`).
+  Docker Desktop: `open -a Docker`. Port 5432 is taken by another project's container
+  (`shakerly-postgres`, auto-starts) → `PG_HOST_PORT=5433` in `backend/.env`, DATABASE_URL on
+  5433. Flutter: global git SDK `~/development/flutter`, fast-forwarded 3.47.8 → 3.47.9 on
+  `stable`; do NOT `flutter upgrade` (latest stable 3.50.3, pubspec pins 3.47.9). Run both
+  servers in Terminal panel tabs: backend `set -a && . ./.env && set +a && npm run dev`, app
+  `flutter run --flavor dev ... -d <sim id>`.
 - Cloud container, ephemeral: anything not pushed is lost. Push after every task once a
   remote exists.
 - Node 26 at `/opt/node26/bin` (prepend to PATH; system node is 22). Docker daemon is not
