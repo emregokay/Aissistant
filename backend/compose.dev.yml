@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: planlayici_dev
       POSTGRES_DB: planlayici
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${PG_HOST_PORT:-5432}:5432"   # PG_HOST_PORT in .env (compose reads it) when 5432 is taken
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:

@@ -39,8 +39,10 @@ mechanics are owned by [../operations/ci-cd-and-release.md](../operations/ci-cd-
 1. Install Flutter 3.47.9 (stable, from flutter.dev) and Xcode 26 with an iOS simulator runtime; for Android,
    Android Studio with an API 26+ emulator. Check with `flutter doctor`.
 2. Start the backend from the repo root: `cd backend && docker compose -f compose.dev.yml up -d`, then
-   `set -a && . ./.env && set +a && npm run dev` (Node 26; first run: `npm run bootstrap:owner` and `npm run seed`).
-   Health: `curl http://127.0.0.1:3000/health`.
+   `set -a && . ./.env && set +a && npm run dev` (Node 26; first run after a clone: `npm install`,
+   `npx prisma generate`, `npm run db:deploy`, `npm run bootstrap:owner`, `npm run seed` — full list in
+   `backend/ai-context/environments/dev.md`). Port 5432 taken by another project → `PG_HOST_PORT` in `.env`.
+   Health: `curl http://127.0.0.1:3000/health` and `/ready` (root paths; the API is under `/api/v1`).
 3. In `mobile/`: `cp config/dev.local.example.json config/dev.local.json` and paste the backend's `DEV_API_KEY`
    (the file is gitignored; with the key the dev flavor skips login, without it the login screen appears).
 4. `flutter pub get`, then `open -a Simulator` and

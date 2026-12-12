@@ -15,11 +15,14 @@ listed here, not accidental.
 ```bash
 cd backend
 docker compose -f compose.dev.yml up -d   # postgres + redis + mailpit (see ../operations/docker.md)
-cp .env.example .env                      # fill DATABASE_URL + JWT secrets at minimum
+cp .env.example .env                      # fill DATABASE_URL + secrets + key files (.dev-keys/, 0400); 5432 taken → PG_HOST_PORT
 npm install
-npx prisma migrate deploy
+set -a && . ./.env && set +a              # scripts read process.env; nothing loads .env for them
+npx prisma generate                       # src/generated/prisma is gitignored: first run after a clone
+npx prisma migrate deploy                 # = npm run db:deploy
 npm run bootstrap:owner                   # idempotent: the one user from OWNER_USERNAME / OWNER_PASSWORD
-npm run dev                               # SWC register, node --watch → http://localhost:3000
+npm run seed                              # exercise catalog + A/B/C program (idempotent)
+npm run dev                               # SWC register, node --watch → http://localhost:3000 (/health, /ready; API /api/v1)
 ```
 
 `npm run dev` runs the `api` role and `npm run dev:worker` the `worker` role, each with file-watch restart through `node --watch` and the SWC register, never `tsx` ([../architecture/nestjs-mapping.md](../architecture/nestjs-mapping.md)). Prod runs compiled `dist/` only.
