@@ -22,15 +22,22 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 
 ## Open questions (waiting on owner)
 - Remote git repo for persistence (container is ephemeral). → asked 2026-12-12.
-- Interview Summary (backend Q0–Q9 + mobile M0–M9) awaiting one confirmation. Proposed:
-  backend modular-monolith, JWT dual transport, Sign in with Apple, tr-TR single, CI gitlab;
-  mobile enterprise profile (for offline-first sync docs; SSO off), bloc, cupertino-native,
-  drift offline-first, rest `/api/v1`, sentry, flavors dev,prod. → asked 2026-12-12.
+- Plan approval (file list + INDEX drafts in `docs/drafts/`). → asked 2026-12-12.
+- Deep-link host unknown: token set to `planlayici.example.com`, deep links off for now.
 
 ## State
-- Repo initialised at `/home/user/planlayici` (local git, no remote yet).
-- Next: interview → Interview Summary → file list → INDEX draft → approval → generate
-  `ai-context/` → VALIDATION report → scaffold backend → run locally (Docker Postgres/Redis).
+- 2026-12-12 Interview Summary confirmed (backend modular-monolith, JWT dual, Apple sign-in,
+  tr-TR, CI gitlab; mobile enterprise profile, bloc, cupertino-native, drift offline-first,
+  rest /api/v1, sentry, flavors dev,prod, brand #2E7D7A).
+- Kit deltas: `mobile.ci=none` (kit offers no GitLab option for mobile; follow-up);
+  `mobile.deep_links=false` until a domain exists.
+- Dry run with `altek-context/tool/assemble.py` OK: backend 75 docs, mobile 58 docs,
+  19 GENERATOR/fill comments to write by hand (PROJECT_MAP, MAINTENANCE_NOTES,
+  architecture, session-variants, folder-structure, tr-TR error strings). Answers file:
+  `docs/drafts/answers.json`.
+- Next after approval: write fills → generate into repo → root router CLAUDE.md (keep
+  memory/token/model sections) + root `ai-context/contracts.md` → validate-generated.py →
+  delete `docs/drafts/` → scaffold backend → Docker Postgres/Redis → run locally.
 
 ## Environment facts
 - Cloud container, ephemeral: anything not pushed is lost. Push after every task once a
