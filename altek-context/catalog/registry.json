@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "workspaceRoot": "..",
+  "projects": [
+    { "key": "altek-erp", "number": "12", "family": "erp", "status": "in-build",
+      "packages": [
+        { "path": "altek-erp/altek-erp-frontend", "template": "frontend", "profile": "admin", "lane": "altek-ui", "uiKit": "v3.36.1", "look": "quiet-enterprise", "stack": "React 19, Vite" },
+        { "path": "altek-erp/altek-erp-backend", "template": "backend", "framework": "nestjs", "stack": "NestJS 11, Fastify, Prisma, PostgreSQL 16" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "c6f92e07" } },
+    { "key": "altekcs-platform", "number": "14", "family": "ops-platform", "status": "in-build",
+      "packages": [
+        { "path": "altekcs-platform/altekcs-panel", "template": "frontend", "profile": "admin", "lane": "altek-ui", "uiKit": "v3.28.0", "look": "control-room", "stack": "React 19, Vite" },
+        { "path": "altekcs-platform/altekcs-backend", "template": "backend", "framework": "nestjs", "stack": "NestJS 11, Fastify 5, Prisma 7, PostgreSQL 18" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "26d9d4b" } },
+    { "key": "altek-ec", "number": null, "family": "ecommerce", "status": "live",
+      "packages": [
+        { "path": "altek-ec/altek-ec-frontend", "template": "frontend", "profile": "ui", "lane": "hand-built", "look": "near-mono-retail", "stack": "CRA, React 18, plain JS" },
+        { "path": "altek-ec/altek-ec-admin", "template": "frontend", "profile": "admin", "lane": "hand-built", "look": "warm-console", "stack": "CRA, React 18, plain JS" },
+        { "path": "altek-ec/altek-ec-backend", "template": "backend", "framework": "express", "stack": "Express 4, Mongoose 8" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "37d4e05" } },
+    { "key": "altek-emp", "number": null, "family": "recruiting", "status": "live",
+      "packages": [
+        { "path": "altek-emp/altek-emp-frontend", "template": "frontend", "profile": "ui", "lane": "hand-built", "look": "civic-dense", "stack": "Next 15" },
+        { "path": "altek-emp/altek-emp-frontend", "context": "ai-context-admin", "template": "frontend", "profile": "admin", "lane": "hand-built", "look": "civic-dense", "stack": "Next 15, route group, not built" },
+        { "path": "altek-emp/altek-emp-backend", "template": "backend", "framework": "express", "stack": "Express 5, Prisma 6" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "6470fd3" } },
+    { "key": "altek-medtour", "number": "08", "family": "health-tourism", "status": "live",
+      "packages": [
+        { "path": "altek-medtour/altek-medtour-frontend", "template": "frontend", "profile": "ui", "lane": "hand-built", "look": "magazine-hospitality", "stack": "Next 16" },
+        { "path": "altek-medtour/altek-medtour-admin", "template": "frontend", "profile": "admin", "lane": "altek-ui", "uiKit": "v3.20.0", "look": "quiet-enterprise", "stack": "React 19, Vite 8" },
+        { "path": "altek-medtour/altek-medtour-backend", "template": "backend", "framework": "nestjs", "stack": "NestJS 11, Fastify 5, Prisma 7, PostgreSQL 16" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "3d82c69" } },
+    { "key": "altekcs-frontend", "number": null, "family": "corporate-site", "status": "live",
+      "packages": [
+        { "path": "altekcs-frontend", "template": "frontend", "profile": "ui", "lane": "hand-built", "look": "editorial-precision", "stack": "Next 16 static export" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "696ca4c" } },
+    { "key": "altek-ui", "number": null, "family": null, "status": "live",
+      "packages": [ { "path": "altek-ui", "template": "frontend", "profile": "admin", "lane": "altek-ui", "uiKit": "v3.37.0", "look": "quiet-enterprise", "stack": "The kit itself" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "023a930" } },
+    { "key": "altek-hub", "number": null, "family": "ops-platform", "status": "live",
+      "packages": [ { "path": "altek-hub", "template": "none", "stack": "PyQt6 desktop, Python 3.13, SSH, context by hand" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "2e764cb" } },
+    { "key": "altek-crm", "number": null, "family": "crm", "status": "planned", "packages": [
+        { "path": "altek-crm/altek-crm-frontend", "template": "frontend", "profile": "admin", "lane": "altek-ui", "uiKit": "v3.39.0", "look": "quiet-enterprise", "stack": "React 19, Vite (context only, no code)" },
+        { "path": "altek-crm/altek-crm-backend", "template": "backend", "framework": "nestjs", "stack": "NestJS 12, Fastify, Prisma (context only, no code)" }
+      ], "lastHarvest": { "date": "2026-11-04", "sha": null } },
+    { "key": "altek-agency", "number": "16", "family": "travel-agency", "status": "in-build",
+      "packages": [
+        { "path": "altek-agency/altek-agency-frontend", "template": "frontend", "profile": "ui", "lane": "hand-built", "look": "magazine-hospitality", "stack": "Next 16, React 19, Tailwind 4, next-intl" },
+        { "path": "altek-agency/altek-agency-admin", "template": "frontend", "profile": "admin", "lane": "altek-ui", "uiKit": "v3.42.0", "stack": "Vite, React 19" },
+        { "path": "altek-agency/altek-agency-backend", "template": "backend", "framework": "nestjs", "stack": "NestJS 12, Fastify 5, Prisma 7, PostgreSQL" } ],
+      "lastHarvest": { "date": "2026-11-05", "sha": "f3e0694" } },
+    { "key": "bob-prive", "number": "13", "family": "session-studio", "status": "in-build",
+      "packages": [
+        { "path": "../bob-prive/bob-panel", "template": "frontend", "profile": "admin", "lane": "altek-ui", "uiKit": "v3.20.0", "stack": "Next 16, React 19" },
+        { "path": "../bob-prive/bob-backend", "template": "backend", "framework": "nestjs", "stack": "NestJS 11, Fastify 5, Prisma 7, PostgreSQL 18" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "dc43cce" } },
+    { "key": "goya-studio", "number": "11", "family": "brand-showcase", "status": "live",
+      "packages": [
+        { "path": "../goya-studio/goya-admin", "template": "frontend", "profile": "admin", "lane": "altek-ui", "uiKit": "v3.20.0", "stack": "React 19, Vite 8" },
+        { "path": "../goya-studio/goya-frontend", "template": "frontend", "profile": "ui", "lane": "hand-built", "look": "dark-gallery", "stack": "Next 16" },
+        { "path": "../goya-studio/goya-backend", "template": "backend", "framework": "nestjs", "stack": "NestJS 11, Fastify 5, Prisma 7, PostgreSQL 18" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "a72513f" } },
+    { "key": "light-events", "number": null, "family": "brand-showcase", "status": "in-build",
+      "packages": [
+        { "path": "../light-events/admin", "template": "frontend", "profile": "admin", "lane": "altek-ui", "uiKit": "v3.20.0", "stack": "React 19, Vite 8" },
+        { "path": "../light-events/frontend", "template": "frontend", "profile": "ui", "lane": "hand-built", "stack": "Next 16" },
+        { "path": "../light-events/backend", "template": "backend", "framework": "nestjs", "stack": "NestJS 11, Fastify 5, Prisma 7, PostgreSQL 18" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": null } },
+    { "key": "altek-stock", "number": "06", "family": null, "status": "in-build",
+      "packages": [
+        { "path": "../cs/projects/altek-stock/backend", "template": "backend", "framework": "express", "stack": "Express 4, Prisma 6, PostgreSQL, Redis, ws" },
+        { "path": "../cs/projects/altek-stock/core", "template": "dotnet", "profile": "engine", "stack": ".NET 8, gRPC, Redis" } ],
+      "lastHarvest": { "date": "2026-11-04", "sha": "d5667f4" } }
+  ]
+}

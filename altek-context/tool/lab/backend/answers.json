@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-04",
+  "tokens": {
+    "PROJECT_NAME": "Kit Lab", "PROJECT_SLUG": "kit-lab", "ONE_LINE_DESCRIPTION": "The kit's own proof that its backend code runs.",
+    "ARCH_STYLE": "modular-monolith", "AUTH_TRANSPORT": "dual", "I18N_MODE": "single-language", "PRIMARY_LOCALE": "en", "ZOD_LOCALE": "en",
+    "API_BASE": "/api", "API_VERSION_PREFIX": "/v1", "ADMIN_PREFIX": "/admin", "HTTP_PORT": "3000", "WS_PORT": "3000", "WS_PATH": "/ws",
+    "ENTRY_FILE": "src/main.ts", "BACKEND_DIR": ".", "NODE_VERSION": "26", "ORM_NAME": "Prisma", "DB_ENGINE": "PostgreSQL", "DB_CLIENT": "PrismaClient",
+    "DATABASE": "postgresql", "SCHEMA_DIR": "prisma", "SCHEMA_FILE": "prisma/schema.prisma", "MIGRATIONS_DIR": "prisma/migrations", "MODEL_COUNT": "0", "MIGRATION_COUNT": "0",
+    "DEFAULT_PAGE_SIZE": "20", "MAX_PAGE_SIZE": "100", "JWT_ACCESS_TTL": "15m", "JWT_REFRESH_TTL": "30d", "PUBLIC_ID_FIELD": "publicId",
+    "RESOURCE": "contact", "RESOURCES": "contacts", "RESOURCE_CLASS": "Contact", "RESOURCE_UPPER": "CONTACT", "DOMAIN_A": "contacts", "DOMAIN_B": "tasks",
+    "PROVIDER": "mail", "PROCESS_TOPOLOGY": "api + worker", "STAFF_ROLE_A": "admin", "STAFF_ROLE_B": "staff"
+  },
+  "packages": [
+    {
+      "dir": "kit-lab-backend", "template": "backend",
+      "keys": {
+        "backend.framework": "nestjs", "auth.enabled": true, "auth.transport": "dual", "auth.admin_surface": true, "auth.rbac": true,
+        "backend.multi_process": true, "modules.multi_tenancy": true, "backend.runtime_db_config": true, "auth.session_model": "jwt", "backend.arch_style": "modular-monolith"
+      },
+      "tokens": { "REPO_ROOT": "kit-lab-backend" }
+    }
+  ]
+}

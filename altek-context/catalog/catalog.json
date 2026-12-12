@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kitVersion": "3.12.0",
+  "templates": [
+    { "slug": "frontend", "profiles": ["admin", "ui"], "path": "templates/frontend", "baseline": "React, TypeScript, Vite or Next" },
+    { "slug": "backend", "profiles": [], "path": "templates/backend", "baseline": "TypeScript, NestJS 11 on Fastify or Express 5, Prisma, PostgreSQL, Redis" },
+    { "slug": "mobile", "profiles": ["consumer", "enterprise"], "path": "templates/mobile", "baseline": "Flutter" },
+    { "slug": "dotnet", "profiles": ["engine", "service"], "path": "templates/dotnet", "baseline": ".NET 10" },
+    { "slug": "lowlevel", "profiles": ["embedded", "trading"], "path": "templates/lowlevel", "baseline": "C, C++, CMake" },
+    { "slug": "unity-game", "profiles": [], "path": "templates/unity-game", "baseline": "Unity 6.3 LTS" },
+    { "slug": "agent", "profiles": [], "path": "templates/agent", "baseline": "Bash, systemd, no package manager; the read path only" }
+  ],
+  "families": [
+    { "slug": "erp", "title": "ERP", "status": "in-build", "path": "catalog/families/erp", "surfaces": ["admin", "backend"], "lanes": ["altek-ui"], "looks": ["quiet-enterprise"], "engines": [], "referenceRepos": ["altek-erp"] },
+    { "slug": "ops-platform", "title": "Ops platform", "status": "in-build", "path": "catalog/families/ops-platform", "surfaces": ["admin", "backend", "agent"], "lanes": ["altek-ui"], "looks": ["control-room"], "engines": [], "referenceRepos": ["altekcs-platform", "altek-hub"] },
+    { "slug": "ecommerce", "title": "E-commerce", "status": "proven", "path": "catalog/families/ecommerce", "surfaces": ["ui", "admin", "backend"], "lanes": ["hand-built", "altek-ui"], "looks": ["near-mono-retail", "warm-console", "quiet-enterprise"], "engines": [], "referenceRepos": ["altek-ec"] },
+    { "slug": "health-tourism", "title": "Health tourism", "status": "proven", "path": "catalog/families/health-tourism", "surfaces": ["ui", "admin", "backend"], "lanes": ["hand-built", "altek-ui"], "looks": ["magazine-hospitality", "quiet-enterprise"], "engines": ["quote"], "referenceRepos": ["altek-medtour"] },
+    { "slug": "crm", "title": "CRM", "status": "planned", "path": "catalog/families/crm", "surfaces": ["admin", "ui", "backend"], "lanes": ["altek-ui", "hand-built"], "looks": ["quiet-enterprise"], "engines": ["matching", "quote"], "referenceRepos": ["altek-crm", "altek-erp", "altek-medtour"] },
+    { "slug": "travel-agency", "title": "Travel agency", "status": "planned", "path": "catalog/families/travel-agency", "surfaces": ["ui", "admin", "backend"], "lanes": ["hand-built", "altek-ui"], "looks": ["magazine-hospitality", "quiet-enterprise"], "engines": ["quote"], "referenceRepos": ["altek-tour", "altek-medtour"] },
+    { "slug": "recruiting", "title": "Recruiting", "status": "in-build", "path": "catalog/families/recruiting", "surfaces": ["ui", "admin", "backend"], "lanes": ["hand-built", "altek-ui"], "looks": ["civic-dense"], "engines": [], "referenceRepos": ["altek-emp"] },
+    { "slug": "corporate-site", "title": "Corporate site", "status": "proven", "path": "catalog/families/corporate-site", "surfaces": ["ui"], "lanes": ["hand-built"], "looks": ["editorial-precision"], "engines": [], "referenceRepos": ["altekcs-frontend"] },
+    { "slug": "session-studio", "title": "Session studio", "status": "in-build", "path": "catalog/families/session-studio", "surfaces": ["admin", "backend"], "lanes": ["altek-ui"], "looks": [], "engines": [], "referenceRepos": ["bob-prive"] },
+    { "slug": "brand-showcase", "title": "Brand showcase", "status": "proven", "path": "catalog/families/brand-showcase", "surfaces": ["ui", "admin", "backend"], "lanes": ["hand-built", "altek-ui"], "looks": ["dark-gallery", "quiet-enterprise"], "engines": [], "referenceRepos": ["goya-studio", "light-events"] }
+  ],
+  "lanes": [
+    { "slug": "altek-ui", "package": "@altek/ui", "path": "catalog/lanes/altek-ui", "repo": "altek-ui", "latestReadVersion": "v3.39.0", "locale": "tr" },
+    { "slug": "hand-built", "package": null, "path": "catalog/lanes/hand-built", "repo": null, "latestReadVersion": null, "locale": "any" }
+  ],
+  "looks": [
+    { "slug": "control-room", "basePack": "kit language + dark-aurora zone", "theme": "dark default, both" },
+    { "slug": "quiet-enterprise", "basePack": "enterprise-clean", "theme": "light default, both" },
+    { "slug": "warm-console", "basePack": "hand-built", "theme": "light" },
+    { "slug": "near-mono-retail", "basePack": "minimalism", "theme": "light" },
+    { "slug": "editorial-precision", "basePack": "editorial-big-type discipline + glass zone", "theme": "light with dark sections" },
+    { "slug": "magazine-hospitality", "basePack": "editorial-soft", "theme": "light with deep sections" },
+    { "slug": "civic-dense", "basePack": "enterprise-clean", "theme": "light" },
+    { "slug": "dark-gallery", "basePack": "editorial-big-type", "theme": "dark" }
+  ]
+}

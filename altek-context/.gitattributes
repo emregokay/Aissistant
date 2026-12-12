@@ -1,0 +1,4 @@
+# Kit-side folders never leave with the kit: `git archive` skips them (META_RULES §7).
+# tool/selfcheck.sh fails when a folder below exists without its line here.
+fleet export-ignore
+knowledge export-ignore

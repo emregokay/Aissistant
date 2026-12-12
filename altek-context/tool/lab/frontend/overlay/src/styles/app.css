@@ -1,0 +1,3 @@
+/* Step 2 of standards/ui-kit-consumption.md: the kit's tokens, then this project's own source. */
+@import "@altek/ui/styles/tokens.css";
+@source "../";

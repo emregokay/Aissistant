@@ -1,0 +1,54 @@
+
+model User {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  displayName String
+  comments    Comment[]
+}
+
+model Contact {
+  id        BigInt    @id @default(autoincrement())
+  publicId  String    @unique @default(uuid(7)) @db.Uuid
+  name      String
+  deletedAt DateTime?
+  comments  Comment[]
+}
+
+model Comment {
+  id         BigInt    @id @default(autoincrement())
+  publicId   String    @unique @default(uuid(7)) @db.Uuid
+  resourceId BigInt
+  parentId   BigInt?
+  userId     String    @db.Uuid
+  content    String
+  replyCount Int       @default(0)
+  createdAt  DateTime  @default(now())
+  deletedAt  DateTime?
+  resource   Contact   @relation(fields: [resourceId], references: [id])
+  user       User      @relation(fields: [userId], references: [id])
+}
+
+model SystemConfig {
+  key     String @id
+  value   Json
+  version Int    @default(1)
+}
+
+model OutboxEvent {
+  id        BigInt   @id @default(autoincrement())
+  topic     String
+  payload   Json
+  createdAt DateTime @default(now())
+}
+
+model LabPayment {
+  id          BigInt      @id @default(autoincrement())
+  amountMinor Int
+  refunds     LabRefund[]
+}
+
+model LabRefund {
+  id          BigInt     @id @default(autoincrement())
+  paymentId   BigInt
+  amountMinor Int
+  payment     LabPayment @relation(fields: [paymentId], references: [id])
+}
