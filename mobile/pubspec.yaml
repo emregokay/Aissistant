@@ -47,3 +47,4 @@ dev_dependencies:
 
 flutter:
   generate: true
+  uses-material-design: true # bundles the MaterialIcons font (Icons.*); without it icons render as tofu

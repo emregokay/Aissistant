@@ -104,8 +104,10 @@ class SessionManagerImpl implements SessionManager {
     _set(const Unauthenticated(expired: true));
   }
 
+  /// Enables the engine BEFORE publishing: listeners (SyncTriggers) call
+  /// `sync()` synchronously and a disabled engine would just pause.
   void _set(AuthState next) {
-    _state.value = next;
     _sync.setEnabled(enabled: next is Authenticated);
+    _state.value = next;
   }
 }
