@@ -77,6 +77,10 @@ transaction; a failed build leaves an INVALID index — drop and retry.
 - Fixes, in preference order: `include`/`select` on the parent query; one batched
   `findMany({ where: { id: { in: ids } } })` + in-memory map; never query inside a
   loop. Use `select` on wide tables — Prisma fetches every column by default.
+- A batch route sets `ctx.queryBudget` (the threshold for that request): `POST /sync/push` takes
+  15 + 6 per mutation (one transaction per item is the contract), `GET /sync/pull` 15 + one per entity.
+- The pull query (`userId`, `changeSeq` range, tombstones included) is served by each syncable table's
+  `@@unique([userId, changeSeq])`; it is a full index on purpose: pull reads dead rows.
 
 ## EXPLAIN ANALYZE workflow
 

@@ -140,3 +140,14 @@ export async function bootstrapOwner(db: DbClient, input: { username: string; pa
   invalidateUserAuthCache(existing.id);
   return "password_updated";
 }
+
+/** Seed and maintenance scripts: the owner's id (the first user), or null before `bootstrap:owner`. Ensures the
+ *  owner's targets row exists with its defaults. */
+export async function ownerForSeed(db: DbClient): Promise<{ id: string; username: string } | null> {
+  const repo = new IdentityRepository();
+  const owner = await repo.findOwner(db);
+  if (!owner) return null;
+  await repo.ensureSettings(db, owner.id);
+  const me = await repo.findMe(db, owner.id);
+  return { id: owner.id, username: me?.username ?? "owner" };
+}

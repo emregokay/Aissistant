@@ -104,6 +104,8 @@ async lockedById(tx: DbClient, id: bigint) {
 }
 ```
 
+Syncable writes (the `sync` module): `nextChangeSeq(tx, userId)` (`#db/change-seq`) is the FIRST statement of each item's transaction. Its upsert holds the owner's `SyncCounter` row until commit, so one user's writes are serialised and commit in cursor order; the update itself still names the `version` it read.
+
 A compare-and-swap on one row (`updateMany` on the status, count 1) is the other legal form: it decides nothing from a read. The fence for this rule is proven red by taking the lock out ([../development/fence-tests.md](../development/fence-tests.md) §Race fences).
 
 ## withRetry + retryable-error classification

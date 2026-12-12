@@ -7,10 +7,11 @@ import { IdempotencyInterceptor } from "#core/interceptors/idempotency.intercept
 import { API_GUARD_CHAIN } from "#core/security/guard-chain.js";
 import { DbModule } from "#db/index.js";
 import { IdentityModule } from "#modules/identity/index.js";
+import { SyncModule } from "#modules/sync/index.js";
 import { SystemModule } from "#modules/system/system.module.js";
 
 @Module({
-  imports: [DbModule, ConfigModule, IdentityModule, SystemModule],
+  imports: [DbModule, ConfigModule, IdentityModule, SyncModule, SystemModule],
   providers: [
     { provide: APP_FILTER, useClass: GlobalExceptionFilter },
     ...API_GUARD_CHAIN.map((useClass) => ({ provide: APP_GUARD, useClass })),

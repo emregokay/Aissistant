@@ -17,7 +17,8 @@
   "RESOURCE": "task",
   "RESOURCES": "tasks",
   "RESOURCE_UPPER": "TASK",
-  "RESOURCE_CLASS": "Task"
+  "RESOURCE_CLASS": "Task",
+  "PROJECT_SLUG": "planlayici"
  },
  "router": "/tmp/claude-0/s/031123752681/scratchpad/gen/router.md",
  "packages": [

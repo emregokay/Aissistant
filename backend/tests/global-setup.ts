@@ -13,7 +13,9 @@ export default async function setup(): Promise<void> {
   execFileSync("npx", ["prisma", "migrate", "deploy"], { env: { ...process.env, DATABASE_URL: TEST_DATABASE_URL }, stdio: "pipe" });
   const db = new pg.Client({ connectionString: TEST_DATABASE_URL });
   await db.connect();
-  await db.query('TRUNCATE "SecurityEvent", "Session", "User", "OutboxEvent", "SystemConfig" RESTART IDENTITY CASCADE');
+  const tables = await db.query<{ name: string }>(
+    "SELECT tablename AS name FROM pg_tables WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'");
+  await db.query(`TRUNCATE ${tables.rows.map((t) => `"${t.name}"`).join(", ")} RESTART IDENTITY CASCADE`);
   await db.end();
   const redis = new Redis(TEST_REDIS_URL);
   await redis.flushdb();

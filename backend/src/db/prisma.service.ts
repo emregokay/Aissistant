@@ -14,7 +14,7 @@ export function buildClient() {
   const adapter = new PrismaPg({
     connectionString: env.DATABASE_URL,
     max: POOL_MAX[env.PROCESS_ROLE],
-    application_name: `planlay-c-${env.PROCESS_ROLE}`,   // visible in pg_stat_activity
+    application_name: `planlayici-${env.PROCESS_ROLE}`,   // visible in pg_stat_activity
   });
   return new PrismaClient({ adapter, log: [{ emit: "event", level: "query" }, { emit: "event", level: "error" }] })
     .$extends(softDeleteExtension)      // 1 — injects `deleted_at IS NULL` on registered models

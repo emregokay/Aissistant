@@ -3,7 +3,10 @@ import { Prisma } from "#generated/prisma/client.js";
 
 /** A model is soft-deletable ONLY if listed here. An append-only ledger stays out: it is never deleted at all, and a
  *  `deletedAt` column on it would suggest otherwise. The model name, not the table name. */
-export const SOFT_DELETE_MODELS: ReadonlySet<string> = new Set<string>([]);
+export const SOFT_DELETE_MODELS: ReadonlySet<string> = new Set<string>([
+  "Week", "TimeBlock", "DailyCheckIn", "WeeklyGoal", "Task", "Project", "CourseDeadline", "CourseTopic",
+  "Exercise", "ProgramItem", "WorkoutSet", "Meal", "BodyMeasurement", "Note",   // every syncable entity
+]);
 
 const READ_OPS = new Set(["findMany", "findFirst", "findFirstOrThrow", "findUnique", "findUniqueOrThrow", "count", "aggregate", "groupBy"]);
 const visibility = new AsyncLocalStorage<true>();

@@ -5,3 +5,5 @@ export { PrismaService, buildClient, type Db, type DbClient } from "./prisma.ser
 export * from "./failure.js";
 export * from "./tx.js";
 export * from "./query-utils.js";   // buildPagination, buildOrder, buildSearch, buildDateRange, buildCursorWhere, encodeCursor
+export * from "./change-seq.js";
+export * from "./syncable.js";

@@ -37,7 +37,7 @@ Sentry.init({
 
 const sdk = new NodeSDK({
   resource: resourceFromAttributes({
-    "service.name": "planlay-c-backend",                 // the logger's `service`: one service, one role per process
+    "service.name": "planlayici-backend",                 // the logger's `service`: one service, one role per process
     "deployment.environment": process.env.NODE_ENV ?? "development",
     "process.role": process.env.PROCESS_ROLE,                  // no default: env.ts refuses a process without one
   }),

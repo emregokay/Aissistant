@@ -7,21 +7,50 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"          // no url: the config (CLI) and the adapter (runtime) supply it
+  provider = "postgresql" // no url: the config (CLI) and the adapter (runtime) supply it
 }
 
 // Auth & identity (security/auth.md). One row today: the owner, written by `npm run bootstrap:owner`.
 model User {
-  id                String          @id @default(uuid(7)) @db.Uuid
-  username          String          @unique                 // stored lower-case; the login name
+  id                String            @id @default(uuid(7)) @db.Uuid
+  username          String            @unique // stored lower-case; the login name
   displayName       String
-  passwordHash      String                                  // argon2id PHC string via #core/hash; never plain
-  passwordChangedAt DateTime?                               // tokens issued before it answer SESSION_REVOKED
-  isActive          Boolean         @default(true)
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @updatedAt
+  passwordHash      String // argon2id PHC string via #core/hash; never plain
+  passwordChangedAt DateTime? // tokens issued before it answer SESSION_REVOKED
+  isActive          Boolean           @default(true)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
   sessions          Session[]
   securityEvents    SecurityEvent[]
+  settings          UserSettings?
+  syncCounter       SyncCounter?
+  weeks             Week[]
+  timeBlocks        TimeBlock[]
+  dailyCheckIns     DailyCheckIn[]
+  weeklyGoals       WeeklyGoal[]
+  tasks             Task[]
+  projects          Project[]
+  courseDeadlines   CourseDeadline[]
+  courseTopics      CourseTopic[]
+  exercises         Exercise[]
+  programItems      ProgramItem[]
+  workoutSets       WorkoutSet[]
+  meals             Meal[]
+  bodyMeasurements  BodyMeasurement[]
+  notes             Note[]
+}
+
+// Targets from the planner's "Ayarlar" sheet, one row per user (identity owns it; PATCH /me/settings is planned).
+model UserSettings {
+  userId            String   @id @db.Uuid
+  gymDaysPerWeek    Int      @default(3)
+  proteinTargetG    Int      @default(140)
+  kcalTarget        Int      @default(2400)
+  waterTargetLiters Decimal  @default(2.5) @db.Decimal(4, 2)
+  sleepTargetHours  Decimal  @default(7.5) @db.Decimal(4, 2)
+  loadStepKg        Decimal  @default(2.5) @db.Decimal(5, 2)
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 enum SessionRevokeReason {
@@ -37,14 +66,14 @@ enum SessionRevokeReason {
 model Session {
   id               String               @id @default(uuid(7)) @db.Uuid
   userId           String               @db.Uuid
-  familyId         String               @db.Uuid               // reuse revokes this family only
-  refreshTokenHash String               @unique                // SHA-256 hex of the refresh JWT, never the token
-  platform         String?                                     // X-App-Platform
-  appVersion       String?                                     // X-App-Version
+  familyId         String               @db.Uuid // reuse revokes this family only
+  refreshTokenHash String               @unique // SHA-256 hex of the refresh JWT, never the token
+  platform         String? // X-App-Platform
+  appVersion       String? // X-App-Version
   createdIp        String?
   createdUserAgent String?
   lastIp           String?
-  lastSeenAt       DateTime?                                   // touched at most once per SESSION_TOUCH_INTERVAL_MS
+  lastSeenAt       DateTime? // touched at most once per SESSION_TOUCH_INTERVAL_MS
   createdAt        DateTime             @default(now())
   expiresAt        DateTime
   revokedAt        DateTime?
@@ -77,7 +106,7 @@ model SecurityEvent {
   sessionId  String?             @db.Uuid
   eventType  SecurityEventType
   result     SecurityEventResult
-  reason     String?                                           // error code or route action; never a credential
+  reason     String? // error code or route action; never a credential
   ip         String?
   userAgent  String?
   platform   String?
@@ -100,4 +129,413 @@ model OutboxEvent {
   topic     String
   payload   Json
   createdAt DateTime @default(now())
+}
+
+// ─── Sync kernel (#db/change-seq) ─────────────────────────────────────────────────────────────────
+// Per-user change counter: every syncable write takes the next value inside its transaction. The row lock
+// serialises one user's writes, so a committed value C proves every change ≤ C is committed (the pull cursor).
+model SyncCounter {
+  userId String @id @db.Uuid
+  seq    BigInt @default(0)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Syncable entities (ai-context/contracts.md) ──────────────────────────────────────────────────
+// Every row: client-generated UUID v7 `id` (no default), owner `userId`, `version` (1 on create, +1 per
+// applied change), `changeSeq` (the owner's SyncCounter value of the last change: the pull cursor),
+// server `createdAt`/`updatedAt`, soft delete `deletedAt`. References between entities (projectId,
+// weekId, exerciseId) are plain uuids checked per push item by the sync module, not foreign keys.
+
+enum Category {
+  work
+  course
+  gym
+  personal
+  rest
+}
+
+enum TimeBlockStatus {
+  planned
+  done_as_planned
+  done_other
+  skipped
+}
+
+enum TaskStatus {
+  todo
+  in_progress
+  waiting
+  done
+}
+
+enum Priority {
+  high
+  medium
+  low
+}
+
+enum Area {
+  work
+  course
+  gym
+  nutrition
+  personal
+  meeting
+  idea
+}
+
+enum ProjectStatus {
+  active
+  on_hold
+  idea
+  done
+}
+
+enum WorkoutDay {
+  a
+  b
+  c
+  cardio
+  other
+}
+
+enum Mark {
+  done
+  in_progress
+  missed
+}
+
+enum Mood {
+  great
+  good
+  normal
+  bad
+  awful
+}
+
+enum NutritionRating {
+  very_good
+  good
+  fair
+  poor
+}
+
+enum MealType {
+  breakfast
+  snack
+  lunch
+  pre_workout
+  post_workout
+  dinner
+  night
+}
+
+enum CourseDeadlineKind {
+  midterm
+  final
+  quiz
+  assignment
+  project
+  presentation
+  other
+}
+
+enum CourseDeadlineStatus {
+  pending
+  preparing
+  completed
+}
+
+enum CourseTopicStatus {
+  not_started
+  studying
+  done
+  needs_review
+}
+
+enum NoteAction {
+  required
+  task_created
+  none
+}
+
+// planning
+model Week {
+  id           String    @id @db.Uuid
+  userId       String    @db.Uuid
+  startDate    DateTime  @db.Date
+  focus        String?
+  reviewGood   String?
+  reviewHard   String?
+  reviewChange String?
+  version      Int       @default(1)
+  changeSeq    BigInt
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+model TimeBlock {
+  id        String          @id @db.Uuid
+  userId    String          @db.Uuid
+  date      DateTime        @db.Date
+  start     String
+  end       String
+  category  Category
+  title     String
+  doneTitle String?
+  projectId String?         @db.Uuid
+  status    TimeBlockStatus @default(planned)
+  version   Int             @default(1)
+  changeSeq BigInt
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  deletedAt DateTime?
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+model DailyCheckIn {
+  id              String           @id @db.Uuid
+  userId          String           @db.Uuid
+  date            DateTime         @db.Date
+  sleepHours      Decimal?         @db.Decimal(4, 2)
+  waterLiters     Decimal?         @db.Decimal(4, 2)
+  energy          Int?
+  mood            Mood?
+  nutritionRating NutritionRating?
+  note            String?
+  version         Int              @default(1)
+  changeSeq       BigInt
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  deletedAt       DateTime?
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+model WeeklyGoal {
+  id        String    @id @db.Uuid
+  userId    String    @db.Uuid
+  weekId    String    @db.Uuid
+  position  Int       @default(0)
+  text      String
+  mark      Mark?
+  version   Int       @default(1)
+  changeSeq BigInt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+// tasks
+model Task {
+  id          String     @id @db.Uuid
+  userId      String     @db.Uuid
+  title       String
+  area        Area
+  projectId   String?    @db.Uuid
+  priority    Priority   @default(medium)
+  dueDate     DateTime?  @db.Date
+  status      TaskStatus @default(todo)
+  completedAt DateTime?
+  note        String?
+  version     Int        @default(1)
+  changeSeq   BigInt
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  deletedAt   DateTime?
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+model Project {
+  id          String        @id @db.Uuid
+  userId      String        @db.Uuid
+  name        String
+  description String?
+  people      String?
+  status      ProjectStatus @default(active)
+  startDate   DateTime?     @db.Date
+  targetDate  DateTime?     @db.Date
+  nextStep    String?
+  notes       String?
+  version     Int           @default(1)
+  changeSeq   BigInt
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+// course
+model CourseDeadline {
+  id        String               @id @db.Uuid
+  userId    String               @db.Uuid
+  kind      CourseDeadlineKind
+  title     String
+  date      DateTime             @db.Date
+  weightPct Decimal?             @db.Decimal(5, 2)
+  status    CourseDeadlineStatus @default(pending)
+  score     Decimal?             @db.Decimal(5, 2)
+  note      String?
+  version   Int                  @default(1)
+  changeSeq BigInt
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+  deletedAt DateTime?
+  user      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+model CourseTopic {
+  id            String            @id @db.Uuid
+  userId        String            @db.Uuid
+  position      Int               @default(0)
+  topic         String
+  source        String?
+  plannedDate   DateTime?         @db.Date
+  status        CourseTopicStatus @default(not_started)
+  understanding Int?
+  studyHours    Decimal?          @db.Decimal(6, 2)
+  note          String?
+  version       Int               @default(1)
+  changeSeq     BigInt
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  deletedAt     DateTime?
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+// workouts
+model Exercise {
+  id        String    @id @db.Uuid
+  userId    String    @db.Uuid
+  name      String
+  note      String?
+  version   Int       @default(1)
+  changeSeq BigInt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+model ProgramItem {
+  id          String     @id @db.Uuid
+  userId      String     @db.Uuid
+  day         WorkoutDay
+  position    Int        @default(0)
+  exerciseId  String     @db.Uuid
+  sets        Int
+  repMin      Int
+  repMax      Int
+  startLoadKg Decimal?   @db.Decimal(6, 2)
+  restSec     Int?
+  note        String?
+  version     Int        @default(1)
+  changeSeq   BigInt
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  deletedAt   DateTime?
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+model WorkoutSet {
+  id          String     @id @db.Uuid
+  userId      String     @db.Uuid
+  date        DateTime   @db.Date
+  day         WorkoutDay
+  exerciseId  String     @db.Uuid
+  sets        Int
+  reps        Int
+  loadKg      Decimal?   @db.Decimal(6, 2)
+  durationMin Int?
+  rpe         Int?
+  note        String?
+  version     Int        @default(1)
+  changeSeq   BigInt
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  deletedAt   DateTime?
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+// nutrition
+model Meal {
+  id        String    @id @db.Uuid
+  userId    String    @db.Uuid
+  date      DateTime  @db.Date
+  meal      MealType
+  text      String
+  proteinG  Decimal?  @db.Decimal(6, 1)
+  kcal      Int?
+  note      String?
+  version   Int       @default(1)
+  changeSeq BigInt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+model BodyMeasurement {
+  id        String    @id @db.Uuid
+  userId    String    @db.Uuid
+  date      DateTime  @db.Date
+  weightKg  Decimal?  @db.Decimal(5, 2)
+  waistCm   Decimal?  @db.Decimal(5, 1)
+  fatPct    Decimal?  @db.Decimal(4, 1)
+  note      String?
+  version   Int       @default(1)
+  changeSeq BigInt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+// notes
+model Note {
+  id        String      @id @db.Uuid
+  userId    String      @db.Uuid
+  date      DateTime    @db.Date
+  area      Area
+  projectId String?     @db.Uuid
+  title     String
+  body      String?
+  action    NoteAction?
+  tags      String[]    @default([])
+  version   Int         @default(1)
+  changeSeq BigInt
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  deletedAt DateTime?
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
 }

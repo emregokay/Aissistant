@@ -25,6 +25,7 @@ export interface RequestContext {
   requiredPermission?: PermKey;              // PermissionGuard: the access row and the DENIED audit row read it
   auditAction?: string;                      // @Audit
   jobId?: string;                            // job_runs.id, set by the scheduler runner (log binding)
+  queryBudget?: number;                      // a batch route's own N+1 threshold (database/indexing-and-performance.md)
 }
 
 const storage = new AsyncLocalStorage<RequestContext>();

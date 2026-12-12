@@ -177,7 +177,7 @@ const pretty = env.NODE_ENV === "development" && process.stdout.isTTY;
 
 const root = pino({
   level: env.NODE_ENV === "test" ? "silent" : env.LOG_LEVEL,
-  base: { service: "planlay-c-backend", role: env.PROCESS_ROLE, version: RELEASE_SHA, environment: env.NODE_ENV,
+  base: { service: "planlayici-backend", role: env.PROCESS_ROLE, version: RELEASE_SHA, environment: env.NODE_ENV,
     pid: process.pid },                                         // no hostname
   timestamp: pino.stdTimeFunctions.isoTime,
   // No `redact` option: the one masker runs on meta before pino sees it.

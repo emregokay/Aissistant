@@ -82,6 +82,7 @@
     "db:deploy": "prisma migrate deploy",
     "bootstrap:owner": "node --conditions=development --import @swc-node/register/esm-register scripts/bootstrap/owner.ts",
     "check:endpoint-coverage": "node --conditions=development --import @swc-node/register/esm-register scripts/check/endpoint-coverage.ts",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "seed": "node --conditions=development --import @swc-node/register/esm-register scripts/seed/domain.ts"
   }
 }

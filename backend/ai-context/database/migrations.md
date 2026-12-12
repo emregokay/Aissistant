@@ -28,6 +28,7 @@ HARD RULE: anything that will reach a shared or prod database goes through
 |---|---|
 | `20261212154501_init` | `User`, `SystemConfig`, `OutboxEvent` |
 | `20261212170000_auth` | `User` login columns (`username` unique, `passwordHash`, `passwordChangedAt`, `isActive`, timestamps); `Session`, `SecurityEvent` and their enums |
+| `20261212190000_domain` | `UserSettings`, `SyncCounter`, the 14 syncable entity tables (each `@@unique([userId, changeSeq])`, FK `userId → User` cascade) and 15 enums; no hand-written objects |
 
 `migrate dev` refuses a non-interactive shell (an agent's): write the file with
 `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script`

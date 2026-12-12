@@ -35,6 +35,11 @@ export class IdentityRepository {
     return db.user.findFirst({ orderBy: { createdAt: "asc" }, select: USER_STATE });
   }
 
+  /** The targets row with its schema defaults ("Ayarlar" sheet); an existing row is left as the owner set it. */
+  ensureSettings(db: DbClient, userId: string) {
+    return db.userSettings.upsert({ where: { userId }, create: { userId }, update: {} });
+  }
+
   createUser(db: DbClient, data: { username: string; displayName: string; passwordHash: string }) {
     return db.user.create({ data, select: { id: true } });
   }

@@ -106,6 +106,8 @@ IDs are stable and never reused; a fixed item moves to the "resolved" line with 
 | DR1 | `RateLimitGuard` runs only the address-keyed `base`, `auth` and `login` budgets: no per-user stage, no other tier | [security/rate-limit.md](security/rate-limit.md) |
 | DR2 | `AuditInterceptor` is a no-op stand-in: no audit records yet | `security/audit-chain.md` (not generated; audit chain is off) |
 | DR4 | Outbox has a writer only, no relay | [architecture/domain-events-and-outbox.md](architecture/domain-events-and-outbox.md) |
+| DR5 | Soft-deleted syncable rows are never purged: the retention sweep needs the scheduler (planned) | [database/soft-delete-and-retention.md](database/soft-delete-and-retention.md) |
+| DR6 | `UserSettings` exists (seeded with the sheet's targets) but `PATCH /me/settings` is not built; the mobile app cannot read or change targets yet | root `ai-context/contracts.md` |
 
 Resolved: DR3 (2026-12-12, commit pending) — `IdentityStub` replaced by the `identity` module: `SessionService`, `AuthorizationService` and `SecurityEventsService` bind the three ports ([security/auth.md](security/auth.md)).
 

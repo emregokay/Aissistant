@@ -51,8 +51,13 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   to boot with it). Owner via `npm run bootstrap:owner`; creds + key in `backend/.env`.
   Migration `auth` (Session, SecurityEvent, login fields). 16 vitest tests pass. Login rate
   limit 20/min/IP; 5 wrong passwords lock the account. DR1 partial (per-IP only), DR2 open.
-- In progress (architect/opus): Prisma models for all syncable entities, domain modules,
-  sync pull/push, seed (exercise catalog + A/B/C), tests, exact contracts.md.
+- Domain + sync done and verified 2026-12-12: migration `domain` (14 syncable entities +
+  UserSettings + SyncCounter), modules planning/tasks/course/workouts/nutrition/notes + sync.
+  `GET /sync/pull?cursor=&limit=`, `POST /sync/push` (≤100 items, Idempotency-Key per batch,
+  per-item applied | STALE_VERSION(+server copy) | VALIDATION_ERROR | NOT_FOUND; server wins).
+  `npm run seed` loads exercise catalog + A/B/C program (idempotent). 31 tests pass.
+  contracts.md is exact (shapes, enums). Open: DR5 tombstones never purged, DR6 no
+  `PATCH /me/settings`. Client must merge duplicate week/day rows from two offline devices.
 - Next: read models (progress, weekly summary, panel) → mobile scaffold (needs Flutter SDK
   here; iOS builds need owner's Mac) → deploy (after D2).
 

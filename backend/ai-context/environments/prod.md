@@ -14,7 +14,7 @@ here must match the actual deploy config — update both together.
 
 ```bash
 # 1. One-shot migration job from the SAME release image — BEFORE any rollout
-docker run --rm --env-file /etc/planlay-c/prod.env "$IMAGE" npx prisma migrate deploy
+docker run --rm --env-file /etc/planlayici/prod.env "$IMAGE" npx prisma migrate deploy
 # 2. Rolling swap of app containers, each gated on GET /ready returning 200
 # 3. Rollback = redeploy the previous SHA tag (schema stays — see ../database/migrations.md)
 ```
@@ -62,7 +62,7 @@ Probe endpoints, payload rules, and the canonical graceful-shutdown sequence liv
 
 ## Alternative: PM2 on a VM
 
-One app in `ecosystem.config.cjs`, `PROCESS_ROLE=api`; `pm2 reload planlay-c-api` is zero-downtime (`wait_ready`).
+One app in `ecosystem.config.cjs`, `PROCESS_ROLE=api`; `pm2 reload planlayici-api` is zero-downtime (`wait_ready`).
 
 PM2 signal semantics (SIGINT, `kill_timeout`, `wait_ready`) are covered in
 `../operations/health-and-shutdown.md`. The deploy sequence is unchanged: `npx prisma

@@ -49,3 +49,10 @@ export const zListQuery = <const T extends readonly [string, ...string[]]>(sortF
   });
 export type ListQuery = z.infer<ReturnType<typeof zListQuery>>;
 
+
+// Wire formats of the syncable entities (standards/api-standards.md §Wire formats).
+export const zDateOnly = z.iso.date();                             // business date "YYYY-MM-DD": stays a string
+export const zInstant = z.iso.datetime({ offset: true });          // ISO 8601 with zone; stored as UTC
+// A measure (kg, hours, litres, %) as a JSON number in [0, max] with at most `scale` fraction digits — never money.
+export const zMeasure = (max: number, scale: number) => z.number().min(0).max(max)
+  .refine((v) => Math.abs(v * 10 ** scale - Math.round(v * 10 ** scale)) < 1e-6, { message: `En fazla ${scale} ondalık basamak.` });

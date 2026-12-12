@@ -8,20 +8,40 @@ this doc is the map, not the schema.
 > matching group here (one line per model) and the total count below. The count is
 > **counted** from `prisma/schema.prisma`, never guessed.
 
-All **5 models** (and 3 enums) in `prisma/schema.prisma`, grouped by domain. One line per model: purpose + key relation.
+All **21 models** (and 18 enums) in `prisma/schema.prisma`, grouped by domain. One line per model: purpose + key relation.
 
-## Auth & identity (3)
+## Auth & identity (4)
 
 | Model | Purpose |
 |-------|---------|
 | `User` | The one account (owner, written by `bootstrap:owner`): `username` unique, argon2id `passwordHash`, `passwordChangedAt`, `isActive`; `id` (UUID v7) is the client identity |
 | `Session` | One row per issued refresh token: SHA-256 `refreshTokenHash` (unique), `familyId` (reuse revokes the family), client block, `revokedAt` + `revokeReason` (enum `SessionRevokeReason`) |
+| `UserSettings` | The user's targets (gym days/week, protein g, kcal, water L, sleep h, load step kg), `userId` PK; defaults from the sheet's "Ayarlar"; written by `npm run seed`, route `PATCH /me/settings` planned |
 | `SecurityEvent` | Sign-in attempts (failed ones too), logout, lockout, token reuse, guard refusals of writes (`ACCESS_DENIED`); enums `SecurityEventType`, `SecurityEventResult`; retention per [../security/session-and-device-tracking.md](../security/session-and-device-tracking.md) (job not built) |
 
-## Reliability & delivery (1)
+## Syncable entities (14)
+
+Owned one module each, reached by the `sync` module only through the module's exported `*Sync` port
+(`#core/sync/sync-entity`). Every row: client UUID v7 `id` (no default), `userId` → `User` (cascade),
+`version`, `changeSeq` (`@@unique([userId, changeSeq])`: the pull cursor), `createdAt`, `updatedAt`,
+`deletedAt` (registered soft delete). References between them (`projectId`, `weekId`, `exerciseId`) are
+plain uuids checked per push item for the same owner, never foreign keys: a tombstoned parent stays
+referable and an offline child never fails on order. Fields and enums: root `ai-context/contracts.md`.
+
+| Module | Models |
+|-------|---------|
+| planning | `Week`, `TimeBlock`, `DailyCheckIn`, `WeeklyGoal` |
+| tasks | `Task`, `Project` |
+| course | `CourseDeadline`, `CourseTopic` |
+| workouts | `Exercise`, `ProgramItem`, `WorkoutSet` (catalog + A/B/C program seeded) |
+| nutrition | `Meal`, `BodyMeasurement` |
+| notes | `Note` (`tags` is `text[]`) |
+
+## Reliability & delivery (2)
 
 | Model | Purpose |
 |-------|---------|
+| `SyncCounter` | One row per user: the last change sequence; `nextChangeSeq` (`#db/change-seq`) increments it first in every syncable write, its row lock serialising that user's writes |
 | `OutboxEvent` | Append-only must-deliver events, written inside `withTx`; no relay yet ([../architecture/domain-events-and-outbox.md](../architecture/domain-events-and-outbox.md)) |
 
 ## Ops & system (1)

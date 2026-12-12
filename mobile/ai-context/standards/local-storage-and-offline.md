@@ -120,7 +120,7 @@ HARD RULE: user-scoped data is registered in `StorageKeys.userScoped` or `AppDat
 
 ```dart
 class Outbox extends Table {
-  IntColumn get seq => integer().autoIncrement()();      // row id = FIFO order; `Idempotency-Key` = `<seq>-<deviceId>`
+  IntColumn get seq => integer().autoIncrement()();      // row id = FIFO order
   TextColumn get entity => text()();                      // 'order'
   TextColumn get entityId => text()();
   TextColumn get op => textEnum<OutboxOp>()();            // create | update | delete
@@ -134,7 +134,7 @@ class Outbox extends Table {
 
 - Write path: `transaction { upsert entity (dirty: true); insert outbox }` — the UI sees the change from the Drift stream immediately with a visible "pending" marker.
 - Drain: FIFO, only while `online` and (foreground or a background job fired); retry backoff `2^attempts` s capped at 300 s; after 5 failed attempts the row is marked needs-attention and surfaced — never dropped silently.
-- `<seq>-<deviceId>` (`StorageKeys.deviceId`) is sent as `Idempotency-Key` so server-side dedupe makes retries safe ([networking.md](networking.md)).
+- This app drains in batches through `POST /sync/push` and reads through `GET /sync/pull`: entity names, record fields, per-item results and the cursor are normative in the root `ai-context/contracts.md` §Sync. One `Idempotency-Key` (UUID v4) per batch, persisted with the batch and reused on every retry of that same batch, so server-side dedupe makes retries safe ([networking.md](networking.md)).
 Sync engine states, conflict policy (LWW / field-merge / manual), sync status UI and retention are owned by [offline-first-sync.md](offline-first-sync.md); a full implementation is in [../examples/offline-sync-queue.md](../examples/offline-sync-queue.md).
 
 ## Anti-patterns

@@ -6,6 +6,8 @@ feature code never hand-writes `deletedAt` conditions.
 
 ## Which models soft-delete
 
+Registered today (`SOFT_DELETE_MODELS`): the 14 syncable entities. Sync reads them through `withDeleted` (tombstones travel through pull); purge of old tombstones is not built (no scheduler yet).
+
 | Category | Strategy | Examples |
 |----------|----------|----------|
 | User-facing, restorable content | Soft delete (`deletedAt`) | `User`, `TASK`, orders, documents |

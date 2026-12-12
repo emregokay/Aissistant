@@ -31,9 +31,9 @@ The core `Outbox` table (`seq`, `entity`, `entityId`, `op`, `payload`, `createdA
 | Ordering | FIFO by `seq`; a failed row blocks later rows of the SAME `entityId` only — other entities continue |
 | Coalescing | a new `update` for an `entityId` with a pending `update` merges its JSON patch into that row (one request, latest fields); `create` followed by `delete` while pending removes both and the local row |
 | Payload | `update`: JSON patch of changed fields + `baseVersion`; `create`: full body; `delete`: empty; all carry `clientUpdatedAt` |
-| Idempotency | `Idempotency-Key: <seq>-<deviceId>`, server dedupe window 24 h — [networking.md](networking.md) |
+| Idempotency | one `Idempotency-Key` (UUID v4) per push batch, reused on its retries; server dedupe window 24 h — root `ai-context/contracts.md` §Sync |
 | Retry | backoff `2^attempts` s capped at 300 s; after 5 failed attempts the row is needs-attention and the entity is `failed` (core) |
-| Terminal | `2xx` → delete row, entity `synced`, `version`/`updatedAt` from the response · `409` → §4 · `400`/`422` → `failed` with the server message, not retried · `401`/`403` → engine `paused`, session layer acts |
+| Terminal | per item of the push result (contracts.md §Sync): `applied` → delete row, entity `synced`, store `record` · `STALE_VERSION` → §4 (server wins) · `VALIDATION_ERROR` → `failed`, not retried · `NOT_FOUND` → drop the row · request `401`/`403` → engine `paused`, session layer acts |
 
 HARD RULE: a local write and its outbox row are inserted in ONE Drift `transaction`; writing the entity and enqueuing in separate calls is forbidden.
 
@@ -58,7 +58,7 @@ final class SyncError extends SyncState   { const SyncError(this.failure, {requi
 | Pull-to-sync | immediate, progress visible | `AppRefresh` on list screens |
 | Background job | Android periodic ≥ 15 min with network constraint; iOS opportunistic | workmanager 0.10.10 (2026) — same doc |
 
-Run order: 1 drain the outbox FIFO (§2) · 2 per entity `GET /v1/tasks?since=<cursor>&limit=200` until `hasMore == false`, upserting rows whose local copy is `synced` and applying tombstones (pending local copies go through §4) · 3 persist `StorageKeys.syncCursor(entity)` (key function this profile adds; wiped with `userScoped`) · 4 emit `SyncIdle`. A failure in step 1 or 2 emits `SyncError` and keeps the cursors of completed entities. `limit=200` on the delta pull is the ONE exemption to the 20–50 page-size band owned by [repositories-and-caching.md](repositories-and-caching.md): delta pages are machine-consumed, never rendered.
+Run order: 1 drain the outbox FIFO (§2) · 2 `GET /api/v1/sync/pull?cursor=<cursor>&limit=200` (all entities, contracts.md §Sync) until `hasMore == false`, upserting rows whose local copy is `synced` and applying tombstones (pending local copies go through §4) · 3 persist `StorageKeys.syncCursor` (one cursor for all entities; wiped with `userScoped`) · 4 emit `SyncIdle`. A failure in step 1 or 2 emits `SyncError` and keeps the cursor of the last completed page. `limit=200` on the delta pull is the ONE exemption to the 20–50 page-size band owned by [repositories-and-caching.md](repositories-and-caching.md): delta pages are machine-consumed, never rendered.
 
 HARD RULE: push runs before pull in every sync; pulling first would overwrite pending local edits with stale server rows.
 HARD RULE: `SyncEngine` is the only code that sends outbox rows or moves a sync cursor; repositories enqueue and read, they never call sync endpoints.

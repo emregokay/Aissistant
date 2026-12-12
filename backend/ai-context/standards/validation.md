@@ -35,6 +35,7 @@ Query numbers and dates use `z.coerce.*`, since query values arrive as strings; 
 | `zQueryBool` | `z.stringbool().optional()`: `"true"/"1"` for query flags |
 | `zDateRange` | `{ from?, to? }` as `z.coerce.date()` + `.refine(from <= to)` |
 | `zDateOnly`, `zDecimal(scale)`, `zMoney(scale)` | incoming [api-standards.md](api-standards.md) §Wire formats: `z.iso.date()` (stays a `YYYY-MM-DD` string); a decimal string with ≤ `scale` fraction digits; `z.strictObject({ amount: zDecimal(scale), currency })`, `currency` a 3-letter ISO 4217 code. Never `z.coerce.date()` for a business date or `z.number()` for money |
+| `zInstant`, `zMeasure(max, scale)` | ISO 8601 instant with offset (stored UTC); a measure (kg, hours, %) as a JSON number in `[0, max]` with ≤ `scale` fraction digits, never money |
 | `forUpdate(schema)` | every field optional, `.default()` wrappers removed, each field's own checks (min, regex, enum) kept; returns a `z.strictObject` — the only way to derive an update body |
 
 Add a rule to this catalog as soon as a **second** route needs it — never a one-off copy.
