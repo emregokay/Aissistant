@@ -53,9 +53,8 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   limit 20/min/IP; 5 wrong passwords lock the account. DR1 partial (per-IP only), DR2 open.
 - In progress (architect/opus): Prisma models for all syncable entities, domain modules,
   sync pull/push, seed (exercise catalog + A/B/C), tests, exact contracts.md.
-- Next: read models (progress, weekly summary, panel) → mobile scaffold; remaining: (sync, planning,
-  tasks, course, workouts, nutrition, notes) → mobile scaffold (needs Flutter SDK here; iOS
-  builds need owner's Mac) → deploy (after D2).
+- Next: read models (progress, weekly summary, panel) → mobile scaffold (needs Flutter SDK
+  here; iOS builds need owner's Mac) → deploy (after D2).
 
 ## Environment facts
 - Cloud container, ephemeral: anything not pushed is lost. Push after every task once a
