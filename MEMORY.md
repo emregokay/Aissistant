@@ -11,7 +11,9 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 "today's card" (double progression), nutrition + body tracking, notes, settings/targets.
 
 ## Decisions
-- 2026-12-12 — Client: native iOS app in SwiftUI (owner's choice).
+- 2026-12-12 — Client: Flutter (switched from SwiftUI so the kit's mobile template applies;
+  iOS + Android). Monorepo: `backend/` (kit backend) + `mobile/` (kit mobile), root router
+  CLAUDE.md + root `ai-context/contracts.md` (polyglot rule).
 - 2026-12-12 — Backend: own backend, run locally first, deploy later. Built from the
   `altek-context` kit (`altek-context/`, v3.12.0): backend template = TypeScript, NestJS 12
   on Fastify 5, Prisma, PostgreSQL, Redis. Kit private folders (fleet/, knowledge/) are
@@ -19,10 +21,11 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 - 2026-12-12 — Token-saving mode and agent model policy live in `CLAUDE.md`.
 
 ## Open questions (waiting on owner)
-- Kit has no SwiftUI template (mobile = Flutter 3.47). SwiftUI context to be hand-built
-  from the Flutter core's principles, or switch to Flutter? → asked 2026-12-12.
 - Remote git repo for persistence (container is ephemeral). → asked 2026-12-12.
-- Greenfield interview answers (ORCHESTRATOR §Greenfield interview). → asked 2026-12-12.
+- Interview Summary (backend Q0–Q9 + mobile M0–M9) awaiting one confirmation. Proposed:
+  backend modular-monolith, JWT dual transport, Sign in with Apple, tr-TR single, CI gitlab;
+  mobile enterprise profile (for offline-first sync docs; SSO off), bloc, cupertino-native,
+  drift offline-first, rest `/api/v1`, sentry, flavors dev,prod. → asked 2026-12-12.
 
 ## State
 - Repo initialised at `/home/user/planlayici` (local git, no remote yet).
