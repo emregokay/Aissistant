@@ -1,0 +1,3 @@
+{
+  "DEV_API_KEY": "paste DEV_API_KEY from backend/.env here; copy this file to config/dev.local.json (gitignored)"
+}
