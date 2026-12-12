@@ -58,9 +58,14 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   `npm run seed` loads exercise catalog + A/B/C program (idempotent). 31 tests pass.
   contracts.md is exact (shapes, enums). Open: DR5 tombstones never purged, DR6 no
   `PATCH /me/settings`. Client must merge duplicate week/day rows from two offline devices.
-- In progress (opus): Flutter scaffold in `mobile/` — bloc/get_it, go_router, dio, drift,
-  outbox + sync engine, login + dev X-Api-Key (gitignored `config/dev.local.json`), tabs,
-  Görevler end to end, tests, Mac run instructions.
+- Mobile scaffold done and verified 2026-12-12: Flutter app `mobile/` (planlayici, com.altek),
+  flavors dev/prod, bloc/get_it, go_router, dio, drift (14 entities) + outbox + sync engine,
+  login/refresh/sign-out, dev X-Api-Key from gitignored `config/dev.local.json`. Görevler
+  end to end; other tabs placeholders. `flutter analyze` clean, 45 tests pass, live
+  round-trip passed. l10n file `app_tr.arb`. Stand-ins MS1–MS15 in mobile MAINTENANCE_NOTES
+  (biometric, background sync, conflict review, icons, Android release signing). Mac run
+  steps: mobile/ai-context/development/dev-workflow.md §2 (Android emulator: API_BASE_URL
+  http://10.0.2.2:3000 in dev.local.json).
 - Simulator plan (2026-12-12): Remote Control is not in the owner's desktop settings, so the
   owner opens a LOCAL Code session on the Mac on a clone of this repo and asks it to read
   MEMORY.md, start the backend (Docker + Node 26 + backend/.env from .env.example, then

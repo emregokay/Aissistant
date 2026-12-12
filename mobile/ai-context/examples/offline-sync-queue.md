@@ -1,284 +1,198 @@
-# Example: Offline Sync Queue
+# Example: offline sync queue (as built)
 
-A complete offline-first write path for `task`: Drift entity + outbox tables, the repository's transactional write, `SyncEngine` with push → pull, 3-way field merge on `409`, state-management wiring and tests. Rules live in [../standards/offline-first-sync.md](../standards/offline-first-sync.md) and [../standards/local-storage-and-offline.md](../standards/local-storage-and-offline.md); this file is the reference implementation.
-
-## Files
-
-| File | Role |
-|---|---|
-| `lib/core/storage/tables/task_table.dart` | entity table with sync columns |
-| `lib/core/storage/tables/outbox_table.dart` | core outbox (unchanged) |
-| `lib/features/task/data/repositories/task_repository_impl.dart` | stream reads, transactional writes |
-| `lib/core/sync/sync_engine.dart` · `sync_policy.dart` · `conflict_resolver.dart` | the engine |
-| `test/core/sync/sync_engine_test.dart` | behaviour tests |
+The offline-first write path for `task`, abridged from the real files: the Drift tables, the transactional write
+in the local source, `OutboxQueue`, and `SyncEngine` push → pull with server-wins conflicts. The wire contract
+(`POST /sync/push`, `GET /sync/pull`, item results) is root `ai-context/contracts.md` §Sync; the rules are
+[../standards/offline-first-sync.md](../standards/offline-first-sync.md). When this example and the source
+files disagree, the source files win and this example is re-verified ([README.md](README.md)).
 
 ## Tables
 
 ```dart
-// lib/core/storage/tables/task_table.dart
-import 'package:drift/drift.dart';
+// lib/core/storage/tables/sync_columns.dart — mixed into every syncable table
+mixin SyncColumns on Table {
+  TextColumn get id => text()();                                   // UUID v7, minted on the device
+  IntColumn get version => integer().withDefault(const Constant(0))(); // 0 = never synced
+  IntColumn get createdAt => integer().map(const InstantConverter())();
+  IntColumn get updatedAt => integer().map(const InstantConverter())();
+  IntColumn get deletedAt => integer().map(const InstantConverter()).nullable()();
+  TextColumn get syncStatus => textEnum<SyncStatus>()();           // synced | pending | failed
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
 
-enum SyncStatus { synced, pending, failed, conflict }
-
+// lib/core/storage/tables/tasks.dart — fields exactly as contracts.md §Syncable entities
 @DataClassName('TaskRow')
-class TaskTable extends Table {
-  TextColumn get id => text()();                                   // UUID v7, device-generated
-  TextColumn get tenantId => text()();
+class Tasks extends Table with SyncColumns {
   TextColumn get title => text()();
-  TextColumn get notes => text().withDefault(const Constant(''))();
-  TextColumn get status => text()();                               // server-owned
-  IntColumn get version => integer().withDefault(const Constant(0))();
-  IntColumn get updatedAt => integer()();                          // UTC ms
-  IntColumn get deletedAt => integer().nullable()();
-  TextColumn get syncStatus => textEnum<SyncStatus>().withDefault(const Constant('synced'))();
-  TextColumn get baseJson => text().nullable()();                  // server copy while pending
-  @override Set<Column> get primaryKey => {id};
+  TextColumn get area => text()();                                 // wire enum string
+  TextColumn get projectId => text().nullable()();
+  TextColumn get priority => text()();                             // default 'medium' set by the repository
+  TextColumn get dueDate => text().nullable()();                   // YYYY-MM-DD
+  TextColumn get status => text()();
+  IntColumn get completedAt => integer().map(const InstantConverter()).nullable()();
+  TextColumn get note => text().nullable()();
 }
 ```
 
-The `Outbox` table is the core contract verbatim (`seq`, `entity`, `entityId`, `op`, `payload`, `createdAt`, `attempts`, `nextAttemptAt`, `lastError`).
+The outbox table (`OutboxEntries`, with `batchKey` + `sentJson`) is listed in
+[../standards/local-storage-and-offline.md](../standards/local-storage-and-offline.md); `SyncMeta` holds the one
+pull cursor and `last_synced_at`; `SyncConflicts` keeps the local value that lost a `STALE_VERSION`.
 
-## Repository: read streams, write + enqueue in one transaction
+## Write path: entity + outbox row in one transaction
 
 ```dart
-// lib/features/task/data/repositories/task_repository_impl.dart
-final class TaskRepositoryImpl implements TaskRepository {
-  TaskRepositoryImpl(this._db, this._sync, this._clock, this._ids);
-  final AppDatabase _db; final SyncEngine _sync; final Clock _clock; final IdGenerator _ids;
-
-  @override
-  Stream<List<Task>> watchAll() => (_db.select(_db.taskTable)
-        ..where((t) => t.deletedAt.isNull())
-        ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)]))
-      .watch()
-      .map((rows) => rows.map(TaskMapper.fromRow).toList(growable: false));
-
-  @override
-  Future<Result<void>> updateNotes(String id, String notes) async {
-    final now = _clock.now().toUtc().millisecondsSinceEpoch;
-    await _db.transaction(() async {
-      final row = await (_db.select(_db.taskTable)..where((t) => t.id.equals(id))).getSingle();
-      await (_db.update(_db.taskTable)..where((t) => t.id.equals(id))).write(
-        TaskTableCompanion(
-          notes: Value(notes), updatedAt: Value(now),
-          syncStatus: const Value(SyncStatus.pending),
-          baseJson: Value(row.baseJson ?? jsonEncode(row.toJson())), // snapshot the server copy once
-        ),
-      );
-      await _db.enqueueOrCoalesce(entity: 'task', entityId: id, op: OutboxOp.update,
-          patch: {'notes': notes}, baseVersion: row.version, clientUpdatedAt: now);
+// lib/features/tasks/data/sources/task_local_source.dart
+Future<bool> save({required TaskRow after, TaskRow? before}) =>
+    _db.transaction(() async {
+      final next = wireData(after);                    // record fields minus system fields
+      final patch = before == null
+          ? next                                       // create: every field
+          : {
+              for (final e in next.entries)
+                if (!_same(wireData(before)[e.key], e.value)) e.key: e.value,
+            };
+      if (patch.isEmpty) return false;
+      await _db.into(_db.tasks).insertOnConflictUpdate(
+            after.copyWith(syncStatus: SyncStatus.pending),
+          );
+      await _outbox.enqueueUpsert(entity, after.id, patch);
+      return true;
     });
-    _sync.schedule();                       // debounced 2 s inside the engine
-    return const Ok(null);
+
+Future<void> delete(TaskRow row, DateTime now) => _db.transaction(() async {
+  final outcome =
+      await _outbox.enqueueDelete(entity, row.id, neverSynced: row.version == 0);
+  if (outcome == EnqueueOutcome.droppedLocal) {     // the server never saw it
+    await (_db.delete(_db.tasks)..where((t) => t.id.equals(row.id))).go();
+    return;
   }
-}
+  // otherwise: soft delete locally (deletedAt, syncStatus: pending)
+});
 ```
 
-`enqueueOrCoalesce` (on `AppDatabase`) merges the patch into an existing pending `update` row for the same `entityId`, otherwise inserts a new outbox row.
+`TaskRepositoryImpl` validates the draft, mints the id with `IdGenerator.v7()`, calls `save`, then
+`SyncEngine.schedule()` (2 s debounce). It returns `Result<void>` and never throws.
 
-## Sync engine
+`OutboxQueue.enqueueUpsert` merges the patch into the entity's queued row that is not yet in a batch (a `failed`
+row is re-armed to `pending`); a row already frozen into a batch is never edited, so a new row is added.
+
+## Push: a frozen batch, one key, reused on retry
 
 ```dart
-// lib/core/sync/sync_engine.dart
-final class SyncEngine {
-  SyncEngine(this._db, this._api, this._policy, this._status, this._log);
-  final AppDatabase _db; final SyncApi _api; final SyncPolicy _policy;
-  final ValueListenable<NetworkStatus> _status; final AppLogger _log;
-
-  final _state = ValueNotifier<SyncState>(const SyncIdle(lastSyncedAt: null, pending: 0));
-  ValueListenable<SyncState> get state => _state;
-  Future<void>? _running; Timer? _debounce;
-
-  void schedule() {
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(seconds: 2), () => unawaited(sync()));
+// lib/core/sync/sync_engine.dart (abridged)
+Future<_Batch?> _nextBatch({required bool force}) => _db.transaction(() async {
+  final inFlight = await (_db.select(_db.outboxEntries)
+        ..where((o) => o.batchKey.isNotNull())
+        ..orderBy([(o) => OrderingTerm.asc(o.seq)]))
+      .get();
+  if (inFlight.isNotEmpty) {                         // unconfirmed batch: same key, same body
+    final due = inFlight.first.nextAttemptAt;
+    if (!force && due != null && due > _now) return null;
+    final key = inFlight.first.batchKey!;
+    final rows = inFlight.where((r) => r.batchKey == key).toList();
+    return _Batch(key, rows, [for (final r in rows) jsonDecode(r.sentJson!) as Map<String, Object?>]);
   }
-
-  Future<void> sync() => _running ??= _run().whenComplete(() => _running = null); // single-flight
-
-  Future<void> _run() async {
-    if (_status.value != NetworkStatus.online) { _state.value = const SyncPaused(.offline); return; }
-    try {
-      await _push();
-      for (final entity in _policy.entities) { await _pull(entity); }
-      _state.value = SyncIdle(lastSyncedAt: DateTime.now().toUtc(), pending: await _db.outboxCount());
-    } on Failure catch (f) {
-      _state.value = SyncError(f, pending: await _db.outboxCount());
-    }
+  final candidates = /* pending + due rows by seq */ ..limit(batchSize);   // batchSize = 100
+  final key = _ids.v4();                                                   // the Idempotency-Key
+  for (final row in candidates) {
+    final mutation = await _mutationFor(row);        // {entity, op, id, baseVersion?, data?}
+    // freeze: write batchKey + sentJson on the row before anything is sent
   }
+  return _Batch(key, rows, mutations);
+});
 
-  Future<void> _push() async {
-    final rows = await _db.dueOutbox(limit: 50);           // nextAttemptAt <= now, FIFO by seq
-    final blocked = <String>{};
-    for (final (i, row) in rows.indexed) {
-      if (blocked.contains(row.entityId)) continue;
-      _state.value = SyncPushing(done: i, total: rows.length);
-      switch (await _api.send(row, idempotencyKey: '${row.seq}-${await _db.deviceId()}')) {
-        case Ok(value: final res):
-          await _db.transaction(() async {
-            await _db.markSynced(row.entity, row.entityId, version: res.version, updatedAt: res.updatedAt);
-            await _db.deleteOutbox(row.seq);
-          });
-        case Err(failure: ServerFailure(status: 409, cause: DioException(response: Response(data: final Map<String, Object?> serverRow)))):
-          await _resolveConflict(row, serverRow);           // 409 body = server row; no extra Failure leaf
-        case Err(failure: ValidationFailure() || ServerFailure(code: >= 400 && < 500)):
-          await _db.failOutbox(row.seq, retry: false); blocked.add(row.entityId);
-        case Err(failure: UnauthorizedFailure() || ForbiddenFailure()):
-          _state.value = const SyncPaused(.unauthenticated); return;
-        case Err(failure: final f):
-          final attempts = row.attempts + 1;
-          final delay = Duration(seconds: math.min(math.pow(2, attempts).toInt(), 300));
-          await _db.bumpOutbox(row.seq, attempts: attempts, nextAttemptAt: DateTime.now().add(delay), error: f.toString());
-          blocked.add(row.entityId);
-          if (attempts >= 5) await _db.markFailed(row.entity, row.entityId);
-      }
-    }
-  }
-
-  Future<void> _pull(String entity) async {
-    _state.value = SyncPulling(entity);
-    var cursor = await _db.syncCursor(entity);
-    do {
-      final page = await _api.delta(entity, since: cursor, limit: 200);
-      await _db.transaction(() async {
-        for (final remote in page.rows) {
-          final local = await _db.rowOf(entity, remote.id);
-          if (local?.syncStatus == SyncStatus.pending) continue;      // §4 merge happens on push
-          remote.deletedAt == null ? await _db.upsertFromServer(entity, remote) : await _db.tombstone(entity, remote.id);
-        }
-        await _db.setSyncCursor(entity, page.nextCursor);              // only after the page committed
-      });
-      cursor = page.nextCursor;
-    } while (page.hasMore);
-  }
+Future<Map<String, Object?>> _mutationFor(OutboxEntry row) async {
+  final version = await _versionOf(row.entity, row.entityId);
+  return {
+    'entity': row.entity,
+    'op': row.op.name,                               // upsert | delete
+    'id': row.entityId,
+    if (version > 0) 'baseVersion': version,
+    if (row.op == OutboxOp.upsert) 'data': jsonDecode(row.payload),
+  };
 }
 ```
 
-## Conflict resolution (`409`)
+## Item results
 
 ```dart
-// lib/core/sync/conflict_resolver.dart
-Future<void> _resolveConflict(OutboxRow row, Map<String, Object?> server) async {
-  final local = await _db.rowOf(row.entity, row.entityId);
-  final base = jsonDecode(local!.baseJson!) as Map<String, Object?>;
-  final patch = jsonDecode(row.payload) as Map<String, Object?>;
-  final rules = _policy.forEntity(row.entity);
-  final merged = <String, Object?>{}; final conflicts = <String>[];
-
-  for (final field in patch.keys) {
-    final localChanged = patch[field] != base[field];
-    final serverChanged = server[field] != base[field];
-    if (rules.serverOwnedFields.contains(field)) continue;           // server-wins: drop silently, log once below
-    if (localChanged && !serverChanged) merged[field] = patch[field]; // only we changed it
-    else if (localChanged && serverChanged) conflicts.add(field);     // both changed → user decides
-  }
-  await _db.transaction(() async {
-    await _db.upsertFromServer(row.entity, server, keepPending: conflicts.isNotEmpty || merged.isNotEmpty);
-    await _db.deleteOutbox(row.seq);
-    if (conflicts.isNotEmpty) {
-      await _db.markConflict(row.entity, row.entityId, fields: conflicts, localPatch: patch);
-    } else if (merged.isNotEmpty) {
-      await _db.enqueueOrCoalesce(entity: row.entity, entityId: row.entityId, op: OutboxOp.update,
-          patch: merged, baseVersion: server['version'] as int, clientUpdatedAt: DateTime.now().toUtc().millisecondsSinceEpoch);
-    }
-  });
-  _log.warn('sync.conflict entity=${row.entity} fields=${conflicts.length}');       // no values
+if (result.applied) {
+  await _deleteRow(row.seq);
+  await _storeServerCopy(row.entity, row.entityId, result.record); // only `version` if newer edits are queued
+  continue;
+}
+switch (result.code) {
+  case 'STALE_VERSION':
+    await _serverWins(row, result);   // drop queued rows of the id, note in SyncConflicts, store server copy
+  case 'NOT_FOUND':
+    await _deleteRow(row.seq);
+  default:                            // VALIDATION_ERROR: row + entity `failed`, visible, not retried
+    await _markRowFailed(row, jsonEncode(result.errors ?? const {}));
 }
 ```
 
-`SyncReviewScreen` reads `markConflict` rows (`syncStatus == conflict`, `conflictJson`) and re-queues a patch with the chosen fields and the current server `version`.
+Batch-level failures (`_onBatchFailure`):
 
-## Wiring
+| Failure | Effect |
+|---|---|
+| `UnauthorizedFailure` / `ForbiddenFailure` | batch kept, run stops, engine `SyncPaused`; the session layer refreshes or signs out |
+| `ServerFailure(code: 'IDEMPOTENCY_KEY_PAYLOAD_MISMATCH')` | batch released; re-frozen under a new key next run |
+| `ValidationFailure` (envelope refused) | every row of the batch `failed` (a client bug) |
+| anything else (timeout, offline, 5xx, 429) | `attempts + 1`, `nextAttemptAt = now + min(2^attempts, 300) s` or `Retry-After`; key and body kept |
+
+## Pull: cursor until `hasMore == false`
 
 ```dart
-// lib/app/di/injection.dart (injectable module)
-@lazySingleton
-SyncEngine syncEngine(AppDatabase db, SyncApi api, SyncPolicy policy, ConnectivityService net, AppLogger log) {
-  final engine = SyncEngine(db, api, policy, net.status, log);
-  net.onlineRestored.listen((_) => unawaited(engine.sync()));
-  getIt<AppLifecycle>().resumedAfter(const Duration(minutes: 5)).listen((_) => unawaited(engine.sync()));
-  return engine;
+Future<Failure?> _pull() async {
+  var cursor = await _meta(_cursorKey);
+  while (true) {
+    final result = await _api.pull(cursor: cursor);  // limit 200
+    switch (result) {
+      case Err(:final failure):
+        return failure;                              // the last saved cursor stays
+      case Ok(value: final page):
+        await _db.transaction(() async {
+          final queued = await _queuedIds();
+          for (final change in page.changes) {
+            final id = change.record['id'];
+            if (id is! String || queued.contains(id)) continue; // local edit still queued
+            await _upsertServerRow(change.entity, change.record); // tombstones included
+          }
+          if (page.cursor != null) await _setMeta(_cursorKey, page.cursor!);
+        });
+        cursor = page.cursor ?? cursor;
+        if (!page.hasMore) return null;
+    }
+  }
 }
-// SyncStatusCubit exposes engine.state as a BlocBuilder-friendly stream for SyncStatusChip.
 ```
 
-The background entry point ([../standards/background-and-lifecycle.md](../standards/background-and-lifecycle.md)) constructs the same engine against `AppDatabase` with `shareAcrossIsolates: true` and returns `engine.state.value is! SyncError`.
+`_upsertServerRow` looks the entity up in `SyncRegistry` (wire name → `Row.fromJson`) and writes the row as
+`synced`; unknown entity names are skipped and logged.
 
 ## Tests
 
 ```dart
 // test/core/sync/sync_engine_test.dart
-void main() {
-  late AppDatabase db; late FakeSyncApi api; late SyncEngine engine; late ValueNotifier<NetworkStatus> net;
-  setUp(() {
-    db = AppDatabase.forTesting(NativeDatabase.memory());
-    api = FakeSyncApi(); net = ValueNotifier(NetworkStatus.online);
-    engine = SyncEngine(db, api, testPolicy, net, FakeLogger());
-  });
-  tearDown(() => db.close());
+test('a retried batch reuses its Idempotency-Key and body', () async {
+  await tasks.save(after: row('a'));
+  await tasks.save(after: row('b'));
+  api.pushAnswers.add(const TimeoutFailure());
+  await engine.sync();
+  expect(engine.state.value, isA<SyncError>());
 
-  test('drains FIFO and sends the seq as idempotency key', () async {
-    await db.seedPending(['a', 'b', 'c']);
-    await engine.sync();
-    expect(api.sent.map((s) => s.row.entityId), ['a', 'b', 'c']);
-    expect(api.sent.first.idempotencyKey, startsWith('1-'));
-    expect(await db.outboxCount(), 0);
-  });
-
-  test('coalesces two updates of one entity into one request', () async {
-    await repo(db, engine).updateNotes('a', 'first');
-    await repo(db, engine).updateNotes('a', 'second');
-    expect(await db.outboxCount(), 1);
-    await engine.sync();
-    expect(jsonDecode(api.sent.single.row.payload), containsPair('notes', 'second'));
-  });
-
-  test('backs off 2^n seconds and marks failed after 5 attempts', () async {
-    api.failWith(const NetworkFailure());
-    await db.seedPending(['a']);
-    for (var i = 1; i <= 5; i++) { await engine.sync(); await db.fastForwardOutbox(); }
-    final row = await db.rowOf('task', 'a');
-    expect(row!.syncStatus, SyncStatus.failed);
-    expect(api.attempts, 5);
-  });
-
-  test('409 with both sides changed → conflict; one side changed → merged and re-queued', () async {
-    await db.seedServerRow('a', {'notes': 'base', 'title': 'base', 'version': 3});
-    await repo(db, engine).updateNotes('a', 'mine');
-    api.conflictWith({'notes': 'theirs', 'title': 'base', 'version': 4});
-    await engine.sync();
-    expect((await db.rowOf('task', 'a'))!.syncStatus, SyncStatus.conflict);
-  });
-
-  test('pull never advances the cursor on a failed page and skips pending rows', () async {
-    api.deltaPages = [page(rows: 3, next: 'c1'), throwing(const TimeoutFailure())];
-    await engine.sync();
-    expect(await db.syncCursor('task'), 'c1');
-    expect(engine.state.value, isA<SyncError>());
-  });
-
-  test('sync() is single-flight', () async {
-    final f1 = engine.sync(); final f2 = engine.sync();
-    expect(identical(f1, f2), isTrue);
-    await f1;
-  });
-
-  test('offline → paused, no requests', () async {
-    net.value = NetworkStatus.offline;
-    await engine.sync();
-    expect(engine.state.value, const SyncPaused(.offline));
-    expect(api.sent, isEmpty);
-  });
-}
+  await tasks.save(after: row('c'));                 // stays out of the unconfirmed batch
+  await engine.sync(force: true);
+  expect(api.pushes[1].key, api.pushes[0].key);
+  expect(jsonEncode(api.pushes[1].mutations), jsonEncode(api.pushes[0].mutations));
+  expect(api.pushes[2].key, isNot(api.pushes[0].key));
+  expect(api.pushes[2].mutations.single['id'], 'c');
+  expect(await outbox(), isEmpty);
+});
 ```
 
-## Checklist when adding a synced entity
-
-1. Table with the sync columns; `schemaVersion` bump + migration step; add to `AppDatabase.userTables`.
-2. `SyncPolicy.forEntity('<entity>')` row: default policy, `serverOwnedFields`, `mergeableFields`.
-3. Repository: stream reads, transactional writes through `enqueueOrCoalesce`, `_sync.schedule()`.
-4. `SyncApi.send` / `delta` routes for the entity; server returns `version` + `updatedAt`.
-5. Row marker (`SyncBadge`) in the list tile; detail banner for `conflict` / `failed`.
-6. Tests: the seven cases above for the new entity's policy.
-
-See also: [../standards/offline-first-sync.md](../standards/offline-first-sync.md) · [../standards/local-storage-and-offline.md](../standards/local-storage-and-offline.md) · [../standards/background-and-lifecycle.md](../standards/background-and-lifecycle.md) · [../standards/networking.md](../standards/networking.md) · [../development/testing.md](../development/testing.md)
+Other cases in the same file: push before pull, cursor paging, tombstones, queued rows never overwritten by pull,
+`STALE_VERSION` → server copy + conflict note, `VALIDATION_ERROR` kept as `failed`, backoff, 100-item batches,
+`NOT_FOUND`, unauthorized pause, single-flight. The live proof is `test/integration/sync_round_trip_test.dart`
+(`flutter test --tags integration` with `DEV_API_KEY` set).

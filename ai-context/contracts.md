@@ -20,13 +20,13 @@ same task. Status: **planned** = agreed, not implemented; **server live** = impl
 
 | Method · path | Purpose | Server | Client | Status |
 |---|---|---|---|---|
-| `POST /auth/login` | `{ username, password }` → `{ user, tokenDelivery: "json", accessToken, refreshToken, accessTokenExpiresAt }` | `identity` | `features/auth` | server live |
-| `POST /auth/refresh` | `{ refreshToken }` → rotated bundle (same shape) | `identity` | `core/network` | server live |
-| `DELETE /sessions` | sign out this device (revokes the access token's session) → 204 | `identity` | `features/settings` | server live |
+| `POST /auth/login` | `{ username, password }` → `{ user, tokenDelivery: "json", accessToken, refreshToken, accessTokenExpiresAt }` | `identity` | `features/auth` | live |
+| `POST /auth/refresh` | `{ refreshToken }` → rotated bundle (same shape) | `identity` | `core/auth` (token_refresher) | live |
+| `DELETE /sessions` | sign out this device (revokes the access token's session) → 204 | `identity` | `core/auth` (from `features/settings`) | live |
 | `GET /me` | `{ id, username, displayName, createdAt }` | `identity` | `features/settings` | server live |
 | `PATCH /me/settings` | targets (gym days/week, protein, kcal, water, sleep, load step); table `UserSettings` exists, route not yet | `identity` | `features/settings` | planned |
-| `GET /sync/pull?cursor=&limit=` | changes since cursor, all syncable entities, tombstones included (§Sync) | `sync` | `core/sync` | server live |
-| `POST /sync/push` | batch of outbox mutations, one result per item (§Sync) | `sync` | `core/sync` | server live |
+| `GET /sync/pull?cursor=&limit=` | changes since cursor, all syncable entities, tombstones included (§Sync) | `sync` | `core/sync` | live |
+| `POST /sync/push` | batch of outbox mutations, one result per item (§Sync) | `sync` | `core/sync` | live |
 
 Domain CRUD goes through sync only; per-entity REST routes are added when a screen needs a server-side read model (progress, weekly summary).
 
@@ -57,6 +57,29 @@ with at most the shown fraction digits. References must name a row of the same u
 
 No uniqueness on `week.startDate` or `daily_check_in.date`: two offline devices can each create one; the
 client shows the oldest (`createdAt`) and offers to merge.
+
+## Enums
+
+Wire values are lower_snake strings; an unknown value is a `VALIDATION_ERROR`. (Added 2026-12-12 from the
+backend Prisma schema, which already referenced this section.)
+
+| Field | Values |
+|---|---|
+| `time_block.category` | `work` `course` `gym` `personal` `rest` |
+| `time_block.status` | `planned` `done_as_planned` `done_other` `skipped` |
+| `task.status` | `todo` `in_progress` `waiting` `done` |
+| `task.priority` | `high` `medium` `low` |
+| `task.area`, `note.area` | `work` `course` `gym` `nutrition` `personal` `meeting` `idea` |
+| `project.status` | `active` `on_hold` `idea` `done` |
+| `program_item.day`, `workout_set.day` | `a` `b` `c` `cardio` `other` |
+| `weekly_goal.mark` | `done` `in_progress` `missed` |
+| `daily_check_in.mood` | `great` `good` `normal` `bad` `awful` |
+| `daily_check_in.nutritionRating` | `very_good` `good` `fair` `poor` |
+| `meal.meal` | `breakfast` `snack` `lunch` `pre_workout` `post_workout` `dinner` `night` |
+| `course_deadline.kind` | `midterm` `final` `quiz` `assignment` `project` `presentation` `other` |
+| `course_deadline.status` | `pending` `preparing` `completed` |
+| `course_topic.status` | `not_started` `studying` `done` `needs_review` |
+| `note.action` | `required` `task_created` `none` |
 
 ## Sync
 

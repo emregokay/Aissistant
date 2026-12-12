@@ -1,0 +1,4 @@
+{
+  "_README": "Copy to config/dev.local.json (gitignored). Paste DEV_API_KEY from backend/.env to skip login; leave it empty to use the login screen. Android emulator: add \"API_BASE_URL\": \"http://10.0.2.2:3000\".",
+  "DEV_API_KEY": ""
+}

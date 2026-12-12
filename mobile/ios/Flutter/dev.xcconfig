@@ -1,0 +1,3 @@
+// Flavor dev: installs beside prod.
+PRODUCT_BUNDLE_IDENTIFIER = com.altek.planlayici.dev
+APP_DISPLAY_NAME = Planlayıcı Dev

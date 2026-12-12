@@ -24,7 +24,7 @@ lib/
 │   ├── auth/                      # session_manager.dart, token_store.dart, auth_state.dart, permission.dart (auth.rbac: Permission enum + can())
 │   ├── theme/                     # app_theme.dart, app_tokens.dart (ThemeExtension), app_style.dart (slot class), style_pack.dart (the ONLY file a design style edits), theme_context.dart (context.colors/.text/.tokens/.style), app_typography.dart, app_motion.dart, app_assets.dart
 │   ├── widgets/                   # App* catalog: app_scaffold, app_button, app_text_field, app_card, app_list_tile, app_sheet, app_dialog, app_snack_bar, app_empty_state, app_error_view, app_skeleton, app_refresh, app_image, app_badge, app_chip, app_segmented_control, app_progress (.dart), offline_banner.dart, force_update_gate.dart, widgets.dart (barrel)
-│   ├── l10n/                      # arb/ (app_en.arb, app_tr-TR.arb), generated/ (gen-l10n output → AppLocalizations), l10n.dart (context.l10n)
+│   ├── l10n/                      # arb/ (app_tr.arb), generated/ (gen-l10n output → AppLocalizations), l10n.dart (context.l10n)
 │   ├── analytics/                 # analytics_service.dart (always; Noop sink when analytics is off), analytics_event.dart, consent_service.dart, collection_gate.dart, sinks/ (mobile.analytics)
 │   ├── logging/                   # app_logger.dart, redaction.dart, crash_reporter.dart (CrashReporter facade)
 │   ├── platform/                  # connectivity_service.dart, permission_service.dart, haptics.dart, app_lifecycle.dart, device_identity.dart, pending_navigation.dart, push_router.dart + push_service.dart (mobile.push), deep_link_service.dart (mobile.deep_links), pigeon/*.g.dart (mobile.native_code)

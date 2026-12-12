@@ -1,0 +1,3 @@
+// Flavor prod.
+PRODUCT_BUNDLE_IDENTIFIER = com.altek.planlayici
+APP_DISPLAY_NAME = Planlayıcı

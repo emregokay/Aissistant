@@ -12,7 +12,7 @@ disagree, the standard wins and the example is a defect to fix in the same PR.
 | 2 | Copy the file skeleton under `lib/features/<feature>/` exactly as the tree in [../architecture/project-structure.md](../architecture/project-structure.md) shows it |
 | 3 | Rename every placeholder together: `task` (file and variable stem, e.g. `order`), `tasks` (folder, route path, list names, e.g. `orders`), `Task` (class stem, e.g. `Order`) |
 | 4 | Change only the domain: fields, endpoint paths, filter shape, copy keys. Keep the shape: layers, `Result<T>`, guards, `App*` widgets, typed routes |
-| 5 | Run `dart run build_runner build --delete-conflicting-outputs`, then the tests the example lists |
+| 5 | Run `dart run build_runner build`, then the tests the example lists |
 
 HARD RULE: an example is copied and renamed, never re-designed; a feature that "simplifies" the layering
 (skips the repository, swaps `App*` widgets for raw Material, adds a second state library) is rejected

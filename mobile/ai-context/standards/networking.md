@@ -18,13 +18,13 @@ import 'package:planlayici/core/errors/result.dart';
 import 'package:planlayici/core/network/api_envelope.dart';
 
 final class ApiClient {
-  /// The only `Dio(` in lib/; baseUrl = AppEnv.apiBaseUrl + '/v1'.
+  /// The only `Dio(` in lib/; baseUrl = AppEnv.apiRoot = AppEnv.apiBaseUrl + '/api/v1' (contracts.md §Transport).
   factory ApiClient.build(AppEnv env, DeviceIdentity identity, ConnectivityService connectivity, {QueuedInterceptor Function(Dio bare)? auth});
 
   Future<Result<Fetched<T>?>> get<T>(String path, {Map<String, Object?>? query, // Ok(null) = 304, cache is fresh
       CancelToken? cancelToken, String? etag, required T Function(Object? json) decode});
   Future<Result<PagedResult<T>?>> getPage<T>(String path, {Map<String, Object?>? query, CancelToken? cancelToken,
-      String? etag, required T Function(Object? json) decodeItem});  // data: list → items; meta.next_cursor, meta.request_id, ETag
+      String? etag, required T Function(Object? json) decodeItem});  // data: list → items; meta cursor, ETag
   Future<Result<T>> post<T>(String path, {Object? body, CancelToken? cancelToken,
       String? idempotencyKey, required T Function(Object? json) decode});
   Future<Result<T>> put<T>(String path, {Object? body, CancelToken? cancelToken, required T Function(Object? json) decode});
@@ -38,9 +38,15 @@ final class ApiClient {
 
 `decode` receives the unwrapped envelope `data` and calls `XxxDto.fromJson`; the client never knows DTO
 types ([models-and-serialization.md](models-and-serialization.md)). Response metadata reaches a
-source only through `Fetched<T>` (`value`, `etag` from the `ETag` header, `requestId` from `meta.request_id`; in
+source only through `Fetched<T>` (`value`, `etag` from the `ETag` header, `requestId` from the `X-Request-Id` response header; in
 `api_envelope.dart`) and `PagedResult<T>` ([repositories-and-caching.md](repositories-and-caching.md)). DI exposes one
 app-lifetime instance ([../architecture/dependency-injection.md](../architecture/dependency-injection.md)).
+
+As built (2026-12-12): `ApiClient.build({baseUrl, tokens, signals, ids, devApiKey, adapter})` exposes `get`, `post`
+(auto `Idempotency-Key`, `skipAuth` for login/refresh), `delete(timeout:)` and `cancelAll()`; `put`, `patch`,
+`upload`, ETags and `getPage` are added with their first caller. Interceptors today: `IdentityHeadersInterceptor`
+(`X-Request-Id`, `Accept-Language: tr-TR`) and `AuthInterceptor` (Bearer, or `X-Api-Key` in the dev flavor when
+`DEV_API_KEY` is set and no session exists — never both).
 
 ## Interceptor chain (fixed order)
 
@@ -63,7 +69,7 @@ including `catch` blocks — a missed call stalls the queue.
 |---|---|---|
 | `Accept` | `application/json` | `BaseOptions.headers` |
 | `Accept-Language` | active app locale BCP-47 (`tr-TR`), read per request | `DeviceIdentity.locale` |
-| `X-Request-Id` | UUID v4, new per logical request; the server echoes it as `meta.request_id` / `error.request_id` | `IdentityHeadersInterceptor` |
+| `X-Request-Id` | UUID v4, new per logical request; the server echoes it in the `X-Request-Id` response header and as `error.requestId` | `IdentityHeadersInterceptor` |
 | `X-Device-Id` | UUID v4 generated once, kept in secure storage under `StorageKeys.deviceId` | `DeviceIdentity` |
 | `X-App-Version` | `package_info_plus` `version+buildNumber` | `DeviceIdentity` |
 | `X-App-Platform` | `ios` \| `android` (lowercase) | `DeviceIdentity` |
@@ -138,8 +144,9 @@ line of defence ([forms-and-validation.md](forms-and-validation.md)).
 
 ## Envelope and conditional requests
 
-Success bodies are `{ "data": …, "meta": { "next_cursor"?, "request_id" } }`; error bodies are
-`{ "error": { "code", "message", "details": { "fields"? }, "request_id" } }` (`core/network/api_envelope.dart`).
+Success bodies are `{ "data": …, "meta"? }`; error bodies are
+`{ "error": { "code", "message", "details"?: { "formErrors", "fieldErrors" }, "requestId"? } }` (backend
+`standards/response-format.md`, parsed by `ApiErrorBody` in `core/network/api_envelope.dart`).
 `ApiClient` unwraps `data`; `meta` is read only by `getPage` (cursor, request id) and `get` (request id). `get(etag:)` sends
 `If-None-Match` and sets `validateStatus` so 304 returns `Ok(null)` meaning "cache is fresh"; the
 repository decides TTLs and storage ([repositories-and-caching.md](repositories-and-caching.md)).

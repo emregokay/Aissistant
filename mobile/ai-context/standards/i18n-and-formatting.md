@@ -8,10 +8,10 @@ widgets, and makes the primary locale `tr-TR` a configuration value rather than 
 
 | | Mode A `single-language` | Mode B `multi-language` (`i18n.multi`) |
 |---|---|---|
-| ARB files | ONE: `app_tr-TR.arb` (also the template) | template `app_en.arb` + one `app_<locale>.arb` per shipped locale |
-| `supportedLocales` | `[Locale('tr-TR')]` | `AppLocalizations.supportedLocales` |
+| ARB files | ONE: `app_tr.arb` with `@@locale: tr` (also the template; gen-l10n needs a base-language file, so not `app_tr-TR.arb`) | template `app_en.arb` + one `app_<locale>.arb` per shipped locale |
+| `supportedLocales` | `[Locale('tr')]` | `AppLocalizations.supportedLocales` |
 | Locale switcher | none | Settings → Language, persisted (`StorageKeys.locale`) |
-| Formatting locale | constant `tr-TR` | active `Localizations.localeOf(context)` |
+| Formatting locale | constant `tr_TR` (`initializeDateFormatting('tr_TR')` in `bootstrap()`) | active `Localizations.localeOf(context)` |
 | Why gen-l10n in Mode A | generated Dart, zero runtime JSON; ICU plurals; a Mode A → B migration adds ARB files only | — |
 
 HARD RULE: the modes never mix — a Mode A project has exactly one ARB file and no locale switcher; a Mode B project has zero hardcoded fallbacks (`?? 'Some text'`) and every ARB file carries every key. `flutter gen-l10n` with a non-empty `untranslated-messages-file` fails CI for release locales.
@@ -20,7 +20,7 @@ HARD RULE: the modes never mix — a Mode A project has exactly one ARB file and
 
 | Artifact | Content |
 |---|---|
-| `pubspec.yaml` | `flutter_localizations: sdk: flutter`, `intl: any` (resolves to the SDK-pinned intl 0.20.3, 2026-07), `flutter: generate: true` |
+| `pubspec.yaml` | `flutter_localizations: sdk: flutter`, `intl: ^0.20.3` (the SDK-pinned version), `flutter: generate: true` |
 | `l10n.yaml` | below; explicit output, no synthetic package |
 | `lib/core/l10n/arb/` | ARB sources, committed |
 | `lib/core/l10n/generated/` | `app_localizations*.dart`, committed, excluded from coverage and lints ([coding-style.md](coding-style.md)) |
@@ -29,14 +29,12 @@ HARD RULE: the modes never mix — a Mode A project has exactly one ARB file and
 ```yaml
 # l10n.yaml
 arb-dir: lib/core/l10n/arb
-template-arb-file: app_en.arb            # Mode A: app_tr-TR.arb
+template-arb-file: app_tr.arb            # this app (Mode A); Mode B: app_en.arb
 output-dir: lib/core/l10n/generated
 output-localization-file: app_localizations.dart
 output-class: AppLocalizations
-synthetic-package: false
 nullable-getter: false
-untranslated-messages-file: build/l10n/untranslated.json
-use-escaping: true
+# planned with tool/l10n_check.sh: untranslated-messages-file, use-escaping
 ```
 
 slang 4.19.2 (2026-09) is the only accepted alternative, as a project-wide replacement decided at project start — never beside gen-l10n.

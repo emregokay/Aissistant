@@ -1,0 +1,4 @@
+tags:
+  integration:
+    # Needs a running backend and DEV_API_KEY in the environment; skipped
+    # (not failed) without it. See development/dev-workflow.md §2.

@@ -14,7 +14,7 @@ final class ApiEnvelope {
   const ApiEnvelope({required this.data, required this.meta});
   final Object? data;
   final Map<String, Object?> meta;
-  String? get requestId => switch (meta['request_id']) { final String s => s, _ => null };
+  // request id: read from the X-Request-Id response header, not from meta
   String? get nextCursor => switch (meta['next_cursor']) { final String s => s, _ => null };
 
   /// Throws [FormatException] on contract violation → ServerFailure(INVALID_RESPONSE) via ErrorMapper.
@@ -25,20 +25,20 @@ final class ApiEnvelope {
       };
 }
 
-/// How response metadata reaches a source: value + ETag header + meta.request_id (networking.md).
+/// How response metadata reaches a source: value + ETag header + X-Request-Id header (networking.md).
 final class Fetched<T> { const Fetched(this.value, {this.etag, this.requestId}); final T value; final String? etag, requestId; }
 
 final class ApiErrorBody {
   const ApiErrorBody({this.code, this.message, this.fields, this.requestId});
   final String? code, message, requestId;
-  final Map<String, List<String>>? fields; // error.details.fields → ValidationFailure.fields
+  final Map<String, List<String>>? fields; // error.details.fieldErrors → ValidationFailure.fields
 
   static ApiErrorBody? tryParse(Object? body) {
     if (body case {'error': final Map<String, Object?> e}) {
       final d = e['details'];
-      final raw = d is Map<String, Object?> ? d['fields'] as Map<String, Object?>? : null;
+      final raw = d is Map<String, Object?> ? d['fieldErrors'] as Map<String, Object?>? : null;
       return ApiErrorBody(code: e['code'] as String?, message: e['message'] as String?,
-          requestId: e['request_id'] as String?,
+          requestId: e['requestId'] as String?,
           fields: raw?.map((k, v) => MapEntry(k, (v as List?)?.cast<String>() ?? const [])));
     }
     return null;
@@ -278,10 +278,10 @@ test('headerSafe strips non-latin1 and transliterates Turkish', () {
 });
 
 // test/core/errors/error_mapper_test.dart
-test('422 with fields maps to ValidationFailure', () {
+test('422 with fieldErrors maps to ValidationFailure', () {
   final e = DioException.badResponse(statusCode: 422, requestOptions: RequestOptions(),
       response: Response(requestOptions: RequestOptions(), statusCode: 422,
-          data: {'error': {'code': 'VALIDATION_FAILED', 'details': {'fields': {'email': ['invalid']}}}}));
+          data: {'error': {'code': 'VALIDATION_ERROR', 'details': {'formErrors': [], 'fieldErrors': {'email': ['invalid']}}}}));
   expect(ErrorMapper.toFailure(e, StackTrace.empty),
       isA<ValidationFailure>().having((f) => f.fields['email'], 'email', ['invalid']));
 });

@@ -107,7 +107,7 @@ the Linux CI image; platform goldens are gitignored.
 | `Task` round-trip | list → pull-to-refresh → detail → back keeps the scroll offset |
 | Offline | `$.native.disableWifi()` shows the offline banner; `enableWifi()` auto-retries and clears it |
 
-- Backend: a fake `ApiClient` adapter (`DioAdapter` stub) or a staging flavor with seeded accounts; never prod.
+- Backend: a fake `ApiClient` adapter (`DioAdapter` stub) or the local backend through `test/integration/` (`--tags integration`, `DEV_API_KEY`); never prod.
 - Perf runs (`traceAction` + `TimelineSummary`) are separate targets under `integration_test/perf/`
   ([../standards/performance-budgets.md](../standards/performance-budgets.md)).
 

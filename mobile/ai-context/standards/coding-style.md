@@ -112,6 +112,9 @@ linter:
   rules: { public_member_api_docs: false, prefer_final_locals: true, avoid_dynamic_calls: true }
 ```
 
+As built: the exclude list also holds `**/*.config.dart` (injectable) and `build/**`, and
+`unnecessary_type_name_in_constructor` is off — Dart 3.13 `new(...)` constructors clash with freezed output.
+
 - Alternative, only when the team declines the strict set: `include: package:flutter_lints/flutter.yaml`
   (flutter_lints 6.0.0, 2025-06; official, minimal, const lints removed) plus the same `analyzer:` block
   and re-enabled `prefer_const_constructors`, `prefer_const_literals_to_create_immutables`.

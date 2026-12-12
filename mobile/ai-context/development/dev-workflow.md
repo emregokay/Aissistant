@@ -21,18 +21,34 @@ mechanics are owned by [../operations/ci-cd-and-release.md](../operations/ci-cd-
 
 | Task | Command |
 |---|---|
-| Run a flavor | `tool/run.sh dev` → `flutter run --flavor dev --dart-define-from-file=config/dev.json` ([../operations/build-flavors-and-environments.md](../operations/build-flavors-and-environments.md)) |
-| Codegen (freezed, json_serializable, go_router_builder, state-management generator) | `dart run build_runner build --delete-conflicting-outputs`; watch: `dart run build_runner watch -d` (build_runner 2.16.1, 2026-09) |
+| Run a flavor | `tool/run.sh dev` → `flutter run --flavor dev --dart-define-from-file=config/dev.json --dart-define-from-file=config/dev.local.json` ([../operations/build-flavors-and-environments.md](../operations/build-flavors-and-environments.md)) |
+| Codegen (freezed, json_serializable, go_router_builder, state-management generator) | `dart run build_runner build`; watch: `dart run build_runner watch` (build_runner 2.16.1 dropped `--delete-conflicting-outputs`) |
 | Codegen drift check | `dart run build_runner build --only-check` — the CI proof that committed files match ([../standards/models-and-serialization.md](../standards/models-and-serialization.md)) |
 | Strings | `flutter gen-l10n` then `tool/l10n_check.sh` (untranslated, unused, literal grep) ([../standards/i18n-and-formatting.md](../standards/i18n-and-formatting.md)) |
 | Format | `dart format .` (page width 80, `trailing_commas: automate`) ([../standards/coding-style.md](../standards/coding-style.md)) |
 | Analyze | `flutter analyze --fatal-infos --fatal-warnings` (very_good_analysis 11.0.0, 2026-09) |
 | Import ban | `dart run tool/check_imports.dart` — fails on `features/<a>` → `features/<b>`, `core/` → `features/`, any `../` import ([../architecture/architecture.md](../architecture/architecture.md)) |
-| Tests | `flutter test --test-randomize-ordering-seed random`; coverage: `flutter test --coverage && tool/coverage_gate.sh coverage/lcov.info` |
+| Tests | `flutter test --test-randomize-ordering-seed random`; round trip against a running backend: `DEV_API_KEY=… flutter test --tags integration`; coverage: `flutter test --coverage && tool/coverage_gate.sh coverage/lcov.info` |
 | Goldens | `flutter test --tags golden`; update ONLY on the Linux CI image with `--update-goldens` ([testing.md](testing.md) §4) |
 | Everything above | `tool/ci.sh` — stages 2–9 in CI order; also the `pre-push` hook |
 | Device flows | `patrol test` on one Android API 36 emulator + one iOS 26 simulator (patrol 4.10.0, 2026-09) |
 | Perf | `flutter drive --profile` on a physical low/mid-tier device ([../standards/performance-budgets.md](../standards/performance-budgets.md)) |
+
+### Run on the owner's Mac (iOS simulator or Android emulator)
+
+1. Install Flutter 3.47.9 (stable, from flutter.dev) and Xcode 26 with an iOS simulator runtime; for Android,
+   Android Studio with an API 26+ emulator. Check with `flutter doctor`.
+2. Start the backend from the repo root: `cd backend && docker compose -f compose.dev.yml up -d`, then
+   `set -a && . ./.env && set +a && npm run dev` (Node 26; first run: `npm run bootstrap:owner` and `npm run seed`).
+   Health: `curl http://127.0.0.1:3000/health`.
+3. In `mobile/`: `cp config/dev.local.example.json config/dev.local.json` and paste the backend's `DEV_API_KEY`
+   (the file is gitignored; with the key the dev flavor skips login, without it the login screen appears).
+4. `flutter pub get`, then `open -a Simulator` and
+   `flutter run --flavor dev --dart-define-from-file=config/dev.json --dart-define-from-file=config/dev.local.json`
+   (same as `tool/run.sh dev`).
+5. The iOS simulator reaches the Mac's `127.0.0.1` directly. The Android emulator does not: put
+   `"API_BASE_URL": "http://10.0.2.2:3000"` in `config/dev.local.json` (a later file overrides `dev.json`).
+   A physical device needs the Mac's LAN address and that host added to the dev network config.
 
 ## 3. PR gate
 

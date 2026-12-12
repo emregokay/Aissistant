@@ -85,7 +85,7 @@ HARD RULE: Cubits and Blocs are `registerFactory`; repositories, sources, stores
 | Check | Where |
 |---|---|
 | Graph builds | a test constructs the real root with the `test` environment and resolves every app-lifetime object; it runs in CI ([../development/testing.md](../development/testing.md)) |
-| Codegen current | `dart run build_runner build --delete-conflicting-outputs` then `--only-check` in CI ([../development/dev-workflow.md](../development/dev-workflow.md)) |
+| Codegen current | `dart run build_runner build` then `--only-check` in CI ([../development/dev-workflow.md](../development/dev-workflow.md)) |
 | Startup order | DI is built after env + logging + crash reporter and before auth resolution and the router ([app-startup.md](app-startup.md)) |
 | Flavor values | `AppEnv` comes from `--dart-define-from-file`; the root reads `AppEnv`, never `String.fromEnvironment` elsewhere ([../operations/build-flavors-and-environments.md](../operations/build-flavors-and-environments.md)) |
 

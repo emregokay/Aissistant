@@ -14,7 +14,7 @@ Thresholds stay with their owners (coverage: [../development/testing.md](../deve
 | 2 | deps | `flutter pub get` | advisory line not covered by `ignored_advisories` (security doc) | every push |
 | 3 | format | `dart format --set-exit-if-changed .` | any diff | every push |
 | 4 | analyze | `flutter analyze --fatal-infos --fatal-warnings`, then `dart run custom_lint` when a dependency ships lints ([../standards/coding-style.md](../standards/coding-style.md)) | any diagnostic (very_good_analysis 11.0.0 (2026-09)) | every push |
-| 5 | codegen | `dart run build_runner build --delete-conflicting-outputs && git diff --exit-code` | generated file drift | every push |
+| 5 | codegen | `dart run build_runner build && git diff --exit-code` | generated file drift | every push |
 | 6 | l10n | `flutter gen-l10n` → `untranslated-messages-file` must be `{}` | untranslated key ([../standards/i18n-and-formatting.md](../standards/i18n-and-formatting.md)) | every push |
 | 7 | unit + widget | `flutter test --coverage --test-randomize-ordering-seed random --reporter expanded` | failure; any test > 5 s | every push |
 | 8 | golden | `flutter test --tags golden` (alchemist CI goldens, Linux runner only) | pixel diff | every push |

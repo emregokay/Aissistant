@@ -68,7 +68,7 @@ straight from `ApiClient`, local sources throw typed exceptions, repositories ma
 | `badResponse` 401 | `UnauthorizedFailure` |
 | `badResponse` 403 | `ForbiddenFailure` |
 | `badResponse` 404 | `NotFoundFailure` |
-| `badResponse` 400 / 422 with `error.details.fields` | `ValidationFailure(fields, code: error.code)` |
+| `badResponse` 400 / 422 with `error.code == 'VALIDATION_ERROR'` | `ValidationFailure(fields, code: error.code)`; `fields` = `error.details.fieldErrors` (`formErrors` under the key `_form`) |
 | `badResponse` 409 · 429 · other 4xx | `ServerFailure(code: error.code ?? 'HTTP_<status>', status)`; a 429 carries `retryAfter` from `parseRetryAfter` ([request-pacing.md](request-pacing.md)) |
 | `badResponse` 5xx | `ServerFailure(code: error.code ?? 'HTTP_<status>', status)` — reportable; a 503 carries `retryAfter` |
 | 2xx body not `{ "data": … }`, `CheckedFromJsonException`, `FormatException`, `TypeError` in `fromJson` | `ServerFailure(code: 'INVALID_RESPONSE', status)` — reportable |

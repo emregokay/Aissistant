@@ -11,7 +11,7 @@ Caching policy (TTL, stale-while-revalidate) is owned by [repositories-and-cachi
 | Secure | `SecureStore` (`secure_store.dart`) | flutter_secure_storage 11.2.0 (2026-09): `IOSOptions(accessibility: KeychainAccessibility.first_unlock_this_device)`, `AndroidOptions()` defaults (Keystore RSA-OAEP + AES-GCM) | access/refresh tokens, DB encryption key, device id, biometric-wrapped secrets | values > 4 KB, lists, PII bulk data |
 | Prefs (UI) | `PrefsStore` (`prefs_store.dart`) | shared_preferences 2.5.6 (2026-10) `SharedPreferencesWithCache` with `allowList: StorageKeys.prefs` | flags, theme mode, locale override, onboarding/consent state, small counters | secrets, JSON blobs > 1 KB, anything queried or synced |
 | Prefs (background) | `PrefsStore.background` | `SharedPreferencesAsync` (same keys) | values written from a background isolate (sync job, push handler) | UI reads on the hot path |
-| Structured | `AppDatabase` (`app_database.dart`) | drift 2.35.1 (2026-10) via `drift_flutter` | entities, SWR caches + `cache_meta`, audit rows | tokens, files > 1 MB (BLOBs) |
+| Structured | `AppDatabase` (`app_database.dart`) | drift 2.36.0 via `drift_flutter` 0.3.1 | entities, SWR caches + `cache_meta`, audit rows | tokens, files > 1 MB (BLOBs) |
 | Files | `path_provider` 2.1.6 (2026) | documents = user-visible data (exports) · support = app data (DB file, user media under `user/`) · temporary = caches the OS may purge | photos/attachments as files referenced by path + hash from a DB row | secrets in plain files |
 | Memory | repository fields | — | request dedupe, short-lived lookups ([repositories-and-caching.md](repositories-and-caching.md)) | anything that must survive a restart |
 
@@ -63,7 +63,7 @@ abstract final class StorageKeys {
 |---|---|
 | Database | ONE `AppDatabase` in `lib/core/storage/app_database.dart`, opened with `driftDatabase(name: 'app', native: DriftNativeOptions(databaseDirectory: getApplicationSupportDirectory, shareAcrossIsolates: true))` → queries run on a background isolate |
 | Tables | one class per file in `lib/core/storage/tables/<entities>.dart`; registered in `@DriftDatabase(tables: [...])`; DAOs live in the feature's `<feature>_local_source.dart` (feature → core direction only) |
-| Columns | `id` `text()` primary key (server id, or UUID v7 for client-created rows); `updatedAt` `integer()` UTC epoch ms; sync tables add `deletedAt` nullable tombstone and `dirty` bool; enums via `textEnum<T>()` (never `intEnum` — reordering corrupts data); `DateTime` stored as UTC ms, never ISO strings |
+| Columns | `id` `text()` primary key (server id, or UUID v7 for client-created rows); `updatedAt` `integer()` UTC epoch ms; sync tables use the `SyncColumns` mixin (`version`, `createdAt`, `updatedAt`, `deletedAt`, `syncStatus`); local enums via `textEnum<T>()` (never `intEnum` — reordering corrupts data), wire enums of contracts.md §Enums as their plain wire strings; instants stored as UTC ms; calendar dates `YYYY-MM-DD` and times `HH:MM` as text, exactly as on the wire |
 | Reads | repositories expose `Stream` from `.watch()`; UI never reads a network response directly — the response is upserted and the stream re-emits ([repositories-and-caching.md](repositories-and-caching.md)) |
 | Writes | multi-table writes inside `transaction()`; bulk inserts via `batch((b) => b.insertAllOnConflictUpdate(...))`; row → entity mapping only in the repository ([models-and-serialization.md](models-and-serialization.md)) |
 | Cache tables | carry a `cache_meta(key, fetched_at, etag)` row; rows older than the TTL are deleted on open; a cache table never exceeds 5 000 rows |
@@ -119,23 +119,26 @@ HARD RULE: user-scoped data is registered in `StorageKeys.userScoped` or `AppDat
 ### Outbox contract (minimal)
 
 ```dart
-class Outbox extends Table {
+class OutboxEntries extends Table {                      // lib/core/storage/tables/outbox_entries.dart
   IntColumn get seq => integer().autoIncrement()();      // row id = FIFO order
-  TextColumn get entity => text()();                      // 'order'
+  TextColumn get entity => text()();                      // wire name, e.g. 'task'
   TextColumn get entityId => text()();
-  TextColumn get op => textEnum<OutboxOp>()();            // create | update | delete
-  TextColumn get payload => text()();                     // JSON patch/body
+  TextColumn get op => textEnum<OutboxOp>()();            // upsert | delete (contracts.md §Sync)
+  TextColumn get payload => text()();                     // changed fields (full record on create), {} for delete
   IntColumn get createdAt => integer()();                 // UTC ms
   IntColumn get attempts => integer().withDefault(const Constant(0))();
   IntColumn get nextAttemptAt => integer().nullable()();
   TextColumn get lastError => text().nullable()();
+  TextColumn get state => textEnum<OutboxState>()();      // pending | failed
+  TextColumn get batchKey => text().nullable()();         // Idempotency-Key of the in-flight batch
+  TextColumn get sentJson => text().nullable()();         // exact item sent, re-sent on retry
 }
 ```
 
-- Write path: `transaction { upsert entity (dirty: true); insert outbox }` — the UI sees the change from the Drift stream immediately with a visible "pending" marker.
-- Drain: FIFO, only while `online` and (foreground or a background job fired); retry backoff `2^attempts` s capped at 300 s; after 5 failed attempts the row is marked needs-attention and surfaced — never dropped silently.
+- Write path: `transaction { upsert entity (syncStatus: pending); OutboxQueue.enqueueUpsert }` — the UI sees the change from the Drift stream immediately with a visible "pending" marker.
+- Drain: FIFO in batches of ≤ 100; transport errors back off `2^attempts` s capped at 300 s and keep the batch; only a `VALIDATION_ERROR` marks a row `failed`, which stays visible — never dropped silently.
 - This app drains in batches through `POST /sync/push` and reads through `GET /sync/pull`: entity names, record fields, per-item results and the cursor are normative in the root `ai-context/contracts.md` §Sync. One `Idempotency-Key` (UUID v4) per batch, persisted with the batch and reused on every retry of that same batch, so server-side dedupe makes retries safe ([networking.md](networking.md)).
-Sync engine states, conflict policy (LWW / field-merge / manual), sync status UI and retention are owned by [offline-first-sync.md](offline-first-sync.md); a full implementation is in [../examples/offline-sync-queue.md](../examples/offline-sync-queue.md).
+Sync engine states, conflict policy (server wins via `STALE_VERSION`), sync status UI and retention are owned by [offline-first-sync.md](offline-first-sync.md); a full implementation is in [../examples/offline-sync-queue.md](../examples/offline-sync-queue.md).
 
 ## Anti-patterns
 
