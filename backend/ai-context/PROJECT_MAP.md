@@ -1,42 +1,47 @@
 # Project Map (Planlayıcı)
 
-> Repo root: `backend`. Monorepo `planlayici`: the sibling `mobile/` (Flutter) is the only client; what crosses the boundary lives in the root `ai-context/contracts.md`. No code yet (2026-12-12): every row below is the target layout, created at scaffold, and this file is corrected to reality in the scaffold task.
+> Repo root: `backend`. Monorepo `planlayici`: the sibling `mobile/` (Flutter) is the only client; what crosses the boundary lives in the root `ai-context/contracts.md`. Scaffolded 2026-12-12: the core modules run (`/health`, `/ready`, the error envelope); no domain module yet. Rows marked *planned* do not exist on disk.
 
 ## Top-level layout
 
 | Path | Purpose |
 |------|---------|
 | `ai-context/` | AI context docs (start at INDEX.md) |
-| `prisma/` | Prisma schema, `prisma/migrations`, `prisma/sql/` invariants and roles, seeds |
+| `AGENTS.md`, `CLAUDE.md` | agent instructions |
+| `package.json`, `package-lock.json`, `tsconfig.json` | pinned stack (Nest 12, Prisma 7, TS 6), `imports` aliases, strict NodeNext |
+| `prisma/` | `schema.prisma` and `migrations/` (`20261212154501_init`); `prisma/sql/` and seeds *planned* |
 | `prisma.config.ts` | Prisma 7 config: the datasource URL lives here |
 | `src/` | Application source (tree below) |
-| `tests/` | Vitest: `unit/`, `integration/`, `fences/`, `factories/`, `helpers/`, Testcontainers globalSetup |
-| `openapi/` | Committed `openapi.json`; CI re-exports it and fails on diff |
-| `scripts/` | CLI and maintenance scripts (inventory: `operations/scripts.md`) |
-| `deploy/` | `env.<role>.example`: placeholders, never values |
-| `Dockerfile` | Multi-stage image (deps → build → runtime): `operations/docker.md` |
-| `compose.dev.yml` | Dev PostgreSQL + Redis services |
+| `scripts/check/endpoint-coverage.ts` | builds the app without listening; fails on a route that breaks the contract |
+| `compose.dev.yml` | Dev PostgreSQL 18 (`127.0.0.1:5432`, named volume `pgdata`) + Redis 8 (`127.0.0.1:6379`) |
+| `.env.example`, `.env` | every key `src/config/env.ts` reads; `.env` is gitignored, dev values |
+| `.dev-keys/` | dev `AUDIT_CHAIN_KEY_FILE` / `KEK_FILE` (0400, gitignored) |
 | `.nvmrc` | `26` |
-| `src/main.ts` | The one process entry; `PROCESS_ROLE` picks the root module |
+| `.gitignore` | `node_modules`, `dist`, `src/generated`, `.dev-keys`, `.env*` |
+| *planned* | `tests/`, `openapi/`, `deploy/`, `Dockerfile` |
 
 ## `src/` tree
 
 ```text
 src/
-├── main.ts             # reads PROCESS_ROLE → bootstraps the role's root module, the one signal handler
-├── instrument.ts       # OpenTelemetry + Sentry bootstrap (loaded via --import)
-├── roles/              # one root module per process role: composes domain modules, nothing else
-├── config/             # env.ts, the ONLY process.env reader; config registry
-├── constants/          # permissions (PERMS), roles, cache namespaces
-├── core/               # kernel, never domain code: errors/, http/, validation/, context/,
-│                       # security/ (guards, guard-chain.ts, ports.ts, markers, redact), interceptors/, logging/, hash
-├── db/                 # prisma.service.ts (the one client), tx.ts (withTx, advisory locks), query-utils.ts
-├── events/             # outbox writer, relay, consumer registry
-├── infra/              # redis, cache facade, storage drivers, mail
-├── integrations/       # external providers (clients, provider→domain mappers)
+├── main.ts             # createApp/buildApp + start(): api role only, the one signal handler
+├── roles/api.module.ts # root module: DbModule, ConfigModule, IdentityModule, SystemModule + global filter/guards/interceptors
+├── config/             # env.ts (the only process.env reader), secrets.ts, release.ts, config.module.ts (empty global)
+├── constants/          # pagination.ts, permissions.ts (placeholder PERMS)
+├── core/               # context/, errors/, http/ (response, @Returns), interceptors/ (idempotency, audit stand-in),
+│                       # logging/, security/ (guards, guard-chain, endpoint-coverage, tokens, csrf, redact), validation/
+├── db/                 # prisma.service.ts, db.module.ts, tx.ts, failure.ts, query-utils.ts, extensions/ (soft-delete, query-logging)
+├── events/             # outbox.service.ts (writer only; no relay)
+├── infra/              # redis.ts, cache/ (facade + namespaces)
 ├── generated/prisma/   # Prisma client output (gitignored)
-└── modules/            # one folder per domain = one Nest module (domain map below)
+├── types/fastify.d.ts
+└── modules/
+    ├── identity/       # STAND-IN ports: session resolver, permission source, detached audit (no users/sessions logic yet)
+    ├── system/         # GET /health, GET /ready (outside /api/v1), migration readiness, shutdown flag
+    └── users/          # users.mapper.ts only (publicUserSchema)
 ```
+
+*Planned, absent:* `instrument.ts`, `jobs/`, `integrations/`, worker role, all domain modules.
 
 ## Import aliases (`package.json` `imports`)
 
@@ -61,8 +66,9 @@ import { PrismaService } from "#db/index.js";
 
 ## Entry points
 
-- `src/main.ts`: builds the role's app, refuses a route that breaks the contract (`backend/routing-and-validation.md`), listens on `3000`, holds the one signal handler (`operations/health-and-shutdown.md`)
-- `src/instrument.ts`: observability bootstrap; loaded via `node --import` BEFORE any app module; never imported by app code (`logging/observability.md`)
+- `src/main.ts`: builds the api app, refuses a route that breaks the contract (`backend/routing-and-validation.md`), listens on `127.0.0.1:3000` (`PORT`), holds the one signal handler (`operations/health-and-shutdown.md`)
+- `scripts/check/endpoint-coverage.ts`: `npm run check:endpoint-coverage`
+- `src/instrument.ts`: *planned* (observability bootstrap)
 
 ## Request flow (one-liner)
 
@@ -76,9 +82,9 @@ Detail: `architecture/request-flow.md` · catalog: `backend/middlewares.md`
 
 ## Database summary
 
-- **Prisma** on PostgreSQL: 0 models, 0 migrations
+- **Prisma** on PostgreSQL: 3 models (`User`, `SystemConfig`, `OutboxEvent`), 1 migration (`init`); idempotency state lives in Redis, there is no sessions table yet
 - One client: `PrismaService`, composed `softDelete → queryLogging`; tx helpers in `#db/tx`
-- Soft delete (`deletedAt`) on: none yet
+- Soft delete (`deletedAt`) on: none (`SOFT_DELETE_MODELS` is empty)
 - `publicId` is the external identity: exposed as `id` in every DTO
 - Catalog: `database/orm-models.md`
 
@@ -90,7 +96,7 @@ One container, one process (`api`); no worker and no scheduler yet.
 
 ## Scripts overview
 
-No scripts yet; the first planned group is `seed` (exercise catalog, a demo week).
+`package.json` scripts: `dev` (SWC register + `node --watch`, api role), `build` (`prisma generate && tsc`), `start` (`node dist/main.js`), `typecheck`, `db:generate`, `db:migrate` (`prisma migrate dev`), `db:deploy` (`migrate deploy`), `check:endpoint-coverage`, `test` (`vitest run --passWithNoTests`; no tests yet).
 
 - Detail: `operations/scripts.md`
 

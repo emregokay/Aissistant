@@ -21,25 +21,33 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 - 2026-12-12 — Token-saving mode and agent model policy live in `CLAUDE.md`.
 
 ## Open questions (waiting on owner)
-- Remote git repo for persistence (container is ephemeral). → asked 2026-12-12.
-- Plan approval (file list + INDEX drafts in `docs/drafts/`). → asked 2026-12-12.
-- Deep-link host unknown: token set to `planlayici.example.com`, deep links off for now.
+- D1 Remote git repo (container is ephemeral). D2 Deploy target/domain. D3 Deep-link domain
+  (placeholder `planlayici.example.com`, deep links off). Tracked in backend MAINTENANCE_NOTES.
 
 ## State
-- 2026-12-12 Interview Summary confirmed (backend modular-monolith, JWT dual, Apple sign-in,
-  tr-TR, CI gitlab; mobile enterprise profile, bloc, cupertino-native, drift offline-first,
-  rest /api/v1, sentry, flavors dev,prod, brand #2E7D7A).
-- Kit deltas: `mobile.ci=none` (kit offers no GitLab option for mobile; follow-up);
-  `mobile.deep_links=false` until a domain exists.
-- Dry run with `altek-context/tool/assemble.py` OK: backend 75 docs, mobile 58 docs,
-  19 GENERATOR/fill comments to write by hand (PROJECT_MAP, MAINTENANCE_NOTES,
-  architecture, session-variants, folder-structure, tr-TR error strings). Answers file:
-  `docs/drafts/answers.json`.
-- Next after approval: write fills → generate into repo → root router CLAUDE.md (keep
-  memory/token/model sections) + root `ai-context/contracts.md` → validate-generated.py →
-  delete `docs/drafts/` → scaffold backend → Docker Postgres/Redis → run locally.
+- 2026-12-12 Interview confirmed; plan approved. `ai-context/` generated for `backend/` (75
+  docs) and `mobile/` (58 docs) with `altek-context/tool/assemble.py`; answers in
+  `docs/kit-answers.json` (re-run with `--force` to regenerate). 19 fill comments written by
+  hand; error messages in tr-TR. Root router `CLAUDE.md`/`AGENTS.md` + root
+  `ai-context/contracts.md` (endpoints, syncable entities, enums, ids/conflicts). Validator:
+  all PASS both packages.
+- Kit deltas: `mobile.ci=none` (no GitLab option for mobile); `mobile.deep_links=false`.
+- Backend scaffolded and verified locally (2026-12-12): kit core modules via
+  `altek-context/tool/lab/backend/prepare.py` + filtered lab overlay; Prisma 3 models (User,
+  SystemConfig, OutboxEvent), migration `init`; `tsc` 0 errors; /health 200, /ready 200,
+  unknown route → tr-TR NOT_FOUND envelope. Stand-ins DR1–DR4 in backend MAINTENANCE_NOTES.
+  Start: `cd backend && docker compose -f compose.dev.yml up -d && npm run dev` (Node 26 PATH).
+  Dev secrets: `backend/.env`, `backend/.dev-keys/` (both gitignored).
+- Next: commit scaffold → domain modules (identity w/ Sign in with Apple, sync, planning,
+  tasks, course, workouts, nutrition, notes) → mobile scaffold (needs Flutter SDK here; iOS
+  builds need owner's Mac) → deploy (after D1/D2).
 
 ## Environment facts
 - Cloud container, ephemeral: anything not pushed is lost. Push after every task once a
   remote exists.
+- Node 26 at `/opt/node26/bin` (prepend to PATH; system node is 22). Docker daemon is not
+  started by default: `nohup dockerd >/tmp/dockerd.log 2>&1 &` (root). Both are lost with
+  the container; reinstall: nodejs.org/dist tarball.
+- `.claude/agents/` loads only when a session starts inside `/home/user/planlayici`; this
+  session started in `/home/user`, so spawn general-purpose with an explicit `model`.
 - Chromium + Playwright preinstalled. No macOS/Xcode here: iOS builds need the owner's Mac.

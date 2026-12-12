@@ -1,0 +1,86 @@
+{
+  "name": "planlayici-backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "imports": {
+    "#core/*": {
+      "development": "./src/core/*",
+      "default": "./dist/core/*"
+    },
+    "#config/*": {
+      "development": "./src/config/*",
+      "default": "./dist/config/*"
+    },
+    "#db/*": {
+      "development": "./src/db/*",
+      "default": "./dist/db/*"
+    },
+    "#constants/*": {
+      "development": "./src/constants/*",
+      "default": "./dist/constants/*"
+    },
+    "#modules/*": {
+      "development": "./src/modules/*",
+      "default": "./dist/modules/*"
+    },
+    "#infra/*": {
+      "development": "./src/infra/*",
+      "default": "./dist/infra/*"
+    },
+    "#jobs/*": {
+      "development": "./src/jobs/*",
+      "default": "./dist/jobs/*"
+    },
+    "#integrations/*": {
+      "development": "./src/integrations/*",
+      "default": "./dist/integrations/*"
+    },
+    "#generated/*": {
+      "development": "./src/generated/*",
+      "default": "./dist/generated/*"
+    }
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.5",
+    "@nestjs/common": "12.3.3",
+    "@nestjs/core": "12.3.3",
+    "@nestjs/platform-fastify": "12.3.3",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "croner": "11.0.0",
+    "dotenv": "18.0.9",
+    "fastify": "5.12.8",
+    "ioredis": "6.0.0",
+    "jose": "6.2.15",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "12.3.3",
+    "@swc-node/register": "1.12.1",
+    "@swc/core": "1.16.21",
+    "@types/node": "26.6.6",
+    "@types/pg": "8.23.1",
+    "prisma": "7.10.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  },
+  "scripts": {
+    "dev": "PROCESS_ROLE=api node --watch --conditions=development --import @swc-node/register/esm-register src/main.ts",
+    "build": "prisma generate && tsc -p .",
+    "start": "PROCESS_ROLE=api node dist/main.js",
+    "typecheck": "tsc -p . --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "check:endpoint-coverage": "node --conditions=development --import @swc-node/register/esm-register scripts/check/endpoint-coverage.ts",
+    "test": "vitest run --passWithNoTests"
+  }
+}
