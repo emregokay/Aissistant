@@ -10,9 +10,83 @@ datasource db {
   provider = "postgresql"          // no url: the config (CLI) and the adapter (runtime) supply it
 }
 
+// Auth & identity (security/auth.md). One row today: the owner, written by `npm run bootstrap:owner`.
 model User {
-  id          String    @id @default(uuid(7)) @db.Uuid
-  displayName String
+  id                String          @id @default(uuid(7)) @db.Uuid
+  username          String          @unique                 // stored lower-case; the login name
+  displayName       String
+  passwordHash      String                                  // argon2id PHC string via #core/hash; never plain
+  passwordChangedAt DateTime?                               // tokens issued before it answer SESSION_REVOKED
+  isActive          Boolean         @default(true)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  sessions          Session[]
+  securityEvents    SecurityEvent[]
+}
+
+enum SessionRevokeReason {
+  LOGOUT
+  ROTATION
+  PASSWORD_CHANGED
+  REUSE_DETECTED
+  ADMIN_REVOKED
+  EXPIRED
+}
+
+// One row per issued refresh token; rotation revokes the row and inserts its successor in the same family.
+model Session {
+  id               String               @id @default(uuid(7)) @db.Uuid
+  userId           String               @db.Uuid
+  familyId         String               @db.Uuid               // reuse revokes this family only
+  refreshTokenHash String               @unique                // SHA-256 hex of the refresh JWT, never the token
+  platform         String?                                     // X-App-Platform
+  appVersion       String?                                     // X-App-Version
+  createdIp        String?
+  createdUserAgent String?
+  lastIp           String?
+  lastSeenAt       DateTime?                                   // touched at most once per SESSION_TOUCH_INTERVAL_MS
+  createdAt        DateTime             @default(now())
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  revokeReason     SessionRevokeReason?
+  user             User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+}
+
+enum SecurityEventType {
+  LOGIN_SUCCESS
+  LOGIN_FAILED
+  LOGOUT
+  LOCKOUT
+  TOKEN_REUSE_DETECTED
+  ACCESS_DENIED
+}
+
+enum SecurityEventResult {
+  SUCCESS
+  FAILURE
+  BLOCKED
+}
+
+// Who, from where, what happened: written on every sign-in attempt (failed ones too) and every guard refusal of a write.
+model SecurityEvent {
+  id         String              @id @default(uuid(7)) @db.Uuid
+  userId     String?             @db.Uuid
+  sessionId  String?             @db.Uuid
+  eventType  SecurityEventType
+  result     SecurityEventResult
+  reason     String?                                           // error code or route action; never a credential
+  ip         String?
+  userAgent  String?
+  platform   String?
+  appVersion String?
+  createdAt  DateTime            @default(now())
+  user       User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
 }
 
 model SystemConfig {

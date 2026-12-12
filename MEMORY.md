@@ -25,7 +25,7 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 - 2026-12-12 — Token-saving mode and agent model policy live in `CLAUDE.md`.
 
 ## Open questions (waiting on owner)
-D2 Deploy target/domain. D3 Deep-link domain
+- D2 Deploy target/domain. D3 Deep-link domain
   (placeholder `planlayici.example.com`, deep links off). Tracked in backend MAINTENANCE_NOTES.
 
 ## State
@@ -46,6 +46,7 @@ D2 Deploy target/domain. D3 Deep-link domain
   Start: `cd backend && docker compose -f compose.dev.yml up -d && npm run dev` (Node 26 PATH).
   Dev secrets: `backend/.env`, `backend/.dev-keys/` (both gitignored).
 - In progress: auth (opus subagent): login/refresh/sessions/me, dev API key, tests, docs.
+- Pending: mark D1 resolved in backend MAINTENANCE_NOTES (after auth agent finishes).
 - Next: domain modules (sync, planning,
   tasks, course, workouts, nutrition, notes) → mobile scaffold (needs Flutter SDK here; iOS
   builds need owner's Mac) → deploy (after D1/D2).

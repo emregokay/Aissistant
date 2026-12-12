@@ -19,8 +19,9 @@ export interface RequestContext {
   platform: "WEB" | "SYSTEM";                // the surface; a client header picks the carrier, not this
   tenantId?: string;                         // AuthGuard or perTenant, never a header; absent without multi-tenancy
   actor?: Actor;                             // absent on @Public routes
-  client?: { platform?: string };            // X-App-Platform: picks the transport (security/auth.md)
-  session?: { id: string; authVia: "cookie" | "bearer"; reauthStampAt?: Date | null };   // AuthGuard
+  client?: { platform?: string; appVersion?: string };   // X-App-Platform (picks the transport, security/auth.md), X-App-Version
+  session?: { id: string; authVia: "cookie" | "bearer"; reauthStampAt?: Date | null };   // AuthGuard; absent for the dev API key
+  authVia?: "cookie" | "bearer" | "api_key";  // AuthGuard: which credential authenticated the actor
   requiredPermission?: PermKey;              // PermissionGuard: the access row and the DENIED audit row read it
   auditAction?: string;                      // @Audit
   jobId?: string;                            // job_runs.id, set by the scheduler runner (log binding)

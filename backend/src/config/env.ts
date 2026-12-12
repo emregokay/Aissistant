@@ -25,6 +25,14 @@ const envSchema = z.object({
   JWT_ACCESS_TTL: z.string().default("15m"), JWT_REFRESH_TTL: z.string().default("30d"), ADMIN_REAUTH_TTL_MS: z.coerce.number().int().positive().default(600_000),
   AUTH_COOKIE_ENABLED: z.stringbool().default(true), AUTH_WEB_PLATFORMS: z.string().default("WEB"),   // security/auth.md
   CSRF_SECRET: z.string().min(32).optional(),
+  DEV_API_KEY: z.string().min(32).optional(),             // X-Api-Key = the owner; development only, refused in production (security/auth.md)
+  RATE_LIMIT_GLOBAL_MAX: z.coerce.number().int().positive().default(300),   // security/rate-limit.md
+  RATE_LIMIT_AUTH_MAX: z.coerce.number().int().positive().default(800),
+  RATE_LIMIT_LOGIN_MAX: z.coerce.number().int().positive().default(20),
+
+  // bootstrap:owner only (scripts/bootstrap/owner.ts); the api never reads them
+  OWNER_USERNAME: z.string().trim().toLowerCase().regex(/^[a-z0-9._-]{3,64}$/u, "3-64 chars: a-z 0-9 . _ -").optional(),
+  OWNER_PASSWORD: z.string().min(12).max(256).optional(),
 
   // key files: 0400, read once by secrets.ts; the content never enters this object
   AUDIT_CHAIN_KEY_FILE: keyFile, KEK_FILE: keyFile,
@@ -63,7 +71,10 @@ const refined = envSchema.superRefine((e, ctx) => {
   const required = REQUIRED[e.PROCESS_ROLE];
   for (const k of required) if (e[k] === undefined) issue(k, `${k} is required when PROCESS_ROLE=${e.PROCESS_ROLE}`);
   for (const k of SECRET_KEYS) if (e[k] !== undefined && !required.includes(k)) issue(k, `${k} must not be present in the ${e.PROCESS_ROLE} environment`);
+  if (e.DEV_API_KEY !== undefined && e.PROCESS_ROLE !== "api") issue("DEV_API_KEY", `DEV_API_KEY must not be present in the ${e.PROCESS_ROLE} environment`);
   if (e.NODE_ENV !== "production") return;                                       // production-only guards
+  // HARD RULE (security/auth.md §Development API key): a production process with a dev key does not start.
+  if (e.DEV_API_KEY !== undefined) issue("DEV_API_KEY", "DEV_API_KEY must not be set when NODE_ENV=production");
   for (const k of SECRET_KEYS) {
     const path = e[k];
     const why = k.endsWith("_FILE") && path ? keyFileProblem(path) : undefined;
