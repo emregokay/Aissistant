@@ -61,6 +61,9 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 - In progress (opus): Flutter scaffold in `mobile/` — bloc/get_it, go_router, dio, drift,
   outbox + sync engine, login + dev X-Api-Key (gitignored `config/dev.local.json`), tabs,
   Görevler end to end, tests, Mac run instructions.
+- Owner has Flutter + Xcode + simulator on their Mac. Simulator run needs their Mac attached
+  (Remote Control folder = a clone of the repo); backend must run on the Mac too (the
+  simulator cannot reach this container): Docker + Node 26 + backend/.env there.
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Panel, Ders, Beslenme, Notlar) →
   read models if needed → deploy (after D2).
 
