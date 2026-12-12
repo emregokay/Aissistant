@@ -59,6 +59,7 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   the container; reinstall: nodejs.org/dist tarball.
 - `.claude/agents/` loads only when a session starts inside `/home/user/planlayici`; this
   session started in `/home/user`, so spawn general-purpose with an explicit `model`.
-- Never `git commit -a` while a subagent is writing: commit explicit paths. (1b306dc pushed
+- Never `git commit -a` or `git switch` while a subagent is writing: either one changes its
+  working tree. Snapshot WIP with `git stash create` + push of that ref, or just wait. (1b306dc pushed
   half-done auth work under a "Memory" message; the auth commit completes it.)
 - Chromium + Playwright preinstalled. No macOS/Xcode here: iOS builds need the owner's Mac.
