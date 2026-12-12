@@ -51,7 +51,9 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   to boot with it). Owner via `npm run bootstrap:owner`; creds + key in `backend/.env`.
   Migration `auth` (Session, SecurityEvent, login fields). 16 vitest tests pass. Login rate
   limit 20/min/IP; 5 wrong passwords lock the account. DR1 partial (per-IP only), DR2 open.
-- Next: domain modules (sync, planning,
+- In progress (architect/opus): Prisma models for all syncable entities, domain modules,
+  sync pull/push, seed (exercise catalog + A/B/C), tests, exact contracts.md.
+- Next: read models (progress, weekly summary, panel) → mobile scaffold; remaining: (sync, planning,
   tasks, course, workouts, nutrition, notes) → mobile scaffold (needs Flutter SDK here; iOS
   builds need owner's Mac) → deploy (after D2).
 
