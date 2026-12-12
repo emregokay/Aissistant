@@ -58,8 +58,11 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   `npm run seed` loads exercise catalog + A/B/C program (idempotent). 31 tests pass.
   contracts.md is exact (shapes, enums). Open: DR5 tombstones never purged, DR6 no
   `PATCH /me/settings`. Client must merge duplicate week/day rows from two offline devices.
-- Next: read models (progress, weekly summary, panel) → mobile scaffold (needs Flutter SDK
-  here; iOS builds need owner's Mac) → deploy (after D2).
+- In progress (opus): Flutter scaffold in `mobile/` — bloc/get_it, go_router, dio, drift,
+  outbox + sync engine, login + dev X-Api-Key (gitignored `config/dev.local.json`), tabs,
+  Görevler end to end, tests, Mac run instructions.
+- Next: remaining screens (Hafta, Spor/Antrenman Kartı, Panel, Ders, Beslenme, Notlar) →
+  read models if needed → deploy (after D2).
 
 ## Environment facts
 - Cloud container, ephemeral: anything not pushed is lost. Push after every task once a
@@ -72,4 +75,6 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 - Never `git commit -a` or `git switch` while a subagent is writing: either one changes its
   working tree. Snapshot WIP with `git stash create` + push of that ref, or just wait. (1b306dc pushed
   half-done auth work under a "Memory" message; the auth commit completes it.)
+- Flutter 3.47.9 (Dart 3.13.7) at `/opt/flutter/bin` (sha256-verified tarball from
+  storage.googleapis.com). No Android SDK / Xcode here: gates are `flutter analyze` + `flutter test`.
 - Chromium + Playwright preinstalled. No macOS/Xcode here: iOS builds need the owner's Mac.
