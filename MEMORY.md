@@ -77,7 +77,9 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   session started in `/home/user`, so spawn general-purpose with an explicit `model`.
 - Never `git commit -a` or `git switch` while a subagent is writing: either one changes its
   working tree. Snapshot WIP with `git stash create` + push of that ref, or just wait. (1b306dc pushed
-  half-done auth work under a "Memory" message; the auth commit completes it.)
+  half-done auth work under a "Memory" message; the auth commit completes it.) For the
+  stop hook while an agent writes: snapshot via a temp GIT_INDEX_FILE + commit-tree, force-push
+  to `wip/agent-snapshot` (reused; the proxy refuses branch deletes).
 - Flutter 3.47.9 (Dart 3.13.7) at `/opt/flutter/bin` (sha256-verified tarball from
   storage.googleapis.com). No Android SDK / Xcode here: gates are `flutter analyze` + `flutter test`.
 - Chromium + Playwright preinstalled. No macOS/Xcode here: iOS builds need the owner's Mac.
