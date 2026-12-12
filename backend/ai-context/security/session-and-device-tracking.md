@@ -5,6 +5,13 @@ where**. Sessions carry it, security events carry it, audit rows carry it. Authe
 mechanics stay in [auth.md](auth.md); this doc is the normative home of
 the client signal — how it is collected, stored, kept lawful and used to detect misuse.
 
+This project today: `ctx.client` carries `platform` and `appVersion` (`X-App-Platform`,
+`X-App-Version`) beside `ip` and `userAgent`; `Session` rows store them with `created*`,
+`last_ip`, `last_seen_at` (60 s touch) and `revoke_reason`; `SecurityEvent` rows record
+`LOGIN_SUCCESS`, `LOGIN_FAILED`, `LOGOUT`, `LOCKOUT`, `TOKEN_REUSE_DETECTED` and
+`ACCESS_DENIED` (a guard refusal of a write). Not built yet: `user_devices`, the device
+fingerprint, GeoIP, the detections, the retention job and the session-list endpoints.
+
 ## Signal collected once per request
 
 The `onRequest` hook builds `ctx.client` once; nothing downstream reads raw

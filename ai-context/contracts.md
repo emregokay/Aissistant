@@ -2,22 +2,28 @@
 
 Normative home of every contract between `backend/` (TypeScript) and `mobile/` (Dart).
 Package docs link here and never restate it. A change here changes both packages in the
-same task. Status: **planned** = agreed, not implemented; **live** = implemented on both sides.
+same task. Status: **planned** = agreed, not implemented; **server live** = implemented in the backend only;
+**live** = implemented on both sides.
 
 ## Transport
 - Base: `{API_BASE_URL}/api/v1`; JSON; envelope and errors per backend
   `standards/response-format.md` and `standards/error-handling.md`.
-- Auth: `Authorization: Bearer <access JWT>`; refresh via `POST /api/v1/auth/refresh`.
+- Auth: `Authorization: Bearer <access JWT>`; refresh via `POST /api/v1/auth/refresh`. Single user,
+  username + password (owner's decision, 2026-12-12); no sign-up, no third-party sign-in.
+- Dev flavor only: `X-Api-Key: <DEV_API_KEY>` authenticates as the owner (no token pair). The mobile
+  dev flavor keeps the key in a gitignored config file; staging and production builds never send it,
+  and the backend refuses to boot with the key in production. Key plus Bearer on one request → 400.
 - Every write carries `Idempotency-Key` (UUID v4, generated once per outbox entry, reused on retry).
 
 ## Endpoints
 
 | Method · path | Purpose | Server | Client | Status |
 |---|---|---|---|---|
-| `POST /auth/apple` | Sign in with Apple → token pair | `identity` | `features/auth` | planned |
-| `POST /auth/refresh` | rotate the token pair | `identity` | `core/network` | planned |
-| `DELETE /sessions` | sign out this device | `identity` | `features/settings` | planned |
-| `GET /me` · `PATCH /me/settings` | profile, targets (gym days/week, protein, kcal, water, sleep, load step) | `identity` | `features/settings` | planned |
+| `POST /auth/login` | `{ username, password }` → `{ user, tokenDelivery: "json", accessToken, refreshToken, accessTokenExpiresAt }` | `identity` | `features/auth` | server live |
+| `POST /auth/refresh` | `{ refreshToken }` → rotated bundle (same shape) | `identity` | `core/network` | server live |
+| `DELETE /sessions` | sign out this device (revokes the access token's session) → 204 | `identity` | `features/settings` | server live |
+| `GET /me` | `{ id, username, displayName, createdAt }` | `identity` | `features/settings` | server live |
+| `PATCH /me/settings` | targets (gym days/week, protein, kcal, water, sleep, load step) | `identity` | `features/settings` | planned |
 | `GET /sync/pull?cursor=` | changes since cursor, all syncable entities | `sync` | `core/sync` | planned |
 | `POST /sync/push` | batch of outbox mutations | `sync` | `core/sync` | planned |
 
@@ -55,6 +61,7 @@ Domain CRUD goes through sync only; per-entity REST routes are added when a scre
 ## Reject codes the client branches on
 The closed vocabulary is backend `standards/error-handling.md`; the client maps at least
 `TOKEN_EXPIRED` (refresh), `REFRESH_TOKEN_REUSED` / `SESSION_REVOKED` (sign out),
+`INVALID_CREDENTIALS` / `USER_LOCKED` / `LOGIN_RATE_LIMITED` (sign-in form, never resent),
 `VALIDATION_ERROR` (field errors), `STALE_VERSION` (sync conflict → server wins, local copy
 kept as a note), `IDEMPOTENCY_KEY_IN_FLIGHT` (retry later), `RATE_LIMITED`.
 

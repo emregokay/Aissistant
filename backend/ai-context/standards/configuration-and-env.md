@@ -69,6 +69,14 @@ schema keys against the file and fails on missing or extra entries
 (`../operations/ci-cd.md`).
 
 
+## This project's auth and limit keys
+
+| Key | Read by | Rule |
+|---|---|---|
+| `DEV_API_KEY` | `AuthGuard` (`X-Api-Key`) | min 32 chars; development and test only: the schema refuses to boot with it when `NODE_ENV=production`, and in a non-api role |
+| `OWNER_USERNAME`, `OWNER_PASSWORD` | `bootstrap:owner` only | `a-z 0-9 . _ -`, 3–64 chars, stored lower-case; password min 12 chars, hashed, never stored plain; drop the password from a server env after the first run |
+| `RATE_LIMIT_GLOBAL_MAX`, `RATE_LIMIT_AUTH_MAX`, `RATE_LIMIT_LOGIN_MAX` | `RateLimitGuard` | defaults 300 / 800 / 20 per 60 s ([../security/rate-limit.md](../security/rate-limit.md)) |
+
 ## Rules
 
 1. HARD RULE: secrets are never written to the DB, never logged, and appear in docs

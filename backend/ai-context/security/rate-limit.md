@@ -6,6 +6,13 @@ and env-tunable ceiling.
 HARD RULE: no rate-limit number appears in a controller — every ceiling comes from
 `#config/env` (the only `process.env` reader).
 
+This project today: `RateLimitGuard` (first in the chain, before auth) runs three budgets,
+all keyed on the client address with a fixed 60 s window in Redis: `base` (every `/api/v1`
+route without its own budget, `RATE_LIMIT_GLOBAL_MAX`), `auth` (refresh, `RATE_LIMIT_AUTH_MAX`)
+and `login` (`RATE_LIMIT_LOGIN_MAX`, 429 `LOGIN_RATE_LIMITED`, a successful sign-in gives its
+hit back). Probes are exempt; Redis down → pass and `RATE_LIMIT_BACKEND_UNAVAILABLE`. The other
+tiers and the authenticated per-user stage are not built.
+
 ## Tier model
 
 | Limiter | Typical limit | Window | Key | Applied where |
@@ -14,7 +21,7 @@ HARD RULE: no rate-limit number appears in a controller — every ceiling comes 
 | `@RateLimit("public")` | anon ~300/min, auth ~800/min | 60 s | same key as base | Route-level tier for public read surfaces that need their own counter (prefix `rl:public`) |
 | `@RateLimit("auth")` | ~800/min | 60 s | IP | Soft auth endpoints: register, refresh, verify-email, 2FA enroll |
 | `@RateLimit("admin")` | ~1200/min | 60 s | `admin:{userId}` or `admin:{ip}` | Class-level on every admin controller; optionally skipped in dev (`RATE_LIMIT_ADMIN_SKIP_DEV`) |
-| `@RateLimit("login")` | ~20/min | 60 s | `login:ip:{ip}`, `skipSuccessfulRequests: true` | Login, OAuth exchange, 2FA verify — credential-stuffing protection; pair with account lockout (see `security/account-flows.md`) |
+| `@RateLimit("login")` | ~20/min | 60 s | `login:ip:{ip}`, `skipSuccessfulRequests: true` | Login, 2FA verify — credential-stuffing protection; pair with account lockout (see `security/account-flows.md`) |
 | `@RateLimit("write")` | ~60/min | 60 s | `write:user:{id}` else `write:ip:{ip}` | Public POST/PUT/PATCH/DELETE surfaces (comments, feedback) |
 | `@RateLimit("slowEndpoint")` | anon ~60/min, auth ~120/min | 60 s | same key as public | Most expensive queries (search, heavy detail) — applied IN ADDITION to the global limiter |
 | `@RateLimit("dangerous", opts)` | factory; e.g. 5/hour | configurable | `{scope}:user:{id}` or `{scope}:ip:{ip}` | Per-route: password reset (`scope: "password-reset"`), exports, broadcasts, restarts, uploads |

@@ -3,6 +3,11 @@
 Password reset, email verification, lockout, and email change. The session/token model
 they sit on is [auth.md](auth.md).
 
+This project signs in by username, has one account and sends no mail: lockout and the
+enumeration rules below apply as written (read "username" for "email"); reset, verification
+and email change are not built. The owner changes the password by re-running
+`npm run bootstrap:owner` with a new `OWNER_PASSWORD`, which revokes every session.
+
 ## Shared one-time-token pattern
 
 Every emailed link uses the same token discipline:
@@ -89,11 +94,11 @@ Uniform behavior on every surface that takes an email:
 | Surface | Behavior |
 |---|---|
 | Register with taken email | Same success envelope as a fresh signup; the email sent says "you already have an account" |
-| Login wrong email / wrong password | Identical 401 `INVALID_CREDENTIALS` — one code for both |
+| Login unknown email or username / wrong password | Identical 401 `INVALID_CREDENTIALS` — one code for both |
 | Forgot password | Uniform success (above) |
 | Resend verification | Uniform success (above) |
 
-HARD RULE: login ALWAYS runs an argon2id verify — for unknown emails, against a
+HARD RULE: login ALWAYS runs an argon2id verify — for unknown emails or usernames, against a
 constant pre-computed dummy hash (`DUMMY_PASSWORD_HASH` module const). Skipping the
 compare makes account existence measurable from response timing.
 

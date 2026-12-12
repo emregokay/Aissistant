@@ -31,6 +31,11 @@ Files end `.test.ts`; `tests/unit|integration` mirror the `src/` structure.
 
 ## Test database strategy
 
+This project today: no Testcontainers yet. `tests/global-setup.ts` creates the `planlayici_test`
+database on the dev compose PostgreSQL, applies the committed migrations (`prisma migrate deploy`),
+truncates, and flushes Redis index 15; `vitest.config.ts` hands the workers that environment
+(`tests/helpers/test-env.ts`) and runs files serially. `npm test` needs `compose.dev.yml` up.
+
 - **One PG container per run** via Vitest `globalSetup` — started once, torn down at
   the end, connection URI handed to workers:
 

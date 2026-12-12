@@ -134,7 +134,6 @@ purpose string exists for a permission the app does not request; `tool/check_pli
 |---|---|---|
 | `com.apple.developer.associated-domains` | when deep links land (off today) | `applinks:planlayici.example.com`, `webcredentials:planlayici.example.com` (password/passkey autofill); the Associated Domains capability must be ON for the App ID in the developer portal (manual step) |
 | `aps-environment` | when push lands (later) | `development` in Debug, `production` in Release via xcconfig |
-| `com.apple.developer.applesignin` | Sign in with Apple | `Default`; capability enabled per flavor App ID |
 | `keychain-access-groups` | always | default group only; shared groups need a documented reason |
 
 - AASA at `https://planlayici.example.com/.well-known/apple-app-site-association` (no extension, `application/json`,

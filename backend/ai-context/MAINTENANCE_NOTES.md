@@ -94,7 +94,6 @@ A question the owner left open. Until it is answered the "Until then" column is 
 
 | ID | Question | Until then | Owning doc |
 |---|---|---|---|
-| D1 | Remote git repository (GitLab or GitHub) | local commits only; nothing is pushed | `MEMORY.md` |
 | D2 | Deploy target (host, domain) | local only (Docker PostgreSQL + Redis) | `environments/prod.md` |
 | D3 | Deep-link domain | deep links off; `planlayici.example.com` is a placeholder | mobile `operations/build-flavors-and-environments.md` |
 
@@ -104,10 +103,11 @@ IDs are stable and never reused; a fixed item moves to the "resolved" line with 
 
 | ID | Defect | Owning doc |
 |---|---|---|
-| DR1 | `RateLimitGuard` is a no-op stand-in: no rate limiting yet | [security/rate-limit.md](security/rate-limit.md) |
+| DR1 | `RateLimitGuard` runs only the address-keyed `base`, `auth` and `login` budgets: no per-user stage, no other tier | [security/rate-limit.md](security/rate-limit.md) |
 | DR2 | `AuditInterceptor` is a no-op stand-in: no audit records yet | `security/audit-chain.md` (not generated; audit chain is off) |
-| DR3 | `IdentityStub` stands in for the session resolver, permission source and detached audit: denies everything until the identity module lands | [security/auth.md](security/auth.md) |
 | DR4 | Outbox has a writer only, no relay | [architecture/domain-events-and-outbox.md](architecture/domain-events-and-outbox.md) |
+
+Resolved: DR3 (2026-12-12, commit pending) — `IdentityStub` replaced by the `identity` module: `SessionService`, `AuthorizationService` and `SecurityEventsService` bind the three ports ([security/auth.md](security/auth.md)).
 
 ## History and doc hygiene
 

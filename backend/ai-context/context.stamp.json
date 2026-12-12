@@ -18,7 +18,7 @@
     "auth.enabled": true,
     "auth.transport": "dual",
     "auth.session_model": "jwt",
-    "auth.oauth": true,
+    "auth.oauth": false,
     "backend.external_clients": true,
     "ops.ci": "gitlab",
     "backend.framework": "nestjs"

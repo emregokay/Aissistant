@@ -8,7 +8,27 @@ this doc is the map, not the schema.
 > matching group here (one line per model) and the total count below. The count is
 > **counted** from `prisma/schema.prisma`, never guessed.
 
-All **0 models** in `prisma/schema.prisma`, grouped by domain. One line per model: purpose + key relation.
+All **5 models** (and 3 enums) in `prisma/schema.prisma`, grouped by domain. One line per model: purpose + key relation.
+
+## Auth & identity (3)
+
+| Model | Purpose |
+|-------|---------|
+| `User` | The one account (owner, written by `bootstrap:owner`): `username` unique, argon2id `passwordHash`, `passwordChangedAt`, `isActive`; `id` (UUID v7) is the client identity |
+| `Session` | One row per issued refresh token: SHA-256 `refreshTokenHash` (unique), `familyId` (reuse revokes the family), client block, `revokedAt` + `revokeReason` (enum `SessionRevokeReason`) |
+| `SecurityEvent` | Sign-in attempts (failed ones too), logout, lockout, token reuse, guard refusals of writes (`ACCESS_DENIED`); enums `SecurityEventType`, `SecurityEventResult`; retention per [../security/session-and-device-tracking.md](../security/session-and-device-tracking.md) (job not built) |
+
+## Reliability & delivery (1)
+
+| Model | Purpose |
+|-------|---------|
+| `OutboxEvent` | Append-only must-deliver events, written inside `withTx`; no relay yet ([../architecture/domain-events-and-outbox.md](../architecture/domain-events-and-outbox.md)) |
+
+## Ops & system (1)
+
+| Model | Purpose |
+|-------|---------|
+| `SystemConfig` | Runtime config registry rows (`key`, JSON `value`, `version`) |
 
 ## Group pattern
 
@@ -30,7 +50,7 @@ A starting map, not a taxonomy: name groups after the real domains.
 
 | Group | Typical models |
 |-------|----------------|
-| Auth & identity | `User`, `RefreshToken`, `UserSession`, `OAuthAccount`, verification tokens |
+| Auth & identity | `User`, `RefreshToken`, `UserSession`, verification tokens |
 | RBAC & audit | `Role`, `Permission`, `UserRole`, `RolePermission`, `AuditLog` |
 | Core domain(s) | e.g. `Order`, `OrderItem`, `Product` — the business heart; usually several groups |
 | User preferences | settings, favorites, bookmarks, subscriptions |

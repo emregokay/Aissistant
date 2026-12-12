@@ -6,7 +6,7 @@ import { AuditInterceptor } from "#core/interceptors/audit.interceptor.js";
 import { IdempotencyInterceptor } from "#core/interceptors/idempotency.interceptor.js";
 import { API_GUARD_CHAIN } from "#core/security/guard-chain.js";
 import { DbModule } from "#db/index.js";
-import { IdentityModule } from "#modules/identity/identity.module.js";
+import { IdentityModule } from "#modules/identity/index.js";
 import { SystemModule } from "#modules/system/system.module.js";
 
 @Module({

@@ -45,8 +45,11 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   unknown route → tr-TR NOT_FOUND envelope. Stand-ins DR1–DR4 in backend MAINTENANCE_NOTES.
   Start: `cd backend && docker compose -f compose.dev.yml up -d && npm run dev` (Node 26 PATH).
   Dev secrets: `backend/.env`, `backend/.dev-keys/` (both gitignored).
-- In progress: auth (opus subagent): login/refresh/sessions/me, dev API key, tests, docs.
-- Pending: mark D1 resolved in backend MAINTENANCE_NOTES (after auth agent finishes).
+- Auth done and verified 2026-12-12: `POST /api/v1/auth/login`, `/auth/refresh`,
+  `DELETE /sessions`, `GET /me`; `X-Api-Key: $DEV_API_KEY` = owner (dev only; prod refuses
+  to boot with it). Owner via `npm run bootstrap:owner`; creds + key in `backend/.env`.
+  Migration `auth` (Session, SecurityEvent, login fields). 16 vitest tests pass. Login rate
+  limit 20/min/IP; 5 wrong passwords lock the account. DR1 partial (per-IP only), DR2 open.
 - Next: domain modules (sync, planning,
   tasks, course, workouts, nutrition, notes) → mobile scaffold (needs Flutter SDK here; iOS
   builds need owner's Mac) → deploy (after D1/D2).

@@ -49,7 +49,7 @@ Read in this order before generating any code.
 33. [database/roles-and-probes.md](database/roles-and-probes.md) — one non-superuser role per process, append-only proven by asking it to refuse
 
 ### Security
-34. [security/auth.md](security/auth.md) — carriers, rotation, reuse classes, the semantic 401 codes
+34. [security/auth.md](security/auth.md) — this project's login routes, carriers, rotation, reuse classes, the semantic 401 codes, the development API key
 35. [security/session-variants.md](security/session-variants.md) — server-side session, DPoP for mobile, picking one
 36. [security/csrf.md](security/csrf.md) — signed double-submit, enforcement predicate, no-session pass, login/refresh exact-path exemptions
 37. [security/rate-limit.md](security/rate-limit.md) — tiers + shared store
@@ -115,7 +115,7 @@ Rows reference file paths, never list numbers — safe across renumbering.
 | First task in this repo | `PROJECT_MAP.md` → `architecture/architecture.md` → `development/ai-rules.md` → `examples/feature-example.md` |
 | Add endpoint to existing resource | `backend/routing-and-validation.md`, `backend/controllers.md`, `standards/openapi.md`, `development/feature-checklist.md` |
 | New resource (model + CRUD) | `examples/feature-example.md`, `database/orm-models.md`, `database/migrations.md`, `backend/services.md`, `backend/repositories.md` |
-| Auth or permission change | `security/auth.md`, `security/csrf.md`, `security/account-flows.md` |
+| Auth or permission change | `security/auth.md`, `security/csrf.md`, `security/account-flows.md`, `security/session-and-device-tracking.md` |
 | New job or channel | `architecture/domain-events-and-outbox.md`, `backend/services.md` |
 | Config or env key | `standards/configuration-and-env.md`, `examples/core-modules/config-env-and-registry.md` |
 | Performance issue | `logging/performance.md`, `database/indexing-and-performance.md`, `infrastructure/cache.md` |

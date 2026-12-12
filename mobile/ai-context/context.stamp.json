@@ -19,7 +19,7 @@
     "mobile.state": "bloc",
     "mobile.backend": "rest",
     "auth.enabled": true,
-    "auth.oauth": true,
+    "auth.oauth": false,
     "auth.biometric": true,
     "auth.sso": false,
     "mobile.offline": "offline-first",

@@ -34,6 +34,7 @@ export const REDACT_PATTERNS: readonly RegExp[] = [
   /\bBearer\s+[A-Za-z0-9._~+/=-]{16,}/gu,                                             // bearer credentials
   /\bDPoP\s+[A-Za-z0-9._~+/=-]{16,}/giu,                                              // a DPoP-bound access token
   /\beyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/gu,                          // any compact JWS / JWT
+  /\bpdk_[A-Za-z0-9_-]{32,}/gu,                                                      // the development API key (DEV_API_KEY)
   /\bglpat-[A-Za-z0-9_-]{20,}/gu,                                                     // GitLab tokens; add one row per key format you mint or hold
   /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/gu,     // PEM private keys
   /\b(?:postgres(?:ql)?|redis|amqp|mysql):\/\/[^\s"']+/giu,                           // connection strings

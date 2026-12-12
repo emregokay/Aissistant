@@ -108,7 +108,7 @@ android {
 | Icons | `Assets.xcassets/AppIcon-dev`, `AppIcon-staging`, `AppIcon` |
 | Firebase config | `ios/config/<flavor>/GoogleService-Info.plist` copied into the app bundle by a "Copy Firebase config" run-script phase keyed on `$(CONFIGURATION)`; never one plist for all flavors |
 | Entitlements | one `Runner.entitlements`; `aps-environment` and associated domains differ per flavor only through `CODE_SIGN_ENTITLEMENTS = Runner/<flavor>.entitlements` when hosts differ |
-| Capabilities | each flavor's bundle id is its own App ID in the developer portal (push, associated domains, Sign in with Apple enabled per id) |
+| Capabilities | each flavor's bundle id is its own App ID in the developer portal (push and associated domains enabled per id) |
 
 ## 5. Firebase per flavor
 

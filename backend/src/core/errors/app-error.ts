@@ -32,7 +32,7 @@ export const ERROR_MESSAGE: Readonly<Record<ErrorCode, string>> = {
   UNAUTHORIZED: "Giriş yapman gerekiyor.", TOKEN_MISSING: "Giriş yapman gerekiyor.", TOKEN_INVALID: "Oturumun geçerli değil. Tekrar giriş yap.",
   TOKEN_EXPIRED: "Oturumunun süresi doldu.", SESSION_REVOKED: "Oturumun kapatıldı. Tekrar giriş yap.",
   REFRESH_TOKEN_STALE: "Oturum yenilenemedi. Tekrar dene.", REFRESH_TOKEN_REUSED: "Oturumun güvenlik nedeniyle kapatıldı.",
-  INVALID_CREDENTIALS: "E-posta ya da şifre hatalı.", TENANT_UNRESOLVED: "Hesabın belirlenemedi.", MFA_REQUIRED: "İki adımlı doğrulama kodu gerekiyor.",
+  INVALID_CREDENTIALS: "Kullanıcı adı ya da şifre hatalı.", TENANT_UNRESOLVED: "Hesabın belirlenemedi.", MFA_REQUIRED: "İki adımlı doğrulama kodu gerekiyor.",
   FORBIDDEN: "Bu işlem için yetkin yok.", PERMISSION_DENIED: "Bu işlem için yetkin yok.", CSRF_TOKEN_INVALID: "Güvenlik anahtarı geçersiz. Sayfayı yenile.",
   USER_INACTIVE_OR_BANNED: "Hesabın aktif değil.", USER_LOCKED: "Çok fazla hatalı şifre. 15 dakika sonra tekrar dene ya da şifreni sıfırla.", TENANT_MISMATCH: "Bu hesap bu alana giremez.",
   REAUTH_REQUIRED: "Bu işlem için şifreni tekrar girmen gerekiyor.", REAUTH_INVALID: "Doğrulama geçerli değil.", REAUTH_EXPIRED: "Doğrulamanın süresi doldu.",

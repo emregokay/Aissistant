@@ -5,7 +5,7 @@ Canonical for: `#core/security/tokens`, `ReauthGuard` with its stateless token, 
 ## `src/core/security/tokens.ts`
 
 ```ts
-import { SignJWT, errors, jwtVerify, type JWTPayload } from "jose";
+import { SignJWT, decodeJwt, errors, jwtVerify, type JWTPayload } from "jose";
 import { env } from "#config/env.js";
 import { Errors } from "#core/errors/index.js";
 
@@ -40,6 +40,9 @@ async function verify<T>(token: string, secret: string | undefined, typ: TokenTy
 
 export const verifyAccessToken = (token: string) => verify<AccessClaims>(token, env.JWT_ACCESS_SECRET, "access");
 export const verifyRefreshToken = (token: string) => verify<RefreshClaims>(token, env.JWT_REFRESH_SECRET, "refresh");
+
+/** Epoch ms of a token this process just signed: the client's refresh schedule and the session row's expiry. */
+export const expiresAtOf = (token: string): number => (decodeJwt(token).exp ?? 0) * 1000;
 ```
 
 ## `src/core/security/reauth-token.ts`

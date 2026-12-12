@@ -9,7 +9,7 @@ this doc as the categorized map.
 
 | Category | Folder / prefix | Purpose | Examples |
 |----------|-----------------|---------|----------|
-| **Bootstrap** | `scripts/bootstrap/`, `npm run bootstrap:*` | Idempotent first-time setup: RBAC seed, config defaults, admin user | `bootstrap:db` |
+| **Bootstrap** | `scripts/bootstrap/`, `npm run bootstrap:*` | Idempotent first-time setup: RBAC seed, config defaults, admin user | `bootstrap:owner` (the one user, from `OWNER_USERNAME` / `OWNER_PASSWORD`, argon2id via `#core/hash`) |
 | **Seed** | `scripts/seed/`, `npm run seed:*` | Optional/demo data — NEVER part of bootstrap, never run blindly in prod | `seed:demo-data` |
 | **Maintenance** | `scripts/maintenance/`, `npm run maintenance:*` | One-shot fixes, backfills, retention prunes, status reports | `maintenance:db-status`, `maintenance:backfill-*` |
 | **Sync** | `scripts/sync/`, `npm run sync:*` | Long-running external-provider synchronization (separate process) | `sync:apple:full` |

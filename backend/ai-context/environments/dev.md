@@ -18,7 +18,7 @@ docker compose -f compose.dev.yml up -d   # postgres + redis + mailpit (see ../o
 cp .env.example .env                      # fill DATABASE_URL + JWT secrets at minimum
 npm install
 npx prisma migrate deploy
-npm run bootstrap:db                      # idempotent seed
+npm run bootstrap:owner                   # idempotent: the one user from OWNER_USERNAME / OWNER_PASSWORD
 npm run dev                               # SWC register, node --watch → http://localhost:3000
 ```
 
@@ -33,6 +33,7 @@ Outbound email in dev lands in Mailpit: UI at `http://localhost:8025`, SMTP on `
 | `RATE_LIMIT_ADMIN_SKIP_DEV=1` | default on | admin UIs fire many parallel requests |
 | `CORS_ORIGINS` | local frontend origin(s) | e.g. `http://localhost:5173` |
 | `MAIL_HOST=localhost` / `MAIL_PORT=1025` | default | route email through Mailpit, never a real provider |
+| `DEV_API_KEY` | `pdk_` + 43 random URL-safe chars | `X-Api-Key` signs the simulator in as the owner; refused in production (`../security/auth.md`) |
 
 All env is read only through `#config/env` (see `../standards/configuration-and-env.md`).
 Risky subsystems (ingestion, outbound email/push) are **off** after bootstrap; enable each
@@ -42,7 +43,7 @@ explicitly via the runtime config when needed.
 
 - Prefer versioned migrations even locally (`migrate deploy` / `migrate dev`).
 - Fast schema experiments: `npm run db:sync` (schema push) — throwaway local DBs only, never shared.
-- `bootstrap:db` is idempotent — re-run safely after resets.
+- `bootstrap:owner` is idempotent — re-run safely after resets; a changed `OWNER_PASSWORD` re-hashes and revokes every session.
 - Demo/analytics seed data is a separate opt-in script, never part of bootstrap
   (`../operations/scripts.md`).
 

@@ -1,6 +1,19 @@
 # Authentication
 
-Dual-transport auth is the reference model: ONE auth business logic (hashing, sessions, rotation, reuse detection) behind a platform-aware transport — web gets httpOnly cookies, everything else keeps `Authorization: Bearer` + JSON refresh. This project: `dual`.
+Dual-transport auth is the reference model: ONE auth business logic (hashing, sessions, rotation, reuse detection) behind a platform-aware transport — web gets httpOnly cookies, everything else keeps `Authorization: Bearer` + JSON refresh. This project: the kernel reads both carriers, but the only client is the mobile app, so no route issues cookies: login and refresh always answer the bearer body below.
+
+## This project (owner's decision, 2026-12-12)
+
+Single user, username + password. The one account is written by `npm run bootstrap:owner` from `OWNER_USERNAME` / `OWNER_PASSWORD` (idempotent; a changed password re-hashes and revokes every session). There is no sign-up and no third-party sign-in. Code: `src/modules/identity/`.
+
+| Route | Marker · budget | Answer |
+|---|---|---|
+| `POST /api/v1/auth/login` `{ username, password }` | `@Public()` · `@RateLimit("login")` | 200 session bundle (bearer) · 401 `INVALID_CREDENTIALS` · 403 `USER_LOCKED` |
+| `POST /api/v1/auth/refresh` `{ refreshToken }` | `@Public()` · `@RateLimit("auth")` | 200 new bundle · 401 per the catalog below |
+| `DELETE /api/v1/sessions` | `@Authenticated()` | 204: revokes the session of the presented access token |
+| `GET /api/v1/me` | `@Authenticated()` | 200 `{ id, username, displayName, createdAt }` |
+
+No RBAC: an authenticated user holds every permission key (`AuthorizationService`); the guard chain keeps its shape.
 
 ## Token model
 
@@ -63,7 +76,7 @@ CSRF token contract: [csrf.md](csrf.md).
           refreshToken: string, accessTokenExpiresAt: number } }
 ```
 
-Refresh/logout send `{ refreshToken }` in the JSON body.
+Refresh/logout send `{ refreshToken }` in the JSON body. This project: refresh does; sign-out (`DELETE /sessions`) needs only the access token, whose `sid` names the row.
 
 ## Dual-read hydration (refresh/logout)
 
@@ -95,6 +108,8 @@ HARD RULE: when the cache says inactive/banned, do a one-shot fresh DB check bef
 
 Successful login issues a **session bundle**: device record upsert → revoke prior active sessions for the same user+device → create a session row storing the **SHA-256 hash of the refresh token** (never the token itself) + a login audit event. `GET /auth/devices` lists active sessions; `POST /auth/devices/:id/revoke` kills one.
 
+This project: no device table and no device endpoints yet. Login writes the `Session` row (hash only, platform, app version, IP, user agent) and a `LOGIN_SUCCESS` security event in one transaction; each login opens a new family.
+
 ## Refresh — rotation + reuse classification
 
 `POST /api/v1/auth/refresh`:
@@ -109,12 +124,16 @@ Successful login issues a **session bundle**: device record upsert → revoke pr
 HARD RULE: reuse revokes one family, never the user's other sessions: that turns races into false
 global logouts in production.
 
+- A valid signature with no matching row, or a row revoked any other way (logout, reuse) → `SESSION_REVOKED`.
+- Rotation is not a sign-out: an access token of a rotated-away row stays valid for its short TTL while its family
+  still has an active row, so requests in flight during a refresh do not end the session. Logout and reuse end the family.
+
 ## Revocation triggers
 
 | Trigger | Action |
 |---|---|
 | Logout | revoke session by hash + audit event |
-| Password change/reset | `revokeAllSessionsEverywhere` + `invalidateUserAuthCache` |
+| Password change/reset | `revokeAllSessionsEverywhere` + `invalidateUserAuthCache` (here: `bootstrap:owner` with a new `OWNER_PASSWORD`) |
 | Account ineligible (ban / soft delete) | every session dies at next refresh |
 | Device revoke endpoint | revoke that one session row |
 
@@ -122,27 +141,27 @@ global logouts in production.
 
 HARD RULE: the internal DB id (autoincrement) of the authenticated user never appears in
 auth/me responses — it is enumerable and leaks row counts. The only client-side identity
-is `publicId` (UUID), exposed as `id` by mappers.
+is `publicId` (UUID), exposed as `id` by mappers. This project's `User.id` is itself a UUID v7
+(no autoincrement column), so it is exposed as `id` directly.
 
 - Per-user channels/payloads are addressed by public id; subscribe guards compare against it.
 - The client never knows its internal id, so "assigned to me" filters use a **`me`
   sentinel** query value that the controller resolves from `ctx.actor.id` server-side.
 - Exception: admin endpoints managing OTHER users may expose internal ids as tooling; the caller's own session identity never does.
 
+## Development API key
 
+So the owner does not type credentials in the simulator, `X-Api-Key: <DEV_API_KEY>` authenticates a request as the owner.
 
-## OAuth (link-required contract)
+- `AuthGuard` checks the header before any token: a match (`devApiKeyMatches`, SHA-256 of both sides, then `timingSafeEqual`)
+  makes the owner the actor with `ctx.authVia = "api_key"` and no session row; a mismatch is 401 `TOKEN_INVALID`;
+  the key together with a Bearer header is 400.
+- `DEV_API_KEY` is at least 32 characters, lives in the gitignored `.env`, and is never logged: the masker matches the
+  `x-api-key` header name and the key's `pdk_` value shape; boot logs `DEV_API_KEY_ENABLED` without the value.
+- The mobile app sends it only from its dev flavor, read from a gitignored config file (root `ai-context/contracts.md`).
 
-- `POST /auth/oauth/apple` verifies the provider id token. `sub` already linked →
-  login. Email belongs to an existing unlinked account → 409 `OAUTH_LINK_REQUIRED` whose `details` return **even in prod**:
-
-```ts
-{ requireLink: true, hint: "Log in with your existing account, then call POST /auth/oauth/link with the id token" }
-```
-
-- `POST /auth/oauth/link` (authenticated): id-token email must match the logged-in
-  account. Unlink requires another sign-in method (set a password first).
-
+HARD RULE: the env schema refuses to boot when `NODE_ENV=production` and `DEV_API_KEY` is set (and in any non-api role).
+A production process holding the dev key does not start; a test proves it (`tests/unit/env.test.ts`).
 
 ## Anti-patterns
 

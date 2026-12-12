@@ -22,6 +22,18 @@ npm run db:sync   # throwaway local experiment only (no migration file)
 HARD RULE: anything that will reach a shared or prod database goes through
 `migrate dev`; schema-push shortcuts are for throwaway local experiments only.
 
+## Applied migrations
+
+| Migration | What |
+|---|---|
+| `20261212154501_init` | `User`, `SystemConfig`, `OutboxEvent` |
+| `20261212170000_auth` | `User` login columns (`username` unique, `passwordHash`, `passwordChangedAt`, `isActive`, timestamps); `Session`, `SecurityEvent` and their enums |
+
+`migrate dev` refuses a non-interactive shell (an agent's): write the file with
+`prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script`
+into a new `<timestamp>_<name>/migration.sql`, then `prisma migrate deploy`, then the same diff
+with `--exit-code` must report no drift.
+
 ## Naming
 
 `<timestamp>_<snake_case_summary>` — the summary states intent

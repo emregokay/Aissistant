@@ -42,6 +42,7 @@ async function start(): Promise<void> {
   const app = await buildApp();
   await app.listen({ port: env.PORT, host: "127.0.0.1" });
   logger.info("API_LISTENING", { port: env.PORT });
+  if (env.DEV_API_KEY) logger.warn("DEV_API_KEY_ENABLED", { header: "X-Api-Key" });   // never the value (security/auth.md)
   // The single signal handler (operations/health-and-shutdown.md): /ready answers 503, then app.close() runs the Nest hooks.
   let closing = false;
   const shutdown = (signal: string): void => {

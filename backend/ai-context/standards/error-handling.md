@@ -73,13 +73,14 @@ Core catalog (extend the `ErrorCode` union alongside):
 | `INVALID_STATE_TRANSITION` | 422 | `assertTransition` (`backend/services.md`) |
 | `USER_INACTIVE_OR_BANNED` | 403 | `AuthGuard`: the credential is valid, the account is not (`security/auth.md`) |
 | `USER_LOCKED` | 403 | Sign-in: five wrong passwords in 15 minutes on this account (`security/account-flows.md` §Lockout) |
-| `INVALID_CREDENTIALS` | 401 | login — one code for unknown email and wrong password (`security/account-flows.md`) |
+| `INVALID_CREDENTIALS` | 401 | login — one code for unknown username and wrong password (`security/account-flows.md`) |
 | `LOGIN_RATE_LIMITED` | 429 + `Retry-After` | login limiter (`security/rate-limit.md`) |
+| `BAD_REQUEST` (credentials) | 400 | `AuthGuard`: `X-Api-Key` and a Bearer header on one request (`security/auth.md`) |
 
 **Extending with domain factories:** add a purpose-built factory when a client must
-branch on a specific condition — e.g. `Errors.oauthLinkRequired(details)` → 409
-`OAUTH_LINK_REQUIRED`, whose `details` drive the client's link flow, so the code is a
-documented `DETAILS_EXPOSED_IN_PROD` opt-in (below). Each new factory needs: a unique code
+branch on a specific condition — e.g. `Errors.staleVersion(currentVersion)` → 409
+`STALE_VERSION`; a code whose `details` drive the client's next step (`MFA_REQUIRED`'s
+`pendingToken`) is a documented `DETAILS_EXPOSED_IN_PROD` opt-in (below). Each new factory needs: a unique code
 added to the union, a fixed status, and a row in the catalog above.
 
 ## Global handler response
@@ -93,7 +94,7 @@ added to the union, a fixed status, and a row in the catalog above.
   - `VALIDATION_ERROR`: forms render `fieldErrors` inline, so blanket stripping disables
     server-side field errors on deploy.
   - `DUPLICATE_KEY`, `IN_USE`: the catalog rows marked **exposed in production**.
-  - Documented opt-ins such as `OAUTH_LINK_REQUIRED`.
+  - Documented opt-ins such as `MFA_REQUIRED` and `STEP_UP_REQUIRED`.
 - Outside production, `details` pass through untouched.
 - Every client sentence for a code must read correctly without `details`. In production
   that is the version a client gets for every code outside the set.
