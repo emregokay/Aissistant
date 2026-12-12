@@ -105,7 +105,7 @@ IDs are stable and never reused; a fixed item moves to the "resolved" line with 
 | ID | Defect | Owning doc |
 |---|---|---|
 | DR1 | `RateLimitGuard` is a no-op stand-in: no rate limiting yet | [security/rate-limit.md](security/rate-limit.md) |
-| DR2 | `AuditInterceptor` is a no-op stand-in: no audit records yet | [security/audit-chain.md](security/audit-chain.md) |
+| DR2 | `AuditInterceptor` is a no-op stand-in: no audit records yet | `security/audit-chain.md` (not generated; audit chain is off) |
 | DR3 | `IdentityStub` stands in for the session resolver, permission source and detached audit: denies everything until the identity module lands | [security/auth.md](security/auth.md) |
 | DR4 | Outbox has a writer only, no relay | [architecture/domain-events-and-outbox.md](architecture/domain-events-and-outbox.md) |
 
