@@ -79,6 +79,8 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   published Authenticated before enabling SyncEngine, so the first sync after start/sign-in
   was dropped ("Duraklatıldı") → engine enabled first + regression test (46 tests pass).
   Doc drift: dev-workflow names `tool/check_imports.dart`, which does not exist.
+- docs/APP_BRIEF.md (2026-12-13): Turkish product brief for page planning (sheet tabs,
+  formulas, data model, gaps: daily 3 priorities, week template, course info, settings edit).
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Panel, Ders, Beslenme, Notlar) →
   read models if needed → deploy (after D2).
 
