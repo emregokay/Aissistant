@@ -14,4 +14,11 @@ abstract final class AppFormat {
   /// `12 Ara 14:05`.
   static String dateTime(DateTime d) =>
       DateFormat('d MMM HH:mm', locale).format(d.toLocal());
+
+  /// `Salı, 16 Aralık`.
+  static String longDay(DateTime d) =>
+      DateFormat('EEEE, d MMMM', locale).format(d);
+
+  /// `62,5` · `60` · `1.180` (no trailing zero decimals).
+  static String number(num n) => NumberFormat('#,##0.#', locale).format(n);
 }

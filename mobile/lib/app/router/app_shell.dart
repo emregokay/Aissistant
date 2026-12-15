@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
@@ -19,27 +20,27 @@ class AppShell extends StatelessWidget {
             shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: [
           NavigationDestination(
-            icon: const Icon(Icons.today_outlined),
-            selectedIcon: const Icon(Icons.today),
+            icon: const Icon(CupertinoIcons.calendar),
+            selectedIcon: const Icon(CupertinoIcons.calendar_today),
             label: l10n.tabToday,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.calendar_view_week_outlined),
-            selectedIcon: const Icon(Icons.calendar_view_week),
+            icon: const Icon(CupertinoIcons.rectangle_split_3x1),
+            selectedIcon: const Icon(CupertinoIcons.rectangle_split_3x1_fill),
             label: l10n.tabWeek,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.checklist_outlined),
-            selectedIcon: const Icon(Icons.checklist),
+            icon: const Icon(CupertinoIcons.checkmark_square),
+            selectedIcon: const Icon(CupertinoIcons.checkmark_square_fill),
             label: l10n.tabTasks,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.fitness_center_outlined),
-            selectedIcon: const Icon(Icons.fitness_center),
+            icon: const Icon(CupertinoIcons.flame),
+            selectedIcon: const Icon(CupertinoIcons.flame_fill),
             label: l10n.tabWorkouts,
           ),
           NavigationDestination(
-            icon: const Icon(Icons.more_horiz),
+            icon: const Icon(CupertinoIcons.ellipsis),
             label: l10n.tabMore,
           ),
         ],

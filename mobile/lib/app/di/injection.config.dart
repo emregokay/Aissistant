@@ -94,9 +94,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i623.OutboxQueue>(
       () => _i623.OutboxQueue(gh<_i105.AppDatabase>()),
     );
-    gh.lazySingleton<_i163.PanelLocalSource>(
-      () => _i163.PanelLocalSource(gh<_i105.AppDatabase>()),
-    );
     gh.lazySingleton<_i369.WeekLocalSource>(
       () => _i369.WeekLocalSource(gh<_i105.AppDatabase>()),
     );
@@ -109,8 +106,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i119.StorageWiper>(
       () => _i119.StorageWiper(gh<_i105.AppDatabase>(), gh<_i34.SecureStore>()),
     );
-    gh.lazySingleton<_i887.PanelRepository>(
-      () => _i359.PanelRepositoryImpl(gh<_i163.PanelLocalSource>()),
+    gh.lazySingleton<_i163.PanelLocalSource>(
+      () => _i163.PanelLocalSource(
+        gh<_i105.AppDatabase>(),
+        gh<_i623.OutboxQueue>(),
+      ),
     );
     gh.lazySingleton<_i889.TaskLocalSource>(
       () => _i889.TaskLocalSource(
@@ -120,9 +120,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i758.WeekRepository>(
       () => _i493.WeekRepositoryImpl(gh<_i369.WeekLocalSource>()),
-    );
-    gh.factory<_i941.PanelCubit>(
-      () => _i941.PanelCubit(gh<_i887.PanelRepository>()),
     );
     gh.lazySingleton<_i103.TokenStore>(
       () => _i103.TokenStore(gh<_i34.SecureStore>()),
@@ -151,6 +148,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i933.SyncApi>(),
         gh<_i737.IdGenerator>(),
       ),
+    );
+    gh.lazySingleton<_i887.PanelRepository>(
+      () => _i359.PanelRepositoryImpl(
+        gh<_i163.PanelLocalSource>(),
+        gh<_i765.SyncEngine>(),
+      ),
+    );
+    gh.factory<_i941.PanelCubit>(
+      () => _i941.PanelCubit(gh<_i887.PanelRepository>()),
     );
     gh.lazySingleton<_i333.TaskRepository>(
       () => _i205.TaskRepositoryImpl(

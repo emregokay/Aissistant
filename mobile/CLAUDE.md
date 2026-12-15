@@ -1,7 +1,7 @@
 # mobile: agent instructions
 
 Read `ai-context/INDEX.md` before generating code: it routes every task to the docs that govern it.
-Flutter 3.47 · profile enterprise · state bloc · style cupertino-native
+Flutter 3.47 · profile enterprise · state bloc · style plaka
 
 ## Rules digest (subset of the INDEX Rules summary)
 

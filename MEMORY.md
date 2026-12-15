@@ -1,6 +1,6 @@
 # MEMORY — project state (keep ≤150 lines; prune, don't append forever)
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 ## Product
 Personal weekly planner for the owner (founder with partners + one remaining university
@@ -24,6 +24,12 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   Mobile dev flavor keeps the key in a gitignored config file.
 - 2026-12-15 — Scope: personal use by the owner only, for now (no multi-user, no store
   release planned yet).
+- 2026-12-16 — Visual world "Plaka" (impeccable skill, owner picked it from 5 sketches):
+  IWF plate colours code life areas only (iş blue, ders yellow, spor red, beslenme green,
+  kişisel gray), monochrome ink/chalk tint, system light/dark, iPhone only. Each area is its
+  own card stack (never mixed); tapping opens it. System SF font, heavy tabular numerals —
+  owner declined bundling Archivo. Source: root `DESIGN.md` + `.impeccable/design.json`;
+  product truth `PRODUCT.md`; code recipe `mobile/ai-context/standards/design-language.md`.
 - 2026-12-12 — Token-saving mode and agent model policy live in `CLAUDE.md`.
 
 ## Open questions (waiting on owner)
@@ -83,7 +89,14 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   Doc drift: dev-workflow names `tool/check_imports.dart`, which does not exist.
 - docs/APP_BRIEF.md (2026-12-13): Turkish product brief for page planning (sheet tabs,
   formulas, data model, gaps: daily 3 priorities, week template, course info, settings edit).
-- Next: remaining screens (Hafta, Spor/Antrenman Kartı, Panel, Ders, Beslenme, Notlar) →
+- Bugün redesigned and verified 2026-12-16 (Plaka): `features/panel` rebuilt (TodayBoard read
+  model from drift, one AreaStack per LifeArea, Sıradaki hero with one-tap ok + undo, task
+  done + undo, double progression + next A/B/C, protein/kcal vs targets). New core:
+  `LifeArea`, `AreaColors` in AppTokens, CupertinoIcons in the tab bar. Checked in the
+  simulator light/dark/XXL; impeccable finish review fixes applied. 58 tests pass. Targets are
+  constants until settings sync (MS16 ↔ backend DR6). Local dev DB holds 26 demo records dated
+  2026-12-16 (project "Tohum turu", blocks, tasks, deadlines, meals, sets) for screenshots.
+- Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Plaka world →
   read models if needed → deploy (after D2).
 
 ## Environment facts

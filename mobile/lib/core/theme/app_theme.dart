@@ -6,11 +6,22 @@ import 'package:planlayici/core/theme/style_pack.dart';
 /// `ThemeData` is the single token source.
 abstract final class AppTheme {
   static ThemeData build({required Brightness brightness}) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: brandSeed,
-      brightness: brightness,
-      dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-    );
+    final dark = brightness == Brightness.dark;
+    // Monochrome chrome; the tint is ink (light) / chalk (dark).
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: ink,
+          brightness: brightness,
+          dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
+        ).copyWith(
+          primary: dark ? chalk : ink,
+          onPrimary: dark ? ink : chalk,
+          onSurface: dark ? chalk : ink,
+          onSurfaceVariant: dark
+              ? const Color(0xFFA3A5A8)
+              : const Color(0xFF5E6064),
+          error: dark ? const Color(0xFFFF8A80) : const Color(0xFFC4302B),
+        );
     final style = stylePack(scheme);
     final base = ThemeData(colorScheme: scheme, brightness: brightness);
     final text = AppTypography.build(base.textTheme, style);
@@ -23,10 +34,9 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        titleTextStyle: text.titleMedium?.copyWith(
-          color: scheme.onSurface,
-          fontWeight: FontWeight.w600,
-        ),
+        foregroundColor: scheme.onSurface,
+        // No titleTextStyle: it would override the large title. Small bars
+        // use `titleLarge` (17 semibold), large ones `headlineMedium`.
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: style.surface2,

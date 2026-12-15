@@ -223,21 +223,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get syncStateError => 'Eşitleme başarısız';
 
   @override
-  String get panelOverdue => 'Geciken görevler';
-
-  @override
-  String get panelDueToday => 'Bugün biten görevler';
-
-  @override
-  String get panelOpen => 'Açık görevler';
-
-  @override
-  String get panelBlocksToday => 'Bugünkü zaman blokları';
-
-  @override
-  String get panelComingSoon => 'Panel ayrıntıları sonraki sürümde.';
-
-  @override
   String get weekBlocks => 'Bu haftanın zaman blokları';
 
   @override
@@ -324,4 +309,196 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get moreVersion => 'Sürüm';
+
+  @override
+  String get panelNow => 'Şimdi';
+
+  @override
+  String panelInMinutes(int minutes) {
+    return '$minutes dk sonra';
+  }
+
+  @override
+  String panelInHours(int hours, int minutes) {
+    return '$hours sa $minutes dk sonra';
+  }
+
+  @override
+  String get panelOk => 'ok';
+
+  @override
+  String get panelOkHint => 'Plana uygun yapıldı olarak işaretle';
+
+  @override
+  String get panelOkDone => 'Plana uygun yapıldı';
+
+  @override
+  String get panelUndo => 'Geri al';
+
+  @override
+  String get panelNoBlocks => 'Bugün için blok yok';
+
+  @override
+  String get panelNoBlocksHint =>
+      'Planladığın zaman blokları burada sırayla görünür.';
+
+  @override
+  String get panelBlocksOver => 'Günün blokları bitti';
+
+  @override
+  String panelBlocksOk(int total, int ok) {
+    return '$total bloktan $ok tanesi ok';
+  }
+
+  @override
+  String panelOverdueCount(int count) {
+    return '$count geciken';
+  }
+
+  @override
+  String panelOverdueDays(int days) {
+    return '$days gün gecikti';
+  }
+
+  @override
+  String get panelToday => 'bugün';
+
+  @override
+  String panelDaysLeft(int days) {
+    return '$days gün kaldı';
+  }
+
+  @override
+  String get panelAreaEmpty => 'Bugün boş';
+
+  @override
+  String get panelThisWeek => 'bu hafta';
+
+  @override
+  String get panelProtein => 'protein';
+
+  @override
+  String panelWorkoutNext(String day) {
+    return 'Sıradaki: $day günü';
+  }
+
+  @override
+  String panelWorkoutDone(String day) {
+    return 'Bugün $day günü yapıldı';
+  }
+
+  @override
+  String panelSetsReps(int sets, int min, int max) {
+    return '$sets×$min–$max';
+  }
+
+  @override
+  String panelKg(String kg) {
+    return '$kg kg';
+  }
+
+  @override
+  String panelKcal(String kcal) {
+    return '$kcal kcal';
+  }
+
+  @override
+  String panelGrams(String grams) {
+    return '$grams g';
+  }
+
+  @override
+  String get panelAdviceFirst => 'ilk sefer, hafif başla';
+
+  @override
+  String get panelAdviceIncrease => 'ağırlığı artır';
+
+  @override
+  String get panelAdviceSame => 'aynı ağırlık, 1–2 tekrar daha';
+
+  @override
+  String get panelNoMeals => 'Henüz öğün yok';
+
+  @override
+  String panelMeals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğün',
+      zero: 'Öğün yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String panelOpenStack(String area) {
+    return '$area kartlarını aç';
+  }
+
+  @override
+  String panelCloseStack(String area) {
+    return '$area kartlarını kapat';
+  }
+
+  @override
+  String get panelCompleteTask => 'Görevi tamamla';
+
+  @override
+  String get panelTaskDone => 'Görev tamamlandı';
+
+  @override
+  String get panelBlockPlanned => 'Planlandı';
+
+  @override
+  String get panelBlockOther => 'Başka şey yapıldı';
+
+  @override
+  String get panelBlockSkipped => 'Atlandı';
+
+  @override
+  String get mealBreakfast => 'Kahvaltı';
+
+  @override
+  String get mealSnack => 'Ara öğün';
+
+  @override
+  String get mealLunch => 'Öğle';
+
+  @override
+  String get mealPreWorkout => 'Antrenman öncesi';
+
+  @override
+  String get mealPostWorkout => 'Antrenman sonrası';
+
+  @override
+  String get mealDinner => 'Akşam';
+
+  @override
+  String get mealNight => 'Gece';
+
+  @override
+  String get deadlineMidterm => 'Ara sınav';
+
+  @override
+  String get deadlineFinal => 'Final';
+
+  @override
+  String get deadlineQuiz => 'Quiz';
+
+  @override
+  String get deadlineAssignment => 'Ödev';
+
+  @override
+  String get deadlineProject => 'Proje';
+
+  @override
+  String get deadlinePresentation => 'Sunum';
+
+  @override
+  String get deadlineOther => 'Diğer';
+
+  @override
+  String panelEnds(String time) {
+    return 'bitiş $time';
+  }
 }

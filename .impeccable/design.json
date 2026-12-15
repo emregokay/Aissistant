@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T00:00:00Z",
+  "title": "Design System: Planlayıcı",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#151617",
+        "tonalRamp": [
+          "#151617",
+          "#2B2C2E",
+          "#424446",
+          "#5E6064",
+          "#85878B",
+          "#AEB0B3",
+          "#D5D6D9",
+          "#F1F1EF"
+        ]
+      },
+      "chalk": {
+        "role": "primary",
+        "displayName": "Chalk",
+        "canonical": "#F1F1EF",
+        "tonalRamp": [
+          "#151617",
+          "#2B2C2E",
+          "#424446",
+          "#5E6064",
+          "#85878B",
+          "#AEB0B3",
+          "#D5D6D9",
+          "#F1F1EF"
+        ]
+      },
+      "plate-work": {
+        "role": "secondary",
+        "displayName": "Barbell Blue",
+        "canonical": "#1E5BD8",
+        "tonalRamp": [
+          "#0B1F4D",
+          "#12337F",
+          "#1A47B0",
+          "#1E5BD8",
+          "#4F80E3",
+          "#86A5EC",
+          "#BBCCF4",
+          "#E6EDFB"
+        ]
+      },
+      "plate-course": {
+        "role": "secondary",
+        "displayName": "Plate Yellow",
+        "canonical": "#E9B500",
+        "tonalRamp": [
+          "#4D3B00",
+          "#7A5F00",
+          "#AD8200",
+          "#E9B500",
+          "#F4C21B",
+          "#F8D55E",
+          "#FBE7A3",
+          "#FEF6D9"
+        ]
+      },
+      "plate-gym": {
+        "role": "secondary",
+        "displayName": "Iron Red",
+        "canonical": "#D72630",
+        "tonalRamp": [
+          "#4D0A0F",
+          "#7D1119",
+          "#AD1822",
+          "#D72630",
+          "#E0313B",
+          "#EC7B82",
+          "#F4B5B9",
+          "#FBE4E5"
+        ]
+      },
+      "plate-nutrition": {
+        "role": "secondary",
+        "displayName": "Gym Green",
+        "canonical": "#1B7F41",
+        "tonalRamp": [
+          "#07260F",
+          "#0E4224",
+          "#145F31",
+          "#1B7F41",
+          "#23934D",
+          "#5DB67F",
+          "#A0D6B3",
+          "#DDF1E5"
+        ]
+      },
+      "plate-personal": {
+        "role": "secondary",
+        "displayName": "Chalk Grey",
+        "canonical": "#6B6E73",
+        "tonalRamp": [
+          "#1E1F21",
+          "#37393C",
+          "#505256",
+          "#6B6E73",
+          "#8E9094",
+          "#B3B5B8",
+          "#D5D6D9",
+          "#E6E6E3"
+        ]
+      },
+      "overdue-coral": {
+        "role": "neutral",
+        "displayName": "Overdue Coral",
+        "canonical": "#C4302B",
+        "tonalRamp": [
+          "#4A0E0C",
+          "#7A1814",
+          "#A32420",
+          "#C4302B",
+          "#E0605B",
+          "#FF8A80",
+          "#FFBDB7",
+          "#FFE6E3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Sıradaki time; heavy tabular numerals."
+      },
+      "large-title": {
+        "displayName": "Large title",
+        "purpose": "Screen title."
+      },
+      "count": {
+        "displayName": "Count",
+        "purpose": "Stack counts."
+      },
+      "hero-title": {
+        "displayName": "Hero title",
+        "purpose": "Sıradaki block title."
+      },
+      "bar-title": {
+        "displayName": "Bar title",
+        "purpose": "Small nav bar title."
+      },
+      "card-title": {
+        "displayName": "Card title",
+        "purpose": "Item rows."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Stack labels and meta."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-light",
+        "value": "0 1px 2px rgba(0,0,0,0.08), 0 6px 16px rgba(0,0,0,0.06)",
+        "purpose": "Stack card in light only."
+      },
+      {
+        "name": "raised-dark",
+        "value": "0 8px 20px rgba(0,0,0,0.6)",
+        "purpose": "Token defined; not applied on stack cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "expand",
+        "value": "320ms easeOutCubic",
+        "purpose": "Stack opens or closes."
+      },
+      {
+        "name": "stagger",
+        "value": "45ms per card",
+        "purpose": "Cards lay out one under another."
+      },
+      {
+        "name": "dim",
+        "value": "200ms to 45% opacity",
+        "purpose": "Sibling stacks recede."
+      },
+      {
+        "name": "skeleton-delay",
+        "value": "200ms",
+        "purpose": "Skeleton never appears sooner."
+      }
+    ],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Sıradaki block",
+      "kind": "card",
+      "refersTo": "next-block",
+      "description": "Next item, filled in its area colour.",
+      "html": "<div class=\"ds-next\"><div><div class=\"ds-t\">14:30</div><div class=\"ds-m\">42 dk sonra</div><div class=\"ds-h\">Ortak toplantısı</div></div><button class=\"ds-ok\">ok</button></div>",
+      "css": ".ds-next{display:flex;justify-content:space-between;background:#1E5BD8;color:#fff;border-radius:22px;padding:18px 16px 18px 18px;font-family:-apple-system,system-ui,sans-serif}.ds-t{font-size:56px;font-weight:800;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}.ds-m{font-size:13px;font-weight:600;opacity:.82}.ds-h{font-size:20px;font-weight:600;margin-top:12px}.ds-ok{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#151617;font-weight:800;cursor:pointer}.ds-ok:hover{opacity:.9}.ds-ok:focus-visible{outline:2px solid #fff;outline-offset:2px}.ds-ok:active{transform:scale(.96)}"
+    },
+    {
+      "name": "Area stack",
+      "kind": "card",
+      "refersTo": "area-card",
+      "description": "Collapsed stack with plate-edge slivers.",
+      "html": "<div class=\"ds-stack\"><div class=\"ds-card\"><span class=\"ds-dot\"></span><span class=\"ds-l\">Spor</span><span class=\"ds-c\">4</span></div><div class=\"ds-e1\"></div><div class=\"ds-e2\"></div><div class=\"ds-e3\"></div></div>",
+      "css": ".ds-stack{font-family:-apple-system,system-ui,sans-serif;width:300px}.ds-card{display:flex;align-items:center;gap:8px;background:#fff;color:#151617;border-radius:18px;padding:12px 16px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.06);cursor:pointer}.ds-card:hover{background:#F6F6F7}.ds-card:focus-visible{outline:2px solid #151617}.ds-card:active{transform:scale(.99)}.ds-dot{width:10px;height:10px;border-radius:50%;background:#D72630}.ds-l{font-size:13px;font-weight:600;flex:1}.ds-c{font-size:24px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums}.ds-e1,.ds-e2,.ds-e3{height:7px;border-radius:0 0 14px 14px;background:#D72630}.ds-e1{margin:0 8px}.ds-e2{margin:0 16px;opacity:.7}.ds-e3{margin:0 24px;opacity:.45}"
+    },
+    {
+      "name": "State marks",
+      "kind": "custom",
+      "refersTo": "state-mark",
+      "description": "Ring, filled, half, struck.",
+      "html": "<div class=\"ds-marks\"><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"9.5\" fill=\"none\" stroke=\"#1E5BD8\" stroke-width=\"2.2\"/></svg><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"10.5\" fill=\"#1E5BD8\"/><path d=\"M7 11l2 3 6-5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"9.5\" fill=\"none\" stroke=\"#1E5BD8\" stroke-width=\"2.2\"/><path d=\"M11 1.5a9.5 9.5 0 0 1 0 19z\" fill=\"#1E5BD8\"/></svg><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"9.5\" fill=\"none\" stroke=\"#5E6064\" stroke-width=\"2.2\"/><path d=\"M5 17L17 5\" stroke=\"#5E6064\" stroke-width=\"2.2\"/></svg></div>",
+      "css": ".ds-marks{display:flex;gap:16px;padding:13px;cursor:pointer}.ds-marks svg:hover{opacity:.8}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Loaded Barbell",
+    "overview": "The day is a bar loaded with plates. Each life area owns one competition-plate colour (work blue, course yellow, gym red, nutrition green, personal chalk) and its own stack of cards. Tucked cards show as plate-edge slivers, so an area's load reads before it opens. Everything else is monochrome, with ink or chalk as the one interactive tint. Colour codes areas and never decorates.",
+    "keyCharacteristics": [
+      "Five plate colours as area codes only; interactive tint is ink (light) or chalk (dark).",
+      "Plate-edge slivers under collapsed stacks, narrowing step by step.",
+      "Stamped tabular numerals at weight 800 for times and counts.",
+      "Generous radii (14 to 22), hairline 0.5 px borders, one soft shadow in light only.",
+      "Follows system light and dark; Reduce Motion swaps instantly."
+    ],
+    "rules": [
+      {
+        "name": "The Plates Only Rule",
+        "body": "Plate colours identify an area (dot, stack edges, hero fill, state marks); they never decorate headers, buttons or backgrounds of other things.",
+        "section": "colors"
+      },
+      {
+        "name": "The On-Plate Text Rule",
+        "body": "Text on a plate fill is chosen by brightness: #1A1500 on yellow and chalk, white on blue, red, green.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use plate colours only to code the five life areas.",
+      "Do set times and counts in tabular 800-weight SF.",
+      "Do show an area's load as plate-edge slivers under its collapsed stack.",
+      "Do use #AD8200 for yellow strokes on light cards.",
+      "Do read spacing and radii from tokens (4 dp grid, 10 to 22)."
+    ],
+    "donts": [
+      "Don't mix areas in one stack or tint chrome with an area colour.",
+      "Don't use a hue accent for buttons or tabs; the tint is ink or chalk.",
+      "Don't add eyebrows or kickers above titles, or glyph-style decoration.",
+      "Don't apply shadows in dark; layer with tone.",
+      "Don't animate when Reduce Motion is on."
+    ]
+  }
+}

@@ -502,36 +502,6 @@ abstract class AppLocalizations {
   /// **'Eşitleme başarısız'**
   String get syncStateError;
 
-  /// No description provided for @panelOverdue.
-  ///
-  /// In tr, this message translates to:
-  /// **'Geciken görevler'**
-  String get panelOverdue;
-
-  /// No description provided for @panelDueToday.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugün biten görevler'**
-  String get panelDueToday;
-
-  /// No description provided for @panelOpen.
-  ///
-  /// In tr, this message translates to:
-  /// **'Açık görevler'**
-  String get panelOpen;
-
-  /// No description provided for @panelBlocksToday.
-  ///
-  /// In tr, this message translates to:
-  /// **'Bugünkü zaman blokları'**
-  String get panelBlocksToday;
-
-  /// No description provided for @panelComingSoon.
-  ///
-  /// In tr, this message translates to:
-  /// **'Panel ayrıntıları sonraki sürümde.'**
-  String get panelComingSoon;
-
   /// No description provided for @weekBlocks.
   ///
   /// In tr, this message translates to:
@@ -681,6 +651,312 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sürüm'**
   String get moreVersion;
+
+  /// No description provided for @panelNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdi'**
+  String get panelNow;
+
+  /// No description provided for @panelInMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dk sonra'**
+  String panelInMinutes(int minutes);
+
+  /// No description provided for @panelInHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'{hours} sa {minutes} dk sonra'**
+  String panelInHours(int hours, int minutes);
+
+  /// No description provided for @panelOk.
+  ///
+  /// In tr, this message translates to:
+  /// **'ok'**
+  String get panelOk;
+
+  /// No description provided for @panelOkHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plana uygun yapıldı olarak işaretle'**
+  String get panelOkHint;
+
+  /// No description provided for @panelOkDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plana uygun yapıldı'**
+  String get panelOkDone;
+
+  /// No description provided for @panelUndo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri al'**
+  String get panelUndo;
+
+  /// No description provided for @panelNoBlocks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün için blok yok'**
+  String get panelNoBlocks;
+
+  /// No description provided for @panelNoBlocksHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planladığın zaman blokları burada sırayla görünür.'**
+  String get panelNoBlocksHint;
+
+  /// No description provided for @panelBlocksOver.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günün blokları bitti'**
+  String get panelBlocksOver;
+
+  /// No description provided for @panelBlocksOk.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} bloktan {ok} tanesi ok'**
+  String panelBlocksOk(int total, int ok);
+
+  /// No description provided for @panelOverdueCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} geciken'**
+  String panelOverdueCount(int count);
+
+  /// No description provided for @panelOverdueDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gün gecikti'**
+  String panelOverdueDays(int days);
+
+  /// No description provided for @panelToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'bugün'**
+  String get panelToday;
+
+  /// No description provided for @panelDaysLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gün kaldı'**
+  String panelDaysLeft(int days);
+
+  /// No description provided for @panelAreaEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün boş'**
+  String get panelAreaEmpty;
+
+  /// No description provided for @panelThisWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'bu hafta'**
+  String get panelThisWeek;
+
+  /// No description provided for @panelProtein.
+  ///
+  /// In tr, this message translates to:
+  /// **'protein'**
+  String get panelProtein;
+
+  /// No description provided for @panelWorkoutNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki: {day} günü'**
+  String panelWorkoutNext(String day);
+
+  /// No description provided for @panelWorkoutDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {day} günü yapıldı'**
+  String panelWorkoutDone(String day);
+
+  /// No description provided for @panelSetsReps.
+  ///
+  /// In tr, this message translates to:
+  /// **'{sets}×{min}–{max}'**
+  String panelSetsReps(int sets, int min, int max);
+
+  /// No description provided for @panelKg.
+  ///
+  /// In tr, this message translates to:
+  /// **'{kg} kg'**
+  String panelKg(String kg);
+
+  /// No description provided for @panelKcal.
+  ///
+  /// In tr, this message translates to:
+  /// **'{kcal} kcal'**
+  String panelKcal(String kcal);
+
+  /// No description provided for @panelGrams.
+  ///
+  /// In tr, this message translates to:
+  /// **'{grams} g'**
+  String panelGrams(String grams);
+
+  /// No description provided for @panelAdviceFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'ilk sefer, hafif başla'**
+  String get panelAdviceFirst;
+
+  /// No description provided for @panelAdviceIncrease.
+  ///
+  /// In tr, this message translates to:
+  /// **'ağırlığı artır'**
+  String get panelAdviceIncrease;
+
+  /// No description provided for @panelAdviceSame.
+  ///
+  /// In tr, this message translates to:
+  /// **'aynı ağırlık, 1–2 tekrar daha'**
+  String get panelAdviceSame;
+
+  /// No description provided for @panelNoMeals.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz öğün yok'**
+  String get panelNoMeals;
+
+  /// No description provided for @panelMeals.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count, plural, =0{Öğün yok} other{{count} öğün}}'**
+  String panelMeals(int count);
+
+  /// No description provided for @panelOpenStack.
+  ///
+  /// In tr, this message translates to:
+  /// **'{area} kartlarını aç'**
+  String panelOpenStack(String area);
+
+  /// No description provided for @panelCloseStack.
+  ///
+  /// In tr, this message translates to:
+  /// **'{area} kartlarını kapat'**
+  String panelCloseStack(String area);
+
+  /// No description provided for @panelCompleteTask.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevi tamamla'**
+  String get panelCompleteTask;
+
+  /// No description provided for @panelTaskDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev tamamlandı'**
+  String get panelTaskDone;
+
+  /// No description provided for @panelBlockPlanned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlandı'**
+  String get panelBlockPlanned;
+
+  /// No description provided for @panelBlockOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka şey yapıldı'**
+  String get panelBlockOther;
+
+  /// No description provided for @panelBlockSkipped.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atlandı'**
+  String get panelBlockSkipped;
+
+  /// No description provided for @mealBreakfast.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kahvaltı'**
+  String get mealBreakfast;
+
+  /// No description provided for @mealSnack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara öğün'**
+  String get mealSnack;
+
+  /// No description provided for @mealLunch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğle'**
+  String get mealLunch;
+
+  /// No description provided for @mealPreWorkout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Antrenman öncesi'**
+  String get mealPreWorkout;
+
+  /// No description provided for @mealPostWorkout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Antrenman sonrası'**
+  String get mealPostWorkout;
+
+  /// No description provided for @mealDinner.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akşam'**
+  String get mealDinner;
+
+  /// No description provided for @mealNight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gece'**
+  String get mealNight;
+
+  /// No description provided for @deadlineMidterm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara sınav'**
+  String get deadlineMidterm;
+
+  /// No description provided for @deadlineFinal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Final'**
+  String get deadlineFinal;
+
+  /// No description provided for @deadlineQuiz.
+  ///
+  /// In tr, this message translates to:
+  /// **'Quiz'**
+  String get deadlineQuiz;
+
+  /// No description provided for @deadlineAssignment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev'**
+  String get deadlineAssignment;
+
+  /// No description provided for @deadlineProject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje'**
+  String get deadlineProject;
+
+  /// No description provided for @deadlinePresentation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunum'**
+  String get deadlinePresentation;
+
+  /// No description provided for @deadlineOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get deadlineOther;
+
+  /// No description provided for @panelEnds.
+  ///
+  /// In tr, this message translates to:
+  /// **'bitiş {time}'**
+  String panelEnds(String time);
 }
 
 class _AppLocalizationsDelegate

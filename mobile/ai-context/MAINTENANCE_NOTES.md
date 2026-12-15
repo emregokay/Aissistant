@@ -36,6 +36,7 @@ the table below in the same change that replaces it.
 | MS12 | Prod `API_BASE_URL` is a placeholder (`config/example.json`); deploy target is open (D2) | `config/example.json` | CI writes `config/prod.json` once D2 is decided |
 | MS13 | No `.fvmrc`; Flutter 3.47.9 is installed by hand | — | add `.fvmrc` when the owner adopts FVM |
 | MS14 | If a plugin forces CocoaPods, the generated `ios/Podfile` must map `Debug-dev`/`Debug-prod` → `:debug`, `Release-*` → `:release`, `Profile-*` → `:release` | `ios/Podfile` (absent; SwiftPM today) | keep SwiftPM; add the mapping only if a Podfile appears |
+| MS16 | Bugün targets are constants (`TodayTargets`: 3 gym days, 140 g protein, 2400 kcal, 2.5 kg step) until settings sync (backend DR6) | `lib/features/panel/data/mappers/today_board_mapper.dart` | read `UserSettings` once `PATCH /me/settings` exists |
 | MS15 | No `PendingNavigation`, deep links off (D3), no analytics module | `lib/app/router/` | [architecture/navigation-and-deep-links.md](architecture/navigation-and-deep-links.md) |
 
 ## Known drift (doc text vs code)

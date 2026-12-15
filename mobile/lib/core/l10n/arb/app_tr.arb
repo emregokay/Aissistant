@@ -60,29 +60,60 @@
   "taskDeleteConfirmBody": "Silinen görev tüm cihazlardan kalkar.",
   "taskOverdue": "Gecikti",
   "taskDue": "Bitiş: {date}",
-  "@taskDue": {"placeholders": {"date": {"type": "String"}}},
+  "@taskDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "taskMarkDone": "{title} tamamlandı olarak işaretle",
-  "@taskMarkDone": {"placeholders": {"title": {"type": "String"}}},
+  "@taskMarkDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "taskMarkUndone": "{title} yeniden aç",
-  "@taskMarkUndone": {"placeholders": {"title": {"type": "String"}}},
+  "@taskMarkUndone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "syncPending": "Gönderilmeyi bekliyor",
   "syncFailed": "Gönderilemedi; düzenleyip tekrar kaydet",
   "syncStateIdle": "Güncel",
   "syncStateRunning": "Eşitleniyor…",
   "syncStatePaused": "Duraklatıldı",
   "syncStateError": "Eşitleme başarısız",
-  "panelOverdue": "Geciken görevler",
-  "panelDueToday": "Bugün biten görevler",
-  "panelOpen": "Açık görevler",
-  "panelBlocksToday": "Bugünkü zaman blokları",
-  "panelComingSoon": "Panel ayrıntıları sonraki sürümde.",
   "weekBlocks": "Bu haftanın zaman blokları",
   "weekGoals": "Haftalık hedefler",
   "weekComingSoon": "Haftalık plan ekranı sonraki sürümde.",
   "workoutsDay": "Program {day}",
-  "@workoutsDay": {"placeholders": {"day": {"type": "String"}}},
+  "@workoutsDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "workoutsPrescription": "{sets} set × {min}–{max} tekrar",
-  "@workoutsPrescription": {"placeholders": {"sets": {"type": "int"}, "min": {"type": "int"}, "max": {"type": "int"}}},
+  "@workoutsPrescription": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "workoutsEmptyTitle": "Program henüz gelmedi",
   "workoutsEmptyBody": "Eşitleme bittiğinde A/B/C programın burada görünür.",
   "moreSync": "Senkronizasyon",
@@ -101,7 +132,188 @@
   "moreSignOutTitle": "Çıkış yapılsın mı?",
   "moreSignOutBody": "Bu cihazdaki tüm veriler silinir.",
   "moreSignOutPending": "{count, plural, =0{Bu cihazdaki tüm veriler silinir.} other{{count} gönderilmemiş değişiklik kaybolacak.}}",
-  "@moreSignOutPending": {"placeholders": {"count": {"type": "int"}}},
+  "@moreSignOutPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moreAbout": "Hakkında",
-  "moreVersion": "Sürüm"
+  "moreVersion": "Sürüm",
+  "panelNow": "Şimdi",
+  "panelInMinutes": "{minutes} dk sonra",
+  "@panelInMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "panelInHours": "{hours} sa {minutes} dk sonra",
+  "@panelInHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "panelOk": "ok",
+  "panelOkHint": "Plana uygun yapıldı olarak işaretle",
+  "panelOkDone": "Plana uygun yapıldı",
+  "panelUndo": "Geri al",
+  "panelNoBlocks": "Bugün için blok yok",
+  "panelNoBlocksHint": "Planladığın zaman blokları burada sırayla görünür.",
+  "panelBlocksOver": "Günün blokları bitti",
+  "panelBlocksOk": "{total} bloktan {ok} tanesi ok",
+  "@panelBlocksOk": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "ok": {
+        "type": "int"
+      }
+    }
+  },
+  "panelOverdueCount": "{count} geciken",
+  "@panelOverdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "panelOverdueDays": "{days} gün gecikti",
+  "@panelOverdueDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "panelToday": "bugün",
+  "panelDaysLeft": "{days} gün kaldı",
+  "@panelDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "panelAreaEmpty": "Bugün boş",
+  "panelThisWeek": "bu hafta",
+  "panelProtein": "protein",
+  "panelWorkoutNext": "Sıradaki: {day} günü",
+  "@panelWorkoutNext": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "panelWorkoutDone": "Bugün {day} günü yapıldı",
+  "@panelWorkoutDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "panelSetsReps": "{sets}×{min}–{max}",
+  "@panelSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "panelKg": "{kg} kg",
+  "@panelKg": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "panelKcal": "{kcal} kcal",
+  "@panelKcal": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "panelGrams": "{grams} g",
+  "@panelGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "panelAdviceFirst": "ilk sefer, hafif başla",
+  "panelAdviceIncrease": "ağırlığı artır",
+  "panelAdviceSame": "aynı ağırlık, 1–2 tekrar daha",
+  "panelNoMeals": "Henüz öğün yok",
+  "panelMeals": "{count, plural, =0{Öğün yok} other{{count} öğün}}",
+  "@panelMeals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "panelOpenStack": "{area} kartlarını aç",
+  "@panelOpenStack": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "panelCloseStack": "{area} kartlarını kapat",
+  "@panelCloseStack": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "panelCompleteTask": "Görevi tamamla",
+  "panelTaskDone": "Görev tamamlandı",
+  "panelBlockPlanned": "Planlandı",
+  "panelBlockOther": "Başka şey yapıldı",
+  "panelBlockSkipped": "Atlandı",
+  "mealBreakfast": "Kahvaltı",
+  "mealSnack": "Ara öğün",
+  "mealLunch": "Öğle",
+  "mealPreWorkout": "Antrenman öncesi",
+  "mealPostWorkout": "Antrenman sonrası",
+  "mealDinner": "Akşam",
+  "mealNight": "Gece",
+  "deadlineMidterm": "Ara sınav",
+  "deadlineFinal": "Final",
+  "deadlineQuiz": "Quiz",
+  "deadlineAssignment": "Ödev",
+  "deadlineProject": "Proje",
+  "deadlinePresentation": "Sunum",
+  "deadlineOther": "Diğer",
+  "panelEnds": "bitiş {time}",
+  "@panelEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

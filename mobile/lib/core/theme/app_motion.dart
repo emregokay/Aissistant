@@ -1,5 +1,22 @@
-/// Duration tokens.
+import 'package:material_ui/material_ui.dart';
+
+/// Duration and easing tokens.
 abstract final class AppMotion {
   /// A skeleton never appears before this (standards/loading-empty-...).
   static const skeletonDelay = Duration(milliseconds: 200);
+
+  /// A Bugün stack opening or closing.
+  static const expand = Duration(milliseconds: 320);
+
+  /// Extra delay per card as an opened stack lays its cards out.
+  static const stagger = Duration(milliseconds: 45);
+
+  /// Siblings dimming while a stack is open.
+  static const dim = Duration(milliseconds: 200);
+
+  static const Curve easeOut = Curves.easeOutCubic;
+
+  /// [d], or zero when the user asked for reduced motion.
+  static Duration of(BuildContext context, Duration d) =>
+      MediaQuery.disableAnimationsOf(context) ? Duration.zero : d;
 }
