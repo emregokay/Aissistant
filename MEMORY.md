@@ -1,6 +1,6 @@
 # MEMORY — project state (keep ≤150 lines; prune, don't append forever)
 
-Last updated: 2026-12-13
+Last updated: 2026-12-15
 
 ## Product
 Personal weekly planner for the owner (founder with partners + one remaining university
@@ -22,6 +22,8 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   (`POST /auth/login`, owner seeded by `bootstrap:owner` from env). Dev-only `X-Api-Key`
   (`DEV_API_KEY`) logs in as the owner for simulator testing; env refuses it in production.
   Mobile dev flavor keeps the key in a gitignored config file.
+- 2026-12-15 — Scope: personal use by the owner only, for now (no multi-user, no store
+  release planned yet).
 - 2026-12-12 — Token-saving mode and agent model policy live in `CLAUDE.md`.
 
 ## Open questions (waiting on owner)
