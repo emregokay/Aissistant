@@ -95,7 +95,8 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   `LifeArea`, `AreaColors` in AppTokens, CupertinoIcons in the tab bar. Checked in the
   simulator light/dark/XXL; impeccable finish review fixes applied. 58 tests pass. Targets are
   constants until settings sync (MS16 ↔ backend DR6). Local dev DB holds 26 demo records dated
-  2026-12-16 (project "Tohum turu", blocks, tasks, deadlines, meals, sets) for screenshots.
+  2026-12-16 (project "Tohum turu", blocks, tasks, deadlines, meals, sets) for screenshots;
+  owner chose to keep them.
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Plaka world →
   read models if needed → deploy (after D2).
 
