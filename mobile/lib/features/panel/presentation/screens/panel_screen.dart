@@ -9,14 +9,14 @@ import 'package:planlayici/core/widgets/widgets.dart';
 import 'package:planlayici/features/panel/domain/entities/today_board.dart';
 import 'package:planlayici/features/panel/presentation/bloc/panel_cubit.dart';
 import 'package:planlayici/features/panel/presentation/bloc/panel_state.dart';
-import 'package:planlayici/features/panel/presentation/widgets/areas_card.dart';
+import 'package:planlayici/features/panel/presentation/widgets/area_tiles.dart';
 import 'package:planlayici/features/panel/presentation/widgets/goals_section.dart';
 import 'package:planlayici/features/panel/presentation/widgets/next_block_card.dart';
 import 'package:planlayici/features/panel/presentation/widgets/today_item_row.dart';
 
 /// Bugün: greeting and date, the dark Sıradaki card with its one-tap ok,
 /// Hedefler (this week's plan, gym, weight and nutrition charts), then
-/// Alanlar: a row per life area that opens into its items.
+/// Alanlar: a tile per life area that opens its items in a sheet.
 class PanelScreen extends StatelessWidget {
   const PanelScreen({required this.onAddTask, super.key});
 
@@ -35,11 +35,6 @@ class PanelScreen extends StatelessWidget {
             showAppSnackBar(context, l10n.failure(s.failure!), error: true),
         builder: (context, s) {
           final board = s.board;
-          final actions = TodayActions(
-            onBlockOk: (b) => _ok(context, b),
-            onBlockUndo: (b) => cubit.undoOk(b.id),
-            onTaskDone: (t) => _taskDone(context, t),
-          );
           return AppRefresh(
             onRefresh: cubit.refresh,
             child: AppSkeleton(
@@ -85,11 +80,9 @@ class PanelScreen extends StatelessWidget {
                     SliverPadding(
                       padding: tokens.pageInsets,
                       sliver: SliverToBoxAdapter(
-                        child: AreasCard(
+                        child: AreaTiles(
                           stacks: board.stacks,
-                          openArea: s.openArea,
-                          onToggle: cubit.toggle,
-                          actions: actions,
+                          actionsFor: _actions,
                         ),
                       ),
                     ),
@@ -103,6 +96,13 @@ class PanelScreen extends StatelessWidget {
       ),
     );
   }
+
+  /// Quick actions whose snack bars show in [context]'s messenger.
+  static TodayActions _actions(BuildContext context) => TodayActions(
+    onBlockOk: (b) => _ok(context, b),
+    onBlockUndo: (b) => context.read<PanelCubit>().undoOk(b.id),
+    onTaskDone: (t) => _taskDone(context, t),
+  );
 
   static Future<void> _ok(BuildContext context, BlockItem b) async {
     final cubit = context.read<PanelCubit>();

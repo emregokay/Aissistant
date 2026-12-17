@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
 import 'package:planlayici/core/utils/life_area.dart';
@@ -96,10 +98,12 @@ class AppCard extends StatelessWidget {
   }
 }
 
-/// A life area's duotone glyph in its soft pastel circle.
+/// A life area's badge: a rounded square in the area's colour, lit from the
+/// top left, holding the area's white line glyph. [large] heads a sheet.
 class AppAreaIcon extends StatelessWidget {
-  const AppAreaIcon({required this.area, super.key});
+  const AppAreaIcon({required this.area, this.large = false, super.key});
   final LifeArea area;
+  final bool large;
 
   static AppGlyph glyphOf(LifeArea a) => switch (a) {
     LifeArea.work => AppGlyph.work,
@@ -112,27 +116,95 @@ class AppAreaIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
+    final side = large ? tokens.areaBadgeLarge : tokens.iconCircle;
+    final scale = side / tokens.iconCircle;
     return ExcludeSemantics(
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: tokens.areas.tint(area),
-          shape: BoxShape.circle,
+          gradient: tokens.areas.badge(area),
+          borderRadius: BorderRadius.circular(tokens.areaBadgeRadius * scale),
+          boxShadow: tokens.areas.badgeShadow(area),
         ),
         child: SizedBox.square(
-          dimension: tokens.iconCircle,
+          dimension: side,
           child: Center(
             child: IconTheme(
               data: IconThemeData(
-                size: tokens.areaGlyph,
-                color: tokens.areas.of(area),
+                size: tokens.areaBadgeGlyph * scale,
+                color: tokens.areas.onBadge,
               ),
-              child: AppGlyphIcon(glyphOf(area), duotone: true),
+              child: AppGlyphIcon(glyphOf(area), weight: 1.15),
             ),
           ),
         ),
       ),
     );
   }
+}
+
+/// A small ring of an area's progress ([value] clamped to 0–1): the area's
+/// strong tone faint as the track and solid as the fill from twelve o'clock.
+class AppProgressRing extends StatelessWidget {
+  const AppProgressRing({required this.value, required this.area, super.key});
+  final double value;
+  final LifeArea area;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: tokens.areaRing,
+        child: CustomPaint(
+          painter: _RingPainter(
+            value: value.clamp(0, 1),
+            track: tokens.areas.of(area).withValues(alpha: 0.16),
+            fill: tokens.areas.of(area),
+            stroke: tokens.areaRingStroke,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter({
+    required this.value,
+    required this.track,
+    required this.fill,
+    required this.stroke,
+  });
+  final double value;
+  final Color track;
+  final Color fill;
+  final double stroke;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = size.shortestSide / 2 - stroke / 2;
+    final c = size.center(Offset.zero);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawCircle(c, r, paint..color = track);
+    if (value <= 0) return;
+    canvas.drawArc(
+      Rect.fromCircle(center: c, radius: r),
+      -math.pi / 2,
+      2 * math.pi * value,
+      false,
+      paint..color = fill,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter o) =>
+      o.value != value ||
+      o.track != track ||
+      o.fill != fill ||
+      o.stroke != stroke;
 }
 
 /// A thin progress bar in an area's pastel; [value] is clamped to 0–1.

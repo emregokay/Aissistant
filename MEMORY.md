@@ -1,6 +1,6 @@
 # MEMORY — project state (keep ≤150 lines; prune, don't append forever)
 
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 ## Product
 Personal weekly planner for the owner (founder with partners + one remaining university
@@ -116,6 +116,13 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   `app_charts.dart` + `showAppNumberPrompt`; read model `TodayGoals`. 64 tests pass. Checked in
   the simulator light/dark/accessibility-medium with temporary local-only demo weights (removed).
   Harcamalar (expense entity + chart) runs in a separate session, sharing this checkout.
+- Alanlar tiles done 2026-12-18 (owner: the row list looked "old generation"; chose 2-up tiles + a
+  sheet, and colour badges with white line glyphs): `AreaTiles` (`area_tiles.dart`) replaces
+  `AreasCard`; `AppAreaIcon` is now a gradient rounded-square badge, new `AppProgressRing`,
+  `showAppSheet` (own snack bar layer so undo shows above the barrier), `AppGlyphIcon.weight`.
+  Cubit `openArea`/`toggle` removed. Card shadow strengthened (3 layers) in style_pack. Checked
+  in the simulator light/dark/accessibility-medium; 77 tests pass. Harcamalar work from another
+  session was still uncommitted in this checkout and stayed out of this commit.
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Pastel world →
   read models if needed → deploy (after D2).
 

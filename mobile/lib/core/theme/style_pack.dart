@@ -23,9 +23,16 @@ const _light = AppStyle(
   radiusMd: 18,
   radiusLg: 28,
   radiusXl: 32,
+  // Contact, lift and a wide warm ambient: the card floats off the blobs.
   shadow3: [
-    BoxShadow(color: Color(0x0A2B1A14), blurRadius: 2, offset: Offset(0, 1)),
-    BoxShadow(color: Color(0x142B1A14), blurRadius: 40, offset: Offset(0, 14)),
+    BoxShadow(color: Color(0x0D2B1A14), blurRadius: 3, offset: Offset(0, 1)),
+    BoxShadow(color: Color(0x142B1A14), blurRadius: 12, offset: Offset(0, 4)),
+    BoxShadow(
+      color: Color(0x242B1A14),
+      blurRadius: 44,
+      spreadRadius: -6,
+      offset: Offset(0, 20),
+    ),
   ],
 );
 
@@ -41,6 +48,7 @@ const _dark = AppStyle(
   radiusLg: 28,
   radiusXl: 32,
   shadow3: [
-    BoxShadow(color: Color(0x66000000), blurRadius: 30, offset: Offset(0, 12)),
+    BoxShadow(color: Color(0x40000000), blurRadius: 3, offset: Offset(0, 1)),
+    BoxShadow(color: Color(0x73000000), blurRadius: 34, offset: Offset(0, 14)),
   ],
 );

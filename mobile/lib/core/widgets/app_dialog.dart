@@ -154,3 +154,35 @@ class _NumberPromptState extends State<_NumberPrompt> {
     ],
   );
 }
+
+/// A content sheet over the tab shell (drag handle, sheet radius) that opens
+/// at [fraction] of the screen height and drags up to [maxFraction]. It has
+/// its own snack bar layer, so an undo raised inside it shows above the
+/// barrier. [builder] gets a context under that layer and the controller
+/// its scroll view must use.
+Future<void> showAppSheet(
+  BuildContext context, {
+  required ScrollableWidgetBuilder builder,
+  double fraction = 0.5,
+  double maxFraction = 0.9,
+}) {
+  final start = fraction.clamp(0.2, maxFraction);
+  return showModalBottomSheet<void>(
+    context: context,
+    useRootNavigator: true,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: start,
+      minChildSize: start * 0.6,
+      maxChildSize: maxFraction,
+      builder: (context, controller) => ScaffoldMessenger(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: Builder(builder: (context) => builder(context, controller)),
+        ),
+      ),
+    ),
+  );
+}

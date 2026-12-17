@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:planlayici/core/errors/result.dart';
 import 'package:planlayici/core/utils/date_only.dart';
-import 'package:planlayici/core/utils/life_area.dart';
 import 'package:planlayici/features/panel/domain/entities/today_board.dart';
 import 'package:planlayici/features/panel/domain/repositories/panel_repository.dart';
 import 'package:planlayici/features/panel/presentation/bloc/panel_state.dart';
@@ -41,16 +40,11 @@ class PanelCubit extends Cubit<PanelState> {
     if (isClosed) return;
     final now = clock.now();
     if (DateOnly.of(now) != _day) {
-      emit(state.withOpen(null));
       _subscribe();
     } else {
       emit(state.withNow(now));
     }
   }
-
-  /// Opens [area]'s stack (closing any other) or closes it when open.
-  void toggle(LifeArea area) =>
-      emit(state.withOpen(state.openArea == area ? null : area));
 
   /// One-tap "ok". True when written.
   Future<bool> markOk(String blockId) =>

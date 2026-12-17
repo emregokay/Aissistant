@@ -37,6 +37,7 @@ final class AreaColors {
     required this.gymTint,
     required this.nutritionTint,
     required this.personalTint,
+    this.deepBadge = false,
   });
 
   static const light = AreaColors(
@@ -63,6 +64,7 @@ final class AreaColors {
     gymTint: Color(0x33F4A07E),
     nutritionTint: Color(0x336CCB8E),
     personalTint: Color(0x33BBA7F2),
+    deepBadge: true,
   );
 
   final Color work;
@@ -76,6 +78,10 @@ final class AreaColors {
   final Color nutritionTint;
   final Color personalTint;
 
+  /// Badges take the light set's saturated tones (dark mode), so a white
+  /// glyph keeps its contrast and the colour keeps its life.
+  final bool deepBadge;
+
   Color of(LifeArea a) => switch (a) {
     LifeArea.work => work,
     LifeArea.course => course,
@@ -83,6 +89,35 @@ final class AreaColors {
     LifeArea.nutrition => nutrition,
     LifeArea.personal => personal,
   };
+
+  Color _badgeTone(LifeArea a) => deepBadge ? light.of(a) : of(a);
+
+  /// The badge fill: the saturated tone lit from the top left.
+  Gradient badge(LifeArea a) {
+    final c = _badgeTone(a);
+    return LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: deepBadge
+          ? [Color.lerp(c, _white, 0.12)!, Color.lerp(c, _black, 0.12)!]
+          : [Color.lerp(c, _white, 0.3)!, c],
+    );
+  }
+
+  /// The badge's soft drop shadow in its own colour.
+  List<BoxShadow> badgeShadow(LifeArea a) => [
+    BoxShadow(
+      color: _badgeTone(a).withValues(alpha: deepBadge ? 0.35 : 0.28),
+      blurRadius: 10,
+      offset: const Offset(0, 4),
+    ),
+  ];
+
+  /// The glyph on a [badge].
+  Color get onBadge => _white;
+
+  static const _white = Color(0xFFFFFFFF);
+  static const _black = Color(0xFF000000);
 
   Color tint(LifeArea a) => switch (a) {
     LifeArea.work => workTint,
@@ -231,6 +266,20 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   /// An area's duotone glyph inside its [iconCircle].
   double get areaGlyph => 26;
+
+  /// An area's badge: a rounded square in the area's colour with a white
+  /// line glyph ([areaBadgeGlyph]), its corner, and the larger one heading
+  /// an area sheet.
+  double get areaBadgeGlyph => 22;
+  double get areaBadgeRadius => 14;
+  double get areaBadgeLarge => 56;
+
+  /// The small progress ring on an area tile and its stroke.
+  double get areaRing => 30;
+  double get areaRingStroke => 4;
+
+  /// Text scale from which two-up tiles stack into one column.
+  double get stackTextScale => 1.3;
 
   /// Small dot naming an area (chips, non-actionable rows).
   double get areaDot => 8;

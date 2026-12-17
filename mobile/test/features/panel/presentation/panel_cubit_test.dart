@@ -64,18 +64,11 @@ void main() {
   late _FakeRepo repo;
   setUp(() => repo = _FakeRepo());
 
-  test('streams the board and toggles one stack at a time', () async {
+  test('streams the board', () async {
     final cubit = PanelCubit(repo)..start();
     repo.boards.add(_board(DateTime(2026, 12, 16)));
     await pumpEventQueue();
     expect(cubit.state.board, isNotNull);
-
-    cubit.toggle(LifeArea.work);
-    expect(cubit.state.openArea, LifeArea.work);
-    cubit.toggle(LifeArea.gym);
-    expect(cubit.state.openArea, LifeArea.gym);
-    cubit.toggle(LifeArea.gym);
-    expect(cubit.state.openArea, isNull);
     await cubit.close();
   });
 
@@ -114,13 +107,10 @@ void main() {
       final start = DateTime(2026, 12, 16, 23, 59, 50);
       final c = Clock(() => start.add(async.elapsed));
       withClock(c, () {
-        final cubit = PanelCubit(repo)
-          ..start()
-          ..toggle(LifeArea.work);
+        final cubit = PanelCubit(repo)..start();
         async.elapse(PanelCubit.tick);
         expect(repo.watched, hasLength(2));
         expect(repo.watched.last.day, 17);
-        expect(cubit.state.openArea, isNull);
         unawaited(cubit.close());
       });
       async.flushMicrotasks();

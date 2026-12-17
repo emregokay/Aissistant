@@ -35,17 +35,17 @@ Each area owns a pastel: iş blue, ders amber, spor coral-orange (kept apart fro
 shown as an icon in a soft circle and a thin progress bar. Lucide thin icons.
 
 STORY: The owner opens Bugün, reads the greeting and date, sees the dark Sıradaki card with
-the next block's time and minutes-until, taps ok. Scans the Alanlar card: each area's row
-shows its count, overdue in coral and a progress bar. Taps İş: its items list one under
-another beneath the row; completes a task; taps again to close.
+the next block's time and minutes-until, taps ok. Scans the Alanlar tiles: each area's tile
+shows its badge, progress ring, count and overdue in red. Taps İş: a sheet lists its items one
+under another; completes a task (undo shows inside the sheet); drags the sheet away.
 
 FIRST VIEWPORT: Header row: grey greeting ("İyi akşamlar") over the bold date, round white "+"
 button right (new task). No avatar: Bugün holds no profile, and a single owner needs none. Dark Sıradaki card: grey "Sıradaki" + area chip, relative
 time chip right, 40 pt time with end time, title and project, full-width white ok pill.
 Below, Hedefler (owner chose: every goal its own card, under Sıradaki): Haftalık plan gauge +
 day columns; Spor ring + week dots beside Kilo value + line (tap = log today's weight);
-Beslenme rings + 7-day protein columns. Then the Alanlar card: one row per area (soft icon circle, name, grey subtitle, value right,
-thin pastel progress bar). Floating white pill tab bar, icons only, selected in a black circle.
+Beslenme rings + 7-day protein columns. Then Alanlar (owner, 2026-12-18: the row list looked old): glass tiles two up, each with a
+colour badge (white line glyph) and progress ring, grey name over a bold value, one line. Floating white pill tab bar, icons only, selected in a black circle.
 
 FORM: seed: none (pinned) — the owner: "ui ı sil baştan değiştirelim. şu tarz modern bi ui
 istiyorum. yaptıkların hep 8 yıl öncesinin ui ı gibi duruyor." with the attached reference image
@@ -54,6 +54,6 @@ progress bars, dark card, floating white pill nav).
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
-Signature interaction: tapping an area row expands its items in place under the row (rows
-rise in a short stagger, chevron turns); one area open at a time; Reduce Motion swaps instantly.
+Signature interaction: a tile sinks under the tap and opens the area's sheet at its content's
+height; the items rise in a short stagger; Reduce Motion swaps instantly.
 Open decisions: targets (protein, kcal, gym days, step) use defaults until settings are editable.

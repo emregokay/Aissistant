@@ -22,10 +22,18 @@ enum AppGlyph {
 /// Paints an [AppGlyph] in the ambient [IconTheme] colour and size, like
 /// [Icon]; it takes no colour of its own.
 class AppGlyphIcon extends StatelessWidget {
-  const AppGlyphIcon(this.glyph, {this.duotone = false, super.key});
+  const AppGlyphIcon(
+    this.glyph, {
+    this.duotone = false,
+    this.weight = 1,
+    super.key,
+  });
 
   final AppGlyph glyph;
   final bool duotone;
+
+  /// Line-style stroke multiplier (1 = the 1.7-unit tab weight).
+  final double weight;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +44,12 @@ class AppGlyphIcon extends StatelessWidget {
       child: SizedBox.square(
         dimension: size,
         child: CustomPaint(
-          painter: _GlyphPainter(_Spec.of(glyph), color, duotone: duotone),
+          painter: _GlyphPainter(
+            _Spec.of(glyph),
+            color,
+            duotone: duotone,
+            weight: weight,
+          ),
         ),
       ),
     );
@@ -366,10 +379,16 @@ _Spec _personal() {
 // ----------------------------------------------------------------- painter
 
 class _GlyphPainter extends CustomPainter {
-  _GlyphPainter(this.spec, this.color, {required this.duotone});
+  _GlyphPainter(
+    this.spec,
+    this.color, {
+    required this.duotone,
+    required this.weight,
+  });
   final _Spec spec;
   final Color color;
   final bool duotone;
+  final double weight;
 
   static final Path _everything = Path()
     ..addRect(const Rect.fromLTRB(-4, -4, 28, 28));
@@ -404,7 +423,7 @@ class _GlyphPainter extends CustomPainter {
     if (op.width > 0) {
       paint
         ..style = PaintingStyle.stroke
-        ..strokeWidth = op.width
+        ..strokeWidth = duotone ? op.width : op.width * weight
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round;
     }
@@ -422,5 +441,8 @@ class _GlyphPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GlyphPainter o) =>
-      o.spec != spec || o.color != color || o.duotone != duotone;
+      o.spec != spec ||
+      o.color != color ||
+      o.duotone != duotone ||
+      o.weight != weight;
 }

@@ -162,7 +162,7 @@ A warm neutral ground and ink text, with five pastels that each mean one life ar
 - **Blobs**: peach #FFC8B2, rose #F7C2D0, blue #C9DCF7 at 60-70% alpha in light; the same hues at 15-20% in dark.
 
 ### Named Rules
-**The Area Pastel Rule.** A pastel appears only to name its life area (icon circle, progress fill, check circle, dot). Never use one as a generic accent, and never mix areas in one stack.
+**The Area Pastel Rule.** A pastel appears only to name its life area (area badge, progress ring and bar, check circle, dot). Never use one as a generic accent, and never mix areas in one stack.
 **The Coral Is Not Red Rule.** Spor coral and error red must stay distinguishable; overdue states do not borrow the gym colour for meaning.
 **The One Dark Card Rule.** Only the next-block hero is dark; everything else is glass or tinted.
 
@@ -187,8 +187,9 @@ Single column, page inset 16px, content capped at 640px wide. Spacing on a 4px g
 Depth is soft glass over colour, not borders. Cards sit on a wide, low-contrast shadow with a 0.5px light hairline edge.
 
 **Shadow Vocabulary**
-- **Card (light):** `0 1px 2px rgba(43,26,20,.04), 0 14px 40px rgba(43,26,20,.08)`.
-- **Card (dark):** `0 12px 30px rgba(0,0,0,.4)`.
+- **Card (light):** `0 1px 3px rgba(43,26,20,.05), 0 4px 12px rgba(43,26,20,.08), 0 20px 44px -6px rgba(43,26,20,.14)` (contact, lift, warm ambient; the earlier single 8% layer read as no shadow on the blobs, 2026-12-18).
+- **Card (dark):** `0 1px 3px rgba(0,0,0,.25), 0 14px 34px rgba(0,0,0,.45)`.
+- **Area badge:** `0 4px 10px` of the badge colour at 28% (35% in dark).
 - **Tab bar:** `0 10px 30px` of the selected ink at 10%.
 
 ### Named Rules
@@ -206,8 +207,8 @@ Translucent white (graphite in dark), 28px radius, 0.5px light edge, soft shadow
 ### Hero Card (Sıradaki)
 The one dark card: diagonal graphite gradient, same 28px radius, white text, muted grey label. Holds an area chip and relative-time chip (soft white-12% stadiums), a 44px tabular time, title, a segmented day-progress strip, and a full-width white ok pill (50px, ink text, check icon).
 
-### Area Row and Icon
-44px soft-tint circle holding a 26px duotone glyph in the strong tone (iş briefcase, ders mortarboard, spor dumbbell, beslenme bowl with sprout, kişisel person with sparkle); grey subtitle, bold tabular value at right, thin pastel progress bar under. Tapping expands the area's items in place (320ms ease-out-cubic, 45ms stagger, chevron turns); one area open at a time.
+### Area Tile, Badge and Sheet
+Alanlar is a two-up grid of glass tiles (12px gaps); an odd last tile, and every tile from 1.3× text size, goes full width with the badge left and the ring right. A tile holds the area badge top left and a 30px progress ring top right (4px stroke, the strong tone over itself at 16%), then the grey area name over a bold tabular value with a muted unit, then one line: overdue as a red alert icon and count, then the most actionable item. The badge is a 44px rounded square (14px corner) filled with the area's saturated tone lit from the top left (light: 30% white to the tone; dark: the light set's tones, ±12%), a 22px white line glyph (stroke ×1.15: iş briefcase, ders mortarboard, spor dumbbell, beslenme bowl with sprout, kişisel person with sparkle) and a soft drop shadow in its colour. A tile sinks to 0.97 under a tap (120ms, none under Reduce Motion) and opens the area's sheet: drag handle, 56px badge, name and value, the area's progress bar, then its items one under another rising in a 45ms stagger; the sheet opens at its content's height and keeps its own snack bar layer, so undo shows above the barrier. An empty area's tile reads "Bugün boş" and does not open.
 
 ### Goal Charts (Hedefler)
 Under Sıradaki on Bugün, each goal in its own glass card; Spor and Kilo share a row (stacked at large text). Haftalık plan: a half-circle gauge (18px stroke, round caps, 4px gaps) filled left to right by each area's ok blocks in its strong tone over a neutral track, the ok count in 44px tabular inside with "Bu hafta ok" above and "N bloktan" below, an area key, then seven ink columns (ok) over grey tracks (planned), today's label bold. Spor: a ring split into the weekly target's segments (coral filled, tint open), the week as seven dots (gym days filled, today ringed), the next workout below. Kilo: the latest weight bold with the change over the 90-day window, a monotone line with a soft green fill and an end dot; the whole card is a button that logs today's weight (empty: a green "Kilo ekle" pill). Beslenme: two concentric rings (protein, kcal: green and green at 50%) around the duotone bowl with keys, then seven green protein columns over target-height tracks. Charts are painted once with no entrance motion and are hidden from VoiceOver; each card reads its numbers instead.

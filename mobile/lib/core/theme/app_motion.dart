@@ -11,6 +11,9 @@ abstract final class AppMotion {
   /// Extra delay per card as an opened stack lays its cards out.
   static const stagger = Duration(milliseconds: 45);
 
+  /// A tile sinking under the finger and springing back.
+  static const press = Duration(milliseconds: 120);
+
   /// Siblings dimming while a stack is open.
   static const dim = Duration(milliseconds: 200);
 
