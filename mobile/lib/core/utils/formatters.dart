@@ -21,4 +21,27 @@ abstract final class AppFormat {
 
   /// `62,5` · `60` · `1.180` (no trailing zero decimals).
   static String number(num n) => NumberFormat('#,##0.#', locale).format(n);
+
+  /// `+1,2` · `−0,4` · `0` (a true minus sign).
+  static String signed(num n) => n > 0
+      ? '+${number(n)}'
+      : n < 0
+      ? '\u2212${number(-n)}'
+      : number(0);
+
+  /// `Pzt`.
+  static String weekdayShort(DateTime d) => DateFormat('E', locale).format(d);
+
+  /// `P` (one letter; pair with [weekdayShort] for VoiceOver).
+  static String weekdayNarrow(DateTime d) =>
+      DateFormat('EEEEE', locale).format(d);
+
+  /// `Pazartesi`.
+  static String weekday(DateTime d) => DateFormat('EEEE', locale).format(d);
+
+  /// `14–20 Ara` · `29 Ara – 4 Oca`.
+  static String dayRange(DateTime a, DateTime b) => a.month == b.month
+      ? '${a.day}\u2013${DateFormat('d MMM', locale).format(b)}'
+      : '${DateFormat('d MMM', locale).format(a)} \u2013 '
+            '${DateFormat('d MMM', locale).format(b)}';
 }

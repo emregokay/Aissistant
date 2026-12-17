@@ -1,4 +1,7 @@
 import 'package:planlayici/core/utils/life_area.dart';
+import 'package:planlayici/features/panel/domain/entities/today_goals.dart';
+
+export 'package:planlayici/features/panel/domain/entities/today_goals.dart';
 
 /// `time_block.status` (contracts.md).
 enum BlockStatus { planned, doneAsPlanned, doneOther, skipped }
@@ -155,6 +158,7 @@ final class TodayBoard {
     required this.day,
     required this.blocks,
     required this.stacks,
+    required this.goals,
   });
 
   /// Local midnight of the day this board was read for.
@@ -163,6 +167,9 @@ final class TodayBoard {
   /// Today's blocks in time order (all areas), for the Sıradaki card.
   final List<BlockItem> blocks;
   final List<AreaStack> stacks;
+
+  /// The goal charts (this week's plan, gym, nutrition, weight).
+  final TodayGoals goals;
 
   /// The block running at [hhmm] or the next planned one; null when none
   /// is left.

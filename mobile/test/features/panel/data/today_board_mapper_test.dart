@@ -94,6 +94,9 @@ TodaySnapshot _snap({
   List<WorkoutSetRow> lastDays = const [],
   List<ProgramItemRow> program = const [],
   Map<String, WorkoutSetRow> lastSets = const {},
+  List<TimeBlockRow> weekBlocks = const [],
+  List<MealRow> recentMeals = const [],
+  List<BodyMeasurementRow> weights = const [],
 }) => TodaySnapshot(
   blocks: blocks,
   projectNames: const {},
@@ -105,6 +108,19 @@ TodaySnapshot _snap({
   program: program,
   exerciseNames: const {'sq': 'Squat', 'rdl': 'RDL', 'row': 'Row'},
   lastSets: lastSets,
+  weekBlocks: weekBlocks,
+  recentMeals: recentMeals,
+  weights: weights,
+);
+
+BodyMeasurementRow _weight(String date, double kg) => BodyMeasurementRow(
+  id: date,
+  version: 1,
+  createdAt: _t,
+  updatedAt: _t,
+  syncStatus: SyncStatus.synced,
+  date: date,
+  weightKg: kg,
 );
 
 void main() {
@@ -242,5 +258,82 @@ void main() {
   test('weekStartOf is the Monday', () {
     expect(weekStartOf(_day), DateTime(2026, 12, 14));
     expect(weekStartOf(DateTime(2026, 12, 14)), DateTime(2026, 12, 14));
+  });
+
+  group('goals', () {
+    test('the week plan counts every block and the ok ones, per day', () {
+      TimeBlockRow on(String id, String date, String cat, String status) =>
+          _block(
+            id,
+            '09:00',
+            '10:00',
+            cat,
+            status: status,
+          ).copyWith(date: date);
+      final g = buildTodayBoard(
+        _snap(
+          weekBlocks: [
+            on('a', '2026-12-14', 'work', 'done_as_planned'),
+            on('b', '2026-12-14', 'course', 'skipped'),
+            on('c', '2026-12-16', 'course', 'done_as_planned'),
+            on('d', '2026-12-16', 'work', 'done_as_planned'),
+            on('e', '2026-12-16', 'gym', 'done_other'),
+            on('f', '2026-12-20', 'work', 'planned'),
+          ],
+        ),
+        day: _day,
+      ).goals.plan;
+      expect(g.days.map((d) => d.date.weekday), [1, 2, 3, 4, 5, 6, 7]);
+      expect(
+        [for (final d in g.days) (d.planned, d.ok)],
+        [(2, 1), (0, 0), (3, 2), (0, 0), (0, 0), (0, 0), (1, 0)],
+      );
+      expect((g.planned, g.ok), (6, 3));
+      expect(g.okByArea, [(LifeArea.work, 2), (LifeArea.course, 1)]);
+    });
+
+    test("gym marks this week's training days against the target", () {
+      final g = buildTodayBoard(
+        _snap(weekDates: {'2026-12-14', '2026-12-16'}),
+        day: _day,
+      ).goals.gym;
+      expect(g.week, [true, false, true, false, false, false, false]);
+      expect((g.days, g.target), (2, 3));
+    });
+
+    test('nutrition sums each of the last seven days, today last', () {
+      final g = buildTodayBoard(
+        _snap(
+          recentMeals: [
+            _meal('a', 28, 540),
+            _meal('b', 46.5, 680),
+            _meal('c', 120, 2100).copyWith(date: '2026-12-10'),
+          ],
+        ),
+        day: _day,
+      ).goals.nutrition;
+      expect(g.days, hasLength(7));
+      expect(g.days.first.date, DateTime(2026, 12, 10));
+      expect((g.days.first.proteinG, g.days.first.kcal), (120.0, 2100));
+      expect(g.today.date, _day);
+      expect((g.today.proteinG, g.today.kcal), (74.5, 1220));
+      expect(g.days.skip(1).take(5).every((d) => d.kcal == 0), isTrue);
+    });
+
+    test('weight keeps the window in order and its change', () {
+      final g = buildTodayBoard(
+        _snap(
+          weights: [
+            _weight('2026-11-20', 80),
+            _weight('2026-12-01', 79.2),
+            _weight('2026-12-16', 78.6),
+          ],
+        ),
+        day: _day,
+      ).goals.weight;
+      expect(g.latest!.kg, 78.6);
+      expect(g.change, closeTo(-1.4, 1e-9));
+      expect(const WeightGoal(points: []).change, isNull);
+    });
   });
 }

@@ -46,3 +46,111 @@ Widget adaptiveAction({
     child: child,
   );
 }
+
+/// Asks for one number (decimal comma or point) between [min] and [max];
+/// null when cancelled.
+Future<double?> showAppNumberPrompt(
+  BuildContext context, {
+  required String title,
+  required String label,
+  required String unit,
+  required String confirmLabel,
+  required String cancelLabel,
+  required String invalidText,
+  required double min,
+  required double max,
+  String? initial,
+}) => showDialog<double>(
+  context: context,
+  builder: (context) => _NumberPrompt(
+    title: title,
+    label: label,
+    unit: unit,
+    confirmLabel: confirmLabel,
+    cancelLabel: cancelLabel,
+    invalidText: invalidText,
+    min: min,
+    max: max,
+    initial: initial,
+  ),
+);
+
+class _NumberPrompt extends StatefulWidget {
+  const _NumberPrompt({
+    required this.title,
+    required this.label,
+    required this.unit,
+    required this.confirmLabel,
+    required this.cancelLabel,
+    required this.invalidText,
+    required this.min,
+    required this.max,
+    this.initial,
+  });
+
+  final String title;
+  final String label;
+  final String unit;
+  final String confirmLabel;
+  final String cancelLabel;
+  final String invalidText;
+  final double min;
+  final double max;
+  final String? initial;
+
+  @override
+  State<_NumberPrompt> createState() => _NumberPromptState();
+}
+
+class _NumberPromptState extends State<_NumberPrompt> {
+  late final _controller = TextEditingController(text: widget.initial);
+  bool _invalid = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final v = double.tryParse(_controller.text.trim().replaceAll(',', '.'));
+    if (v == null || v < widget.min || v > widget.max) {
+      setState(() => _invalid = true);
+      return;
+    }
+    Navigator.of(context).pop(v);
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(widget.title),
+    content: TextField(
+      controller: _controller,
+      autofocus: true,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      textInputAction: TextInputAction.done,
+      onSubmitted: (_) => _submit(),
+      onChanged: (_) {
+        if (_invalid) setState(() => _invalid = false);
+      },
+      decoration: InputDecoration(
+        labelText: widget.label,
+        suffixText: widget.unit,
+        errorText: _invalid ? widget.invalidText : null,
+        floatingLabelBehavior: FloatingLabelBehavior.always,
+      ),
+    ),
+    actions: [
+      adaptiveAction(
+        context: context,
+        onPressed: () => Navigator.of(context).pop(),
+        child: Text(widget.cancelLabel),
+      ),
+      adaptiveAction(
+        context: context,
+        onPressed: _submit,
+        child: Text(widget.confirmLabel),
+      ),
+    ],
+  );
+}

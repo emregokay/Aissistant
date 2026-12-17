@@ -1011,6 +1011,150 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Protein'**
   String get panelProteinLabel;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedefler'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsPlan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık plan'**
+  String get goalsPlan;
+
+  /// No description provided for @goalsPlanOk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta ok'**
+  String get goalsPlanOk;
+
+  /// No description provided for @goalsPlanOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{total} bloktan'**
+  String goalsPlanOf(int total);
+
+  /// No description provided for @goalsPlanEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta blok yok'**
+  String get goalsPlanEmpty;
+
+  /// No description provided for @goalsPlanDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'{day}: {total} bloktan {ok} tanesi ok'**
+  String goalsPlanDay(String day, int total, int ok);
+
+  /// No description provided for @goalsGym.
+  ///
+  /// In tr, this message translates to:
+  /// **'Spor'**
+  String get goalsGym;
+
+  /// No description provided for @goalsGymWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta {target} günün {days} günü spor'**
+  String goalsGymWeek(int target, int days);
+
+  /// No description provided for @goalsGymDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'{day} spor yapıldı'**
+  String goalsGymDay(String day);
+
+  /// No description provided for @goalsWeight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilo'**
+  String get goalsWeight;
+
+  /// No description provided for @goalsWeightChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} günde {change} kg'**
+  String goalsWeightChange(int days, String change);
+
+  /// No description provided for @goalsWeightFirst.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk kayıt'**
+  String get goalsWeightFirst;
+
+  /// No description provided for @goalsWeightNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kilo kaydı yok'**
+  String get goalsWeightNone;
+
+  /// No description provided for @goalsWeightAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilo ekle'**
+  String get goalsWeightAdd;
+
+  /// No description provided for @goalsWeightAddHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü kilonu gir'**
+  String get goalsWeightAddHint;
+
+  /// No description provided for @goalsWeightToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugünkü kilo'**
+  String get goalsWeightToday;
+
+  /// No description provided for @goalsWeightInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'30 ile 300 arasında bir değer gir'**
+  String get goalsWeightInvalid;
+
+  /// No description provided for @goalsWeightSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kilo kaydedildi'**
+  String get goalsWeightSaved;
+
+  /// No description provided for @goalsNutrition.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beslenme'**
+  String get goalsNutrition;
+
+  /// No description provided for @goalsKcal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalori'**
+  String get goalsKcal;
+
+  /// No description provided for @goalsToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get goalsToday;
+
+  /// No description provided for @goalsProteinWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son 7 gün protein'**
+  String get goalsProteinWeek;
+
+  /// No description provided for @goalsTarget.
+  ///
+  /// In tr, this message translates to:
+  /// **'hedef {value}'**
+  String goalsTarget(String value);
+
+  /// No description provided for @goalsProteinDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'{day}: {grams} gram protein'**
+  String goalsProteinDay(String day, String grams);
 }
 
 class _AppLocalizationsDelegate

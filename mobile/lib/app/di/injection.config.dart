@@ -153,6 +153,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i359.PanelRepositoryImpl(
         gh<_i163.PanelLocalSource>(),
         gh<_i765.SyncEngine>(),
+        gh<_i737.IdGenerator>(),
       ),
     );
     gh.factory<_i941.PanelCubit>(

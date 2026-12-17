@@ -334,5 +334,69 @@
     }
   },
   "panelDayUnit": "gün",
-  "panelProteinLabel": "Protein"
+  "panelProteinLabel": "Protein",
+  "goalsTitle": "Hedefler",
+  "goalsPlan": "Haftalık plan",
+  "goalsPlanOk": "Bu hafta ok",
+  "goalsPlanOf": "{total} bloktan",
+  "@goalsPlanOf": {
+    "placeholders": {
+      "total": { "type": "int" }
+    }
+  },
+  "goalsPlanEmpty": "Bu hafta blok yok",
+  "goalsPlanDay": "{day}: {total} bloktan {ok} tanesi ok",
+  "@goalsPlanDay": {
+    "placeholders": {
+      "day": { "type": "String" },
+      "total": { "type": "int" },
+      "ok": { "type": "int" }
+    }
+  },
+  "goalsGym": "Spor",
+  "goalsGymWeek": "Bu hafta {target} günün {days} günü spor",
+  "@goalsGymWeek": {
+    "placeholders": {
+      "target": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "goalsGymDay": "{day} spor yapıldı",
+  "@goalsGymDay": {
+    "placeholders": {
+      "day": { "type": "String" }
+    }
+  },
+  "goalsWeight": "Kilo",
+  "goalsWeightChange": "{days} günde {change} kg",
+  "@goalsWeightChange": {
+    "placeholders": {
+      "days": { "type": "int" },
+      "change": { "type": "String" }
+    }
+  },
+  "goalsWeightFirst": "İlk kayıt",
+  "goalsWeightNone": "Henüz kilo kaydı yok",
+  "goalsWeightAdd": "Kilo ekle",
+  "goalsWeightAddHint": "Bugünkü kilonu gir",
+  "goalsWeightToday": "Bugünkü kilo",
+  "goalsWeightInvalid": "30 ile 300 arasında bir değer gir",
+  "goalsWeightSaved": "Kilo kaydedildi",
+  "goalsNutrition": "Beslenme",
+  "goalsKcal": "Kalori",
+  "goalsToday": "Bugün",
+  "goalsProteinWeek": "Son 7 gün protein",
+  "goalsTarget": "hedef {value}",
+  "@goalsTarget": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "goalsProteinDay": "{day}: {grams} gram protein",
+  "@goalsProteinDay": {
+    "placeholders": {
+      "day": { "type": "String" },
+      "grams": { "type": "String" }
+    }
+  }
 }

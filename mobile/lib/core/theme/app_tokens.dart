@@ -113,6 +113,7 @@ final class ChromeColors {
     required this.selected,
     required this.onSelected,
     required this.idle,
+    required this.chartTrack,
   });
 
   static const light = ChromeColors(
@@ -131,6 +132,7 @@ final class ChromeColors {
     selected: Color(0xFF17171A),
     onSelected: Color(0xFFFFFFFF),
     idle: Color(0xFF5C5C61),
+    chartTrack: Color(0x1417171A),
   );
 
   static const dark = ChromeColors(
@@ -149,6 +151,7 @@ final class ChromeColors {
     selected: Color(0xFFF5F4F2),
     onSelected: Color(0xFF17171A),
     idle: Color(0xFF9C9CA3),
+    chartTrack: Color(0x1FFFFFFF),
   );
 
   final Color blobPeach;
@@ -168,6 +171,9 @@ final class ChromeColors {
   final Color selected;
   final Color onSelected;
   final Color idle;
+
+  /// The unfilled part of a chart that is not an area's (the week plan).
+  final Color chartTrack;
 }
 
 /// Semantic tokens that do NOT change with the design style.
@@ -234,6 +240,19 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   /// The hero's ok pill.
   double get heroAction => 50;
+
+  /// Goal charts: arc and ring stroke, the gap between arc segments, the
+  /// line chart's stroke and end dot, and each chart's size.
+  double get chartStroke => 12;
+  double get gaugeStroke => 18;
+  double get chartGap => 4;
+  double get chartLine => 2.5;
+  double get chartDot => 10;
+  double get gaugeDiameter => 236;
+  double get ringChart => 104;
+  double get segmentRing => 92;
+  double get columnChartHeight => 88;
+  double get lineChartHeight => 64;
 
   /// Floating tab bar: pill height and one destination's circle.
   double get tabBarHeight => 64;

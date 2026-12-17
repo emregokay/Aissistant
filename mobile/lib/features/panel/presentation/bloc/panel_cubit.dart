@@ -62,6 +62,9 @@ class PanelCubit extends Cubit<PanelState> {
   Future<bool> setTaskDone(String taskId, {required bool done}) =>
       _run(_repository.setTaskDone(taskId, done: done));
 
+  /// Today's body weight. True when written.
+  Future<bool> logWeight(double kg) => _run(_repository.logWeight(kg));
+
   Future<void> refresh() async {
     final r = await _repository.refresh();
     if (r case Err(:final failure) when !isClosed) {

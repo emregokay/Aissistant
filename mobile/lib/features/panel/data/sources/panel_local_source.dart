@@ -18,6 +18,9 @@ final class TodaySnapshot {
     required this.program,
     required this.exerciseNames,
     required this.lastSets,
+    this.weekBlocks = const [],
+    this.recentMeals = const [],
+    this.weights = const [],
   });
   final List<TimeBlockRow> blocks;
   final Map<String, String> projectNames;
@@ -35,6 +38,15 @@ final class TodaySnapshot {
 
   /// Newest set per exercise id.
   final Map<String, WorkoutSetRow> lastSets;
+
+  /// Every block of this week (Monday to Sunday).
+  final List<TimeBlockRow> weekBlocks;
+
+  /// Meals of the last seven days, today included.
+  final List<MealRow> recentMeals;
+
+  /// Readings with a weight in the weight window, oldest first.
+  final List<BodyMeasurementRow> weights;
 }
 
 /// Drift access for Bugün. Reads are one snapshot re-read on any change to
@@ -46,12 +58,19 @@ class PanelLocalSource {
   final AppDatabase _db;
   final OutboxQueue _outbox;
 
-  /// [day], [weekStart] are `YYYY-MM-DD`.
+  /// All dates are `YYYY-MM-DD`: [weekStart]…[weekEnd] is this week,
+  /// [mealsFrom]…[day] the nutrition chart, [weightsFrom]…[day] the weight
+  /// chart.
   Stream<TodaySnapshot> watch({
     required String day,
     required String weekStart,
+    required String weekEnd,
+    required String mealsFrom,
+    required String weightsFrom,
   }) async* {
-    yield await _read(day, weekStart);
+    Future<TodaySnapshot> read() =>
+        _read(day, weekStart, weekEnd, mealsFrom, weightsFrom);
+    yield await read();
     final changes = _db.tableUpdates(
       TableUpdateQuery.onAllTables([
         _db.timeBlocks,
@@ -62,102 +81,135 @@ class PanelLocalSource {
         _db.workoutSets,
         _db.programItems,
         _db.exercises,
+        _db.bodyMeasurements,
       ]),
     );
     await for (final _ in changes) {
-      yield await _read(day, weekStart);
+      yield await read();
     }
   }
 
-  Future<TodaySnapshot> _read(String day, String weekStart) =>
-      _db.transaction(() async {
-        final blocks =
-            await (_db.select(_db.timeBlocks)
-                  ..where((t) => t.deletedAt.isNull() & t.date.equals(day))
-                  ..orderBy([(t) => OrderingTerm.asc(t.start)]))
-                .get();
-        final projects = await (_db.select(
-          _db.projects,
-        )..where((t) => t.deletedAt.isNull())).get();
-        final tasks =
-            await (_db.select(_db.tasks)..where(
-                  (t) =>
-                      t.deletedAt.isNull() &
-                      t.status.equals('done').not() &
-                      t.dueDate.isNotNull() &
-                      t.dueDate.isSmallerOrEqualValue(day),
-                ))
-                .get();
-        final deadlines =
-            await (_db.select(_db.courseDeadlines)
-                  ..where(
-                    (t) =>
-                        t.deletedAt.isNull() &
-                        t.status.equals('completed').not() &
-                        t.date.isBiggerOrEqualValue(day),
-                  )
-                  ..orderBy([(t) => OrderingTerm.asc(t.date)])
-                  ..limit(2))
-                .get();
-        final meals =
-            await (_db.select(_db.meals)
-                  ..where((t) => t.deletedAt.isNull() & t.date.equals(day))
-                  ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]))
-                .get();
-        final weekSets =
-            await (_db.selectOnly(_db.workoutSets, distinct: true)
-                  ..addColumns([_db.workoutSets.date])
-                  ..where(
-                    _db.workoutSets.deletedAt.isNull() &
-                        _db.workoutSets.date.isBiggerOrEqualValue(weekStart) &
-                        _db.workoutSets.date.isSmallerOrEqualValue(day),
-                  ))
-                .map((r) => r.read(_db.workoutSets.date)!)
-                .get();
-        final lastDays =
-            await (_db.select(_db.workoutSets)
-                  ..where(
-                    (t) => t.deletedAt.isNull() & t.day.isIn(['a', 'b', 'c']),
-                  )
-                  ..orderBy([
-                    (t) => OrderingTerm.desc(t.date),
-                    (t) => OrderingTerm.desc(t.createdAt),
-                  ])
-                  ..limit(1))
-                .get();
-        final program =
-            await (_db.select(_db.programItems)
-                  ..where((t) => t.deletedAt.isNull())
-                  ..orderBy([(t) => OrderingTerm.asc(t.position)]))
-                .get();
-        final exercises = await (_db.select(
-          _db.exercises,
-        )..where((t) => t.deletedAt.isNull())).get();
-        final sets =
-            await (_db.select(_db.workoutSets)
-                  ..where((t) => t.deletedAt.isNull())
-                  ..orderBy([
-                    (t) => OrderingTerm.desc(t.date),
-                    (t) => OrderingTerm.desc(t.createdAt),
-                  ]))
-                .get();
-        final lastSets = <String, WorkoutSetRow>{};
-        for (final s in sets) {
-          lastSets.putIfAbsent(s.exerciseId, () => s);
-        }
-        return TodaySnapshot(
-          blocks: blocks,
-          projectNames: {for (final p in projects) p.id: p.name},
-          dueTasks: tasks,
-          deadlines: deadlines,
-          meals: meals,
-          weekSetDates: weekSets.toSet(),
-          lastDays: lastDays,
-          program: program,
-          exerciseNames: {for (final e in exercises) e.id: e.name},
-          lastSets: lastSets,
-        );
-      });
+  Future<TodaySnapshot> _read(
+    String day,
+    String weekStart,
+    String weekEnd,
+    String mealsFrom,
+    String weightsFrom,
+  ) => _db.transaction(() async {
+    final blocks =
+        await (_db.select(_db.timeBlocks)
+              ..where((t) => t.deletedAt.isNull() & t.date.equals(day))
+              ..orderBy([(t) => OrderingTerm.asc(t.start)]))
+            .get();
+    final projects = await (_db.select(
+      _db.projects,
+    )..where((t) => t.deletedAt.isNull())).get();
+    final tasks =
+        await (_db.select(_db.tasks)..where(
+              (t) =>
+                  t.deletedAt.isNull() &
+                  t.status.equals('done').not() &
+                  t.dueDate.isNotNull() &
+                  t.dueDate.isSmallerOrEqualValue(day),
+            ))
+            .get();
+    final deadlines =
+        await (_db.select(_db.courseDeadlines)
+              ..where(
+                (t) =>
+                    t.deletedAt.isNull() &
+                    t.status.equals('completed').not() &
+                    t.date.isBiggerOrEqualValue(day),
+              )
+              ..orderBy([(t) => OrderingTerm.asc(t.date)])
+              ..limit(2))
+            .get();
+    final meals =
+        await (_db.select(_db.meals)
+              ..where((t) => t.deletedAt.isNull() & t.date.equals(day))
+              ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]))
+            .get();
+    final weekSets =
+        await (_db.selectOnly(_db.workoutSets, distinct: true)
+              ..addColumns([_db.workoutSets.date])
+              ..where(
+                _db.workoutSets.deletedAt.isNull() &
+                    _db.workoutSets.date.isBiggerOrEqualValue(weekStart) &
+                    _db.workoutSets.date.isSmallerOrEqualValue(day),
+              ))
+            .map((r) => r.read(_db.workoutSets.date)!)
+            .get();
+    final lastDays =
+        await (_db.select(_db.workoutSets)
+              ..where((t) => t.deletedAt.isNull() & t.day.isIn(['a', 'b', 'c']))
+              ..orderBy([
+                (t) => OrderingTerm.desc(t.date),
+                (t) => OrderingTerm.desc(t.createdAt),
+              ])
+              ..limit(1))
+            .get();
+    final program =
+        await (_db.select(_db.programItems)
+              ..where((t) => t.deletedAt.isNull())
+              ..orderBy([(t) => OrderingTerm.asc(t.position)]))
+            .get();
+    final exercises = await (_db.select(
+      _db.exercises,
+    )..where((t) => t.deletedAt.isNull())).get();
+    final sets =
+        await (_db.select(_db.workoutSets)
+              ..where((t) => t.deletedAt.isNull())
+              ..orderBy([
+                (t) => OrderingTerm.desc(t.date),
+                (t) => OrderingTerm.desc(t.createdAt),
+              ]))
+            .get();
+    final weekBlocks =
+        await (_db.select(_db.timeBlocks)..where(
+              (t) =>
+                  t.deletedAt.isNull() &
+                  t.date.isBetweenValues(weekStart, weekEnd),
+            ))
+            .get();
+    final recentMeals =
+        await (_db.select(_db.meals)..where(
+              (t) =>
+                  t.deletedAt.isNull() & t.date.isBetweenValues(mealsFrom, day),
+            ))
+            .get();
+    final weights =
+        await (_db.select(_db.bodyMeasurements)
+              ..where(
+                (t) =>
+                    t.deletedAt.isNull() &
+                    t.weightKg.isNotNull() &
+                    t.date.isBetweenValues(weightsFrom, day),
+              )
+              ..orderBy([
+                (t) => OrderingTerm.asc(t.date),
+                (t) => OrderingTerm.asc(t.createdAt),
+              ]))
+            .get();
+    final lastSets = <String, WorkoutSetRow>{};
+    for (final s in sets) {
+      lastSets.putIfAbsent(s.exerciseId, () => s);
+    }
+    return TodaySnapshot(
+      blocks: blocks,
+      projectNames: {for (final p in projects) p.id: p.name},
+      dueTasks: tasks,
+      deadlines: deadlines,
+      meals: meals,
+      weekSetDates: weekSets.toSet(),
+      lastDays: lastDays,
+      program: program,
+      exerciseNames: {for (final e in exercises) e.id: e.name},
+      lastSets: lastSets,
+      weekBlocks: weekBlocks,
+      recentMeals: recentMeals,
+      weights: weights,
+    );
+  });
 
   Future<TimeBlockRow?> findBlock(String id) => (_db.select(
     _db.timeBlocks,
@@ -165,6 +217,29 @@ class PanelLocalSource {
 
   Future<TaskRow?> findTask(String id) =>
       (_db.select(_db.tasks)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  /// The live reading of [date] (`YYYY-MM-DD`), if any.
+  Future<BodyMeasurementRow?> findMeasurementOn(String date) =>
+      (_db.select(_db.bodyMeasurements)
+            ..where((t) => t.deletedAt.isNull() & t.date.equals(date))
+            ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)])
+            ..limit(1))
+          .getSingleOrNull();
+
+  /// Writes a reading; [before] null = a new one (every field queued).
+  Future<bool> saveMeasurement(
+    BodyMeasurementRow? before,
+    BodyMeasurementRow after,
+  ) => _save(
+    'body_measurement',
+    after.id,
+    before == null ? const {} : wireData(before),
+    wireData(after),
+    () => _db
+        .into(_db.bodyMeasurements)
+        .insertOnConflictUpdate(after.copyWith(syncStatus: SyncStatus.pending)),
+    create: before == null,
+  );
 
   /// Writes [after] and queues the changed fields. False when unchanged.
   Future<bool> saveBlock(TimeBlockRow before, TimeBlockRow after) =>
@@ -190,12 +265,15 @@ class PanelLocalSource {
     String id,
     Map<String, Object?> before,
     Map<String, Object?> after,
-    Future<void> Function() write,
-  ) => _db.transaction(() async {
-    final patch = {
-      for (final e in after.entries)
-        if (before[e.key] != e.value) e.key: e.value,
-    };
+    Future<void> Function() write, {
+    bool create = false,
+  }) => _db.transaction(() async {
+    final patch = create
+        ? after
+        : {
+            for (final e in after.entries)
+              if (before[e.key] != e.value) e.key: e.value,
+          };
     if (patch.isEmpty) return false;
     await write();
     await _outbox.enqueueUpsert(entity, id, patch);

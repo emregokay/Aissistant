@@ -10,11 +10,13 @@ import 'package:planlayici/features/panel/domain/entities/today_board.dart';
 import 'package:planlayici/features/panel/presentation/bloc/panel_cubit.dart';
 import 'package:planlayici/features/panel/presentation/bloc/panel_state.dart';
 import 'package:planlayici/features/panel/presentation/widgets/areas_card.dart';
+import 'package:planlayici/features/panel/presentation/widgets/goals_section.dart';
 import 'package:planlayici/features/panel/presentation/widgets/next_block_card.dart';
 import 'package:planlayici/features/panel/presentation/widgets/today_item_row.dart';
 
 /// Bugün: greeting and date, the dark Sıradaki card with its one-tap ok,
-/// then Alanlar: a row per life area that opens into its items.
+/// Hedefler (this week's plan, gym, weight and nutrition charts), then
+/// Alanlar: a row per life area that opens into its items.
 class PanelScreen extends StatelessWidget {
   const PanelScreen({required this.onAddTask, super.key});
 
@@ -68,25 +70,18 @@ class PanelScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+                    _SectionTitle(l10n.goalsTitle),
                     SliverPadding(
-                      padding: tokens.pageInsets.add(
-                        EdgeInsets.fromLTRB(
-                          tokens.space.xs,
-                          tokens.space.xl,
-                          tokens.space.xs,
-                          tokens.space.md,
-                        ),
-                      ),
+                      padding: tokens.pageInsets,
                       sliver: SliverToBoxAdapter(
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            l10n.panelAreas,
-                            style: context.text.titleMedium,
-                          ),
+                        child: GoalsSection(
+                          goals: board.goals,
+                          today: board.day,
+                          onLogWeight: () => _logWeight(context, board.goals),
                         ),
                       ),
                     ),
+                    _SectionTitle(l10n.panelAreas),
                     SliverPadding(
                       padding: tokens.pageInsets,
                       sliver: SliverToBoxAdapter(
@@ -123,6 +118,29 @@ class PanelScreen extends StatelessWidget {
     }
   }
 
+  static Future<void> _logWeight(BuildContext context, TodayGoals g) async {
+    final cubit = context.read<PanelCubit>();
+    final l10n = context.l10n;
+    final latest = g.weight.latest;
+    final kg = await showAppNumberPrompt(
+      context,
+      title: l10n.goalsWeightToday,
+      label: l10n.goalsWeight,
+      unit: 'kg',
+      confirmLabel: l10n.save,
+      cancelLabel: l10n.cancel,
+      invalidText: l10n.goalsWeightInvalid,
+      min: 30,
+      max: 300,
+      initial: latest == null ? null : AppFormat.number(latest.kg),
+    );
+    if (kg == null || !context.mounted) return;
+    await HapticFeedback.lightImpact();
+    if (await cubit.logWeight(kg) && context.mounted) {
+      showAppSnackBar(context, l10n.goalsWeightSaved);
+    }
+  }
+
   static Future<void> _taskDone(BuildContext context, TaskItem t) async {
     final cubit = context.read<PanelCubit>();
     final l10n = context.l10n;
@@ -135,6 +153,33 @@ class PanelScreen extends StatelessWidget {
         onAction: () => cubit.setTaskDone(t.id, done: false),
       );
     }
+  }
+}
+
+/// A section's title over its cards (Hedefler, Alanlar).
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.title);
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    return SliverPadding(
+      padding: tokens.pageInsets.add(
+        EdgeInsets.fromLTRB(
+          tokens.space.xs,
+          tokens.space.xl,
+          tokens.space.xs,
+          tokens.space.md,
+        ),
+      ),
+      sliver: SliverToBoxAdapter(
+        child: Semantics(
+          header: true,
+          child: Text(title, style: context.text.titleMedium),
+        ),
+      ),
+    );
   }
 }
 

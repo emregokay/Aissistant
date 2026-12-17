@@ -209,6 +209,9 @@ The one dark card: diagonal graphite gradient, same 28px radius, white text, mut
 ### Area Row and Icon
 44px soft-tint circle holding a 26px duotone glyph in the strong tone (iş briefcase, ders mortarboard, spor dumbbell, beslenme bowl with sprout, kişisel person with sparkle); grey subtitle, bold tabular value at right, thin pastel progress bar under. Tapping expands the area's items in place (320ms ease-out-cubic, 45ms stagger, chevron turns); one area open at a time.
 
+### Goal Charts (Hedefler)
+Under Sıradaki on Bugün, each goal in its own glass card; Spor and Kilo share a row (stacked at large text). Haftalık plan: a half-circle gauge (18px stroke, round caps, 4px gaps) filled left to right by each area's ok blocks in its strong tone over a neutral track, the ok count in 44px tabular inside with "Bu hafta ok" above and "N bloktan" below, an area key, then seven ink columns (ok) over grey tracks (planned), today's label bold. Spor: a ring split into the weekly target's segments (coral filled, tint open), the week as seven dots (gym days filled, today ringed), the next workout below. Kilo: the latest weight bold with the change over the 90-day window, a monotone line with a soft green fill and an end dot; the whole card is a button that logs today's weight (empty: a green "Kilo ekle" pill). Beslenme: two concentric rings (protein, kcal: green and green at 50%) around the duotone bowl with keys, then seven green protein columns over target-height tracks. Charts are painted once with no entrance motion and are hidden from VoiceOver; each card reads its numbers instead.
+
 ### Check Circle
 24px circle in the area's strong tone: 2px outline when open, filled with a check when done; 48px tap area.
 

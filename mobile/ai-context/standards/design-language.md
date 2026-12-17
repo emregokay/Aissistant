@@ -48,7 +48,9 @@ Dark tints are the strong tone @20%. On the dark card, dots use `AreaColors.dark
 `style_pack.dart`: radii 12 / 18 / 28 (cards) / 32 (sheets); `shadow3` = 1 px contact + 40 px soft warm
 shadow (dark: one deep shadow). `AppTokens` getters: `cardInsets` 20, `iconCircle` 44, `iconGlyph` 20,
 `areaDot` 8, `progressHeight` 5, `heroAction` 50 (ok pill), `tabBarHeight` 64, `tabItem` 48,
-`tabBarShadow`, `heroFill`.
+`tabBarShadow`, `heroFill`; goal charts: `chartStroke` 12, `gaugeStroke` 18, `chartGap` 4, `chartLine` 2.5,
+`chartDot` 10, `gaugeDiameter` 236, `ringChart` 104, `segmentRing` 92, `columnChartHeight` 88,
+`lineChartHeight` 64, colour `chrome.chartTrack` (ink 8% / white 12%).
 
 ## Typography
 
@@ -87,6 +89,7 @@ light impact on ok/done.
 | Alanlar | one `AppCard`, a row per area: `AppAreaIcon`, name, value right (bold + muted unit), chevron, grey subtitle (overdue as alert icon + red count), `AppProgressBar`; tap opens the area's items under the row, one area at a time |
 | Area progress | spor = gym days / target, beslenme = protein / target, others = finished blocks / (finished + open) |
 | Item rows | `TodayRowFrame`: 48 dp `StateMark` (ring open, filled + tick ok, half done-other, struck skipped) or area dot; titles align with the area name |
+| Hedefler | under Sıradaki, `GoalsSection` (`features/panel/presentation/widgets/goals_section.dart`): Haftalık plan (`AppGauge` segmented by area's ok blocks over `chrome.chartTrack`, area key, `AppColumnChart` ink ok over planned), Spor (`AppSegmentRing` of the weekly target + week dots) and Kilo (latest, change over 90 days, `AppLineChart` monotone with soft fill; the card logs today's weight through `showAppNumberPrompt`) side by side, stacked at text scale ≥ 1.3, then Beslenme (`AppRings` protein/kcal + protein `AppColumnChart` over target tracks). Charts: `core/widgets/app_charts.dart`, take a `LifeArea` (none = ink), static, `ExcludeSemantics`; the card's `Semantics` label reads the numbers |
 | Tasks | `TaskTile`: `AppCheckCircle` in the area colour, title, "area · Bitiş" with "Gecikti" in red, priority badge |
 | App bar buttons | back and actions are round glass buttons (`AppCircleButton.styleOf`) on the page inset |
 | Undo | every ok / done shows a snackbar (ink fill) with "Geri al" |

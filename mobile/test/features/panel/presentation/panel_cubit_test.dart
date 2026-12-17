@@ -32,6 +32,14 @@ class _FakeRepo implements PanelRepository {
   Future<Result<void>> setTaskDone(String id, {required bool done}) async =>
       next;
 
+  final weights = <double>[];
+
+  @override
+  Future<Result<void>> logWeight(double kg) async {
+    weights.add(kg);
+    return next;
+  }
+
   @override
   Future<Result<void>> refresh() async => next;
 }
@@ -40,6 +48,16 @@ TodayBoard _board(DateTime day) => TodayBoard(
   day: day,
   blocks: const [],
   stacks: const [AreaStack(area: LifeArea.work, items: [])],
+  goals: TodayGoals(
+    plan: const PlanGoal(days: [], okByArea: []),
+    gym: const GymGoal(week: [], target: 3, next: 'a', doneToday: false),
+    nutrition: NutritionGoal(
+      days: [NutritionDay(date: day, proteinG: 0, kcal: 0)],
+      proteinTarget: 140,
+      kcalTarget: 2400,
+    ),
+    weight: const WeightGoal(points: []),
+  ),
 );
 
 void main() {
@@ -69,6 +87,13 @@ void main() {
       ('b1', BlockStatus.doneAsPlanned),
       ('b1', BlockStatus.planned),
     ]);
+    await cubit.close();
+  });
+
+  test('logWeight writes through the repository', () async {
+    final cubit = PanelCubit(repo);
+    expect(await cubit.logWeight(78.4), isTrue);
+    expect(repo.weights, [78.4]);
     await cubit.close();
   });
 

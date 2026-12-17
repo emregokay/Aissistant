@@ -530,4 +530,90 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get panelProteinLabel => 'Protein';
+
+  @override
+  String get goalsTitle => 'Hedefler';
+
+  @override
+  String get goalsPlan => 'Haftalık plan';
+
+  @override
+  String get goalsPlanOk => 'Bu hafta ok';
+
+  @override
+  String goalsPlanOf(int total) {
+    return '$total bloktan';
+  }
+
+  @override
+  String get goalsPlanEmpty => 'Bu hafta blok yok';
+
+  @override
+  String goalsPlanDay(String day, int total, int ok) {
+    return '$day: $total bloktan $ok tanesi ok';
+  }
+
+  @override
+  String get goalsGym => 'Spor';
+
+  @override
+  String goalsGymWeek(int target, int days) {
+    return 'Bu hafta $target günün $days günü spor';
+  }
+
+  @override
+  String goalsGymDay(String day) {
+    return '$day spor yapıldı';
+  }
+
+  @override
+  String get goalsWeight => 'Kilo';
+
+  @override
+  String goalsWeightChange(int days, String change) {
+    return '$days günde $change kg';
+  }
+
+  @override
+  String get goalsWeightFirst => 'İlk kayıt';
+
+  @override
+  String get goalsWeightNone => 'Henüz kilo kaydı yok';
+
+  @override
+  String get goalsWeightAdd => 'Kilo ekle';
+
+  @override
+  String get goalsWeightAddHint => 'Bugünkü kilonu gir';
+
+  @override
+  String get goalsWeightToday => 'Bugünkü kilo';
+
+  @override
+  String get goalsWeightInvalid => '30 ile 300 arasında bir değer gir';
+
+  @override
+  String get goalsWeightSaved => 'Kilo kaydedildi';
+
+  @override
+  String get goalsNutrition => 'Beslenme';
+
+  @override
+  String get goalsKcal => 'Kalori';
+
+  @override
+  String get goalsToday => 'Bugün';
+
+  @override
+  String get goalsProteinWeek => 'Son 7 gün protein';
+
+  @override
+  String goalsTarget(String value) {
+    return 'hedef $value';
+  }
+
+  @override
+  String goalsProteinDay(String day, String grams) {
+    return '$day: $grams gram protein';
+  }
 }

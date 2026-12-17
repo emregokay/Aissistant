@@ -13,6 +13,9 @@ abstract interface class PanelRepository {
 
   Future<Result<void>> setTaskDone(String id, {required bool done});
 
+  /// Today's body weight: updates today's reading or adds one.
+  Future<Result<void>> logWeight(double kg);
+
   /// Pull-to-refresh: push then pull now.
   Future<Result<void>> refresh();
 }

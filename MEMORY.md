@@ -109,6 +109,13 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   with a row per area that opens in place); Görevler/Ayarlar/form inherit. Checked in the simulator
   light/dark/XXL; impeccable finish review fixes applied. 58 tests pass. Local dev DB also holds 6
   demo records dated 2026-12-17 (5 blocks + 1 meal; ids in the session scratchpad only).
+- Bugün goal charts done 2026-12-17 (owner sent a finance-app "Spending Insights" reference; chose
+  every goal its own card, under Sıradaki): Hedefler = Haftalık plan gauge (ok blocks by area) +
+  day columns, Spor segment ring + week dots | Kilo latest + 90-day line (card logs today's weight,
+  the only weight entry until the Beslenme screen), Beslenme rings + 7-day protein columns. Core
+  `app_charts.dart` + `showAppNumberPrompt`; read model `TodayGoals`. 64 tests pass. Checked in
+  the simulator light/dark/accessibility-medium with temporary local-only demo weights (removed).
+  Harcamalar (expense entity + chart) runs in a separate session, sharing this checkout.
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Pastel world →
   read models if needed → deploy (after D2).
 

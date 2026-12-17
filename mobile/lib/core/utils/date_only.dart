@@ -12,4 +12,9 @@ abstract final class DateOnly {
   }
 
   static DateTime of(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  /// Local midnight [days] after [d] (negative = before); calendar days,
+  /// safe across DST changes.
+  static DateTime addDays(DateTime d, int days) =>
+      DateTime(d.year, d.month, d.day + days);
 }

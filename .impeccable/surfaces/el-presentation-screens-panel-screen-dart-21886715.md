@@ -11,8 +11,9 @@ Scope: the Bugün tab (`mobile/lib/features/panel/`), the tab bar, and the app-w
 (ground, cards, type, area colours), which Görevler and Ayarlar inherit through the catalog.
 Mode: Operate. Audience: the owner, morning glance, daytime marking, evening close, equally;
 follows system light/dark (2026-12-17 answer). iPhone only.
-Job: see the next block and mark it ok in one tap; read each life area's load at a glance; open
-one area to see its items one under another and act on them.
+Job: see the next block and mark it ok in one tap; see the week's goals as charts (plan, gym,
+weight, nutrition; 2026-12-17 owner request with a finance-app gauge reference); read each life
+area's load at a glance; open one area to see its items one under another and act on them.
 Pinned by the user: items grouped by area, never mixed; tapping an area lists its items one
 under another; not crowded. 2026-12-17: whole UI replaced by the owner's reference image
 (soft pastel finance app); tab bar as in the image (white pill, icons only, selected = black
@@ -41,7 +42,9 @@ another beneath the row; completes a task; taps again to close.
 FIRST VIEWPORT: Header row: grey greeting ("İyi akşamlar") over the bold date, round white "+"
 button right (new task). No avatar: Bugün holds no profile, and a single owner needs none. Dark Sıradaki card: grey "Sıradaki" + area chip, relative
 time chip right, 40 pt time with end time, title and project, full-width white ok pill.
-Below, the Alanlar card: one row per area (soft icon circle, name, grey subtitle, value right,
+Below, Hedefler (owner chose: every goal its own card, under Sıradaki): Haftalık plan gauge +
+day columns; Spor ring + week dots beside Kilo value + line (tap = log today's weight);
+Beslenme rings + 7-day protein columns. Then the Alanlar card: one row per area (soft icon circle, name, grey subtitle, value right,
 thin pastel progress bar). Floating white pill tab bar, icons only, selected in a black circle.
 
 FORM: seed: none (pinned) — the owner: "ui ı sil baştan değiştirelim. şu tarz modern bi ui

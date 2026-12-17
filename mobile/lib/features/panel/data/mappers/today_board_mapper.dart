@@ -20,8 +20,7 @@ final class TodayTargets {
 }
 
 /// Monday of [day]'s week.
-DateTime weekStartOf(DateTime day) =>
-    DateOnly.of(day).subtract(Duration(days: day.weekday - 1));
+DateTime weekStartOf(DateTime day) => DateOnly.addDays(day, 1 - day.weekday);
 
 /// Pure: rows → board. Each area is its own stack, never mixed.
 TodayBoard buildTodayBoard(
@@ -107,11 +106,84 @@ TodayBoard buildTodayBoard(
 
   return TodayBoard(
     day: today,
+    goals: _goals(s, today, workout, targets),
     blocks: blocks,
     stacks: [
       for (final st in stacks)
         if (st.area != LifeArea.personal || st.items.isNotEmpty) st,
     ],
+  );
+}
+
+TodayGoals _goals(
+  TodaySnapshot s,
+  DateTime today,
+  WorkoutItem workout,
+  TodayTargets t,
+) {
+  final weekStart = weekStartOf(today);
+  final week = [for (var i = 0; i < 7; i++) DateOnly.addDays(weekStart, i)];
+  bool isOk(TimeBlockRow b) => b.status == 'done_as_planned';
+
+  final blocksOn = <String, List<TimeBlockRow>>{};
+  final okByArea = <LifeArea, int>{};
+  for (final b in s.weekBlocks) {
+    (blocksOn[b.date] ??= []).add(b);
+    if (isOk(b)) {
+      final a = LifeArea.fromBlockCategory(b.category);
+      okByArea[a] = (okByArea[a] ?? 0) + 1;
+    }
+  }
+
+  final mealsOn = <String, List<MealRow>>{};
+  for (final m in s.recentMeals) {
+    (mealsOn[m.date] ??= []).add(m);
+  }
+
+  return TodayGoals(
+    plan: PlanGoal(
+      days: [
+        for (final d in week)
+          PlanDay(
+            date: d,
+            planned: blocksOn[DateOnly.toWire(d)]?.length ?? 0,
+            ok: blocksOn[DateOnly.toWire(d)]?.where(isOk).length ?? 0,
+          ),
+      ],
+      okByArea: [
+        for (final a in LifeArea.values)
+          if (okByArea[a] case final n? when n > 0) (a, n),
+      ],
+    ),
+    gym: GymGoal(
+      week: [for (final d in week) s.weekSetDates.contains(DateOnly.toWire(d))],
+      target: t.gymDaysPerWeek,
+      next: workout.day,
+      doneToday: workout.doneToday,
+    ),
+    nutrition: NutritionGoal(
+      proteinTarget: t.proteinG,
+      kcalTarget: t.kcal,
+      days: [
+        for (var i = -6; i <= 0; i++)
+          () {
+            final d = DateOnly.addDays(today, i);
+            final meals = mealsOn[DateOnly.toWire(d)] ?? const <MealRow>[];
+            return NutritionDay(
+              date: d,
+              proteinG: meals.fold(0, (p, m) => p + (m.proteinG ?? 0)),
+              kcal: meals.fold(0, (k, m) => k + (m.kcal ?? 0)),
+            );
+          }(),
+      ],
+    ),
+    weight: WeightGoal(
+      points: [
+        for (final r in s.weights)
+          if (r.weightKg case final kg?)
+            WeightPoint(date: DateOnly.fromWire(r.date), kg: kg),
+      ],
+    ),
   );
 }
 

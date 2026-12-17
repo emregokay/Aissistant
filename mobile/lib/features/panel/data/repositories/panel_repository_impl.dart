@@ -3,9 +3,12 @@ import 'package:injectable/injectable.dart';
 import 'package:planlayici/core/errors/error_mapper.dart';
 import 'package:planlayici/core/errors/failure.dart';
 import 'package:planlayici/core/errors/result.dart';
+import 'package:planlayici/core/storage/app_database.dart';
+import 'package:planlayici/core/storage/sync_status.dart';
 import 'package:planlayici/core/sync/sync_engine.dart';
 import 'package:planlayici/core/sync/sync_state.dart';
 import 'package:planlayici/core/utils/date_only.dart';
+import 'package:planlayici/core/utils/id_generator.dart';
 import 'package:planlayici/features/panel/data/mappers/today_board_mapper.dart';
 import 'package:planlayici/features/panel/data/sources/panel_local_source.dart';
 import 'package:planlayici/features/panel/domain/entities/today_board.dart';
@@ -13,17 +16,26 @@ import 'package:planlayici/features/panel/domain/repositories/panel_repository.d
 
 @LazySingleton(as: PanelRepository)
 class PanelRepositoryImpl implements PanelRepository {
-  PanelRepositoryImpl(this._local, this._sync);
+  PanelRepositoryImpl(this._local, this._sync, this._ids);
   final PanelLocalSource _local;
   final SyncEngine _sync;
+  final IdGenerator _ids;
 
   @override
-  Stream<TodayBoard> watchBoard(DateTime day) => _local
-      .watch(
-        day: DateOnly.toWire(day),
-        weekStart: DateOnly.toWire(weekStartOf(day)),
-      )
-      .map((s) => buildTodayBoard(s, day: day));
+  Stream<TodayBoard> watchBoard(DateTime day) {
+    final today = DateOnly.of(day);
+    final weekStart = weekStartOf(today);
+    String wire(DateTime d) => DateOnly.toWire(d);
+    return _local
+        .watch(
+          day: wire(today),
+          weekStart: wire(weekStart),
+          weekEnd: wire(DateOnly.addDays(weekStart, 6)),
+          mealsFrom: wire(DateOnly.addDays(today, -6)),
+          weightsFrom: wire(DateOnly.addDays(today, -WeightGoal.windowDays)),
+        )
+        .map((s) => buildTodayBoard(s, day: day));
+  }
 
   @override
   Future<Result<void>> setBlockStatus(String id, BlockStatus status) =>
@@ -59,6 +71,32 @@ class PanelRepositoryImpl implements PanelRepository {
           ),
         );
       });
+
+  @override
+  Future<Result<void>> logWeight(double kg) => _edit(() async {
+    final now = clock.now();
+    final utc = now.toUtc();
+    final day = DateOnly.toWire(now);
+    final row = await _local.findMeasurementOn(day);
+    if (row != null) {
+      return await _local.saveMeasurement(
+        row,
+        row.copyWith(weightKg: .new(kg), updatedAt: utc),
+      );
+    }
+    return await _local.saveMeasurement(
+      null,
+      BodyMeasurementRow(
+        id: _ids.v7(),
+        version: 0,
+        createdAt: utc,
+        updatedAt: utc,
+        syncStatus: SyncStatus.pending,
+        date: day,
+        weightKg: kg,
+      ),
+    );
+  });
 
   @override
   Future<Result<void>> refresh() async {
