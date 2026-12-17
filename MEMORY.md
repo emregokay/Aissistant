@@ -130,7 +130,7 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   Checked in the simulator (switch is instant, survives restart); 79 tests pass.
 - Demo blocks 2026-12-18 (owner wanted to see Sıradaki filled): two time_blocks for 2026-12-18 pushed
   through `/sync/push` with the dev key (09:00–10:30 iş "Yatırımcı sunumu provası" in Tohum turu,
-  14:00–15:30 ders "Ödev 2 kaynakçası"); local dev data only, ids in the session scratchpad.
+  14:00–15:30 ders "Ödev 2 kaynakçası"); local dev data only; owner chose to keep them.
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Pastel world →
   read models if needed → deploy (after D2).
 
