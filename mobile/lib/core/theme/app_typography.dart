@@ -6,7 +6,8 @@ import 'package:planlayici/core/theme/app_style.dart';
 /// Plaka type: SF carries words; numbers are "stamped" — heavy, tabular,
 /// tight. `headlineMedium` large title, `titleLarge` bar title; Bugün uses
 /// `displayMedium` hero time, `headlineSmall` stack counts, `headlineLarge`
-/// hero title, `titleSmall` card titles, `labelMedium` stack labels.
+/// hero title, `titleSmall` card titles, `labelMedium` stack labels,
+/// `labelSmall` tab labels.
 abstract final class AppTypography {
   static TextTheme build(TextTheme base, AppStyle style) {
     final body = base.apply(fontFamily: style.bodyFont);
@@ -47,6 +48,11 @@ abstract final class AppTypography {
         height: 1.25,
         fontWeight: FontWeight.w600,
         letterSpacing: 0,
+      ),
+      labelSmall: body.labelSmall?.copyWith(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.1,
       ),
       labelMedium: body.labelMedium?.copyWith(
         fontSize: 13,

@@ -121,6 +121,7 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ],
               ),
+              const AppBottomInset(),
             ],
           );
         },

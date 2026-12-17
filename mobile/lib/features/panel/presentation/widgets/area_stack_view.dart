@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/services.dart';
+import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
 import 'package:planlayici/core/theme/app_motion.dart';
@@ -76,7 +76,7 @@ class AreaStackView extends StatelessWidget {
                 Expanded(child: _Header(stack: stack)),
                 SizedBox(width: tokens.space.sm),
                 Icon(
-                  CupertinoIcons.chevron_down,
+                  LucideIcons500.chevronDown,
                   size: tokens.iconSm,
                   color: context.colors.onSurfaceVariant,
                 ),
@@ -198,7 +198,7 @@ class AreaStackView extends StatelessWidget {
                   Expanded(child: _Header(stack: stack)),
                   SizedBox(width: tokens.space.sm),
                   Icon(
-                    CupertinoIcons.chevron_up,
+                    LucideIcons500.chevronUp,
                     size: tokens.iconSm,
                     color: context.colors.onSurfaceVariant,
                   ),

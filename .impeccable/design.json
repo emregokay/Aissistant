@@ -215,6 +215,14 @@
       "description": "Ring, filled, half, struck.",
       "html": "<div class=\"ds-marks\"><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"9.5\" fill=\"none\" stroke=\"#1E5BD8\" stroke-width=\"2.2\"/></svg><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"10.5\" fill=\"#1E5BD8\"/><path d=\"M7 11l2 3 6-5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"9.5\" fill=\"none\" stroke=\"#1E5BD8\" stroke-width=\"2.2\"/><path d=\"M11 1.5a9.5 9.5 0 0 1 0 19z\" fill=\"#1E5BD8\"/></svg><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"9.5\" fill=\"none\" stroke=\"#5E6064\" stroke-width=\"2.2\"/><path d=\"M5 17L17 5\" stroke=\"#5E6064\" stroke-width=\"2.2\"/></svg></div>",
       "css": ".ds-marks{display:flex;gap:16px;padding:13px;cursor:pointer}.ds-marks svg:hover{opacity:.8}"
+    },
+    {
+      "name": "Tab bar",
+      "kind": "navigation",
+      "refersTo": "tab-bar",
+      "description": "Floating graphite pill; Bugün raised in the middle as a Signal Orange circle; Lucide icons.",
+      "html": "<nav class=\"ds-tab\"><span>Hafta</span><span>Görevler</span><b class=\"ds-home\"></b><span>Spor</span><span>Daha fazla</span></nav>",
+      "css": ".ds-tab{display:flex;align-items:center;justify-content:space-around;height:64px;margin:0 16px;padding:0 8px;border-radius:32px;background:#2A2B2E;color:#A3A5A8;font:500 11px -apple-system,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2)}.ds-home{width:56px;height:56px;border-radius:50%;background:linear-gradient(#F26A3A,#DC4A1F);box-shadow:0 6px 18px rgba(229,83,42,.4)}"
     }
   ],
   "narrative": {

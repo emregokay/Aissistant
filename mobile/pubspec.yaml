@@ -26,6 +26,7 @@ dependencies:
   injectable: ^3.0.0
   intl: ^0.20.3
   json_annotation: ^4.12.0
+  lucide_icons_flutter: ^4.0.5
   material_ui: ^1.13.0
   path_provider: ^2.1.6
   sentry_flutter: ^10.8.0

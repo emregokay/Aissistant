@@ -74,10 +74,7 @@ class PanelScreen extends StatelessWidget {
                     ),
                     SliverPadding(
                       padding: tokens.pageInsets.add(
-                        EdgeInsets.only(
-                          top: tokens.space.lg,
-                          bottom: tokens.space.xxl,
-                        ),
+                        EdgeInsets.only(top: tokens.space.lg),
                       ),
                       sliver: SliverList.separated(
                         itemCount: board.stacks.length,
@@ -97,6 +94,7 @@ class PanelScreen extends StatelessWidget {
                       ),
                     ),
                   ],
+                  const AppBottomInset(),
                 ],
               ),
             ),

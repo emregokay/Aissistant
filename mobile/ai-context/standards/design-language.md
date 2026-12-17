@@ -37,6 +37,8 @@ Area colours live in `AppTokens.areas` (`AreaColors`, light/dark pair; [design-t
 | nutrition (beslenme) | `#1B7F41` | `#23934D` | white |
 | personal (kişisel, rest, idea) | `#6B6E73` | `#E6E6E3` | by brightness |
 
+Signal orange (`#F26A3A`→`#DC4A1F`, `AppTokens.chrome`) is the owner's one exception to the monochrome tint (2026-12-16): the raised Bugün tab button only.
+
 HARD RULE: an area colour appears only as (a) the filled hero card of that area, (b) its dot, state mark
 and plate-edge slivers. Never on headers, buttons, backgrounds or text runs. `AreaColors.on(area)` picks the
 text colour on a fill; `stroke(area)` is for thin marks (yellow fails as a hairline on white).
@@ -80,7 +82,8 @@ under Reduce Motion. Haptics: `selectionClick` on stack taps, light impact on ok
 | Stack (open) | header row with a collapse chevron, then each item as its own card; one stack open at a time |
 | State mark | ring = open, filled + tick = ok, half = done other, struck = skipped; 48 dp tap box |
 | Undo | every ok / done shows a snackbar with "Geri al" |
-| Icons | `CupertinoIcons` only (tab bar included); no Material icon glyphs |
+| Tab bar | `AppTabBar` (core/widgets): floating graphite pill, Bugün raised in the middle as a Signal Orange circle (`AppTokens.chrome.signal`), visual order Hafta · Görevler · Bugün · Spor · Daha fazla mapped to branches in `app_shell.dart`; labels ignore Dynamic Type; `extendBody` on the shell scaffold, so every tab screen's scroll view ends with `AppBottomInset()` |
+| Icons | Lucide only (`lucide_icons_flutter`): `LucideIcons300` idle, `LucideIcons500` selected and small in-card glyphs. Not `phosphor_flutter` 2.1.0 (extends `IconData`, which is final in Flutter 3.47); no Cupertino or Material glyphs |
 | Large text | at text scale ≥ 1.2 a row's trailing value moves under the title (3 title lines) |
 
 ## Anti-patterns

@@ -81,6 +81,7 @@ class TaskListScreen extends StatelessWidget {
                       ),
                     ),
                   SliverPadding(padding: context.tokens.sectionGap),
+                  const AppBottomInset(),
                 ],
               ),
             ),

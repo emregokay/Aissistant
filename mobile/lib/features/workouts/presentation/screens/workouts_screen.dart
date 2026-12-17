@@ -52,6 +52,7 @@ class WorkoutsScreen extends StatelessWidget {
                       ],
                     ),
                   ),
+                const AppBottomInset(),
               ],
             ),
           );

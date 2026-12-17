@@ -33,5 +33,8 @@ class AppScaffold extends StatelessWidget {
             ],
           ),
     bottomNavigationBar: bottomBar,
+    // The tab bar floats: content scrolls under it; screens end with
+    // [AppBottomInset].
+    extendBody: bottomBar != null,
   );
 }

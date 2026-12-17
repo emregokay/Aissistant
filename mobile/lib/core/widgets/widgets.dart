@@ -11,5 +11,6 @@ export 'app_section.dart';
 export 'app_segmented_control.dart';
 export 'app_skeleton.dart';
 export 'app_snack_bar.dart';
+export 'app_tab_bar.dart';
 export 'app_text_field.dart';
 export 'sync_badge.dart';

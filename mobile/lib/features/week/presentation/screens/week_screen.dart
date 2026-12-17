@@ -56,6 +56,7 @@ class WeekScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              const AppBottomInset(),
             ],
           ),
         ),

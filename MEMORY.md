@@ -1,6 +1,6 @@
 # MEMORY — project state (keep ≤150 lines; prune, don't append forever)
 
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
 ## Product
 Personal weekly planner for the owner (founder with partners + one remaining university
@@ -28,7 +28,9 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   IWF plate colours code life areas only (iş blue, ders yellow, spor red, beslenme green,
   kişisel gray), monochrome ink/chalk tint, system light/dark, iPhone only. Each area is its
   own card stack (never mixed); tapping opens it. System SF font, heavy tabular numerals —
-  owner declined bundling Archivo. Source: root `DESIGN.md` + `.impeccable/design.json`;
+  owner declined bundling Archivo. Tab bar (2026-12-17, owner's reference image): floating
+  graphite pill, Bugün raised in the middle in signal orange (owner chose orange over the
+  palette rule), Lucide icons. Source: root `DESIGN.md` + `.impeccable/design.json`;
   product truth `PRODUCT.md`; code recipe `mobile/ai-context/standards/design-language.md`.
 - 2026-12-12 — Token-saving mode and agent model policy live in `CLAUDE.md`.
 
@@ -92,7 +94,8 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 - Bugün redesigned and verified 2026-12-16 (Plaka): `features/panel` rebuilt (TodayBoard read
   model from drift, one AreaStack per LifeArea, Sıradaki hero with one-tap ok + undo, task
   done + undo, double progression + next A/B/C, protein/kcal vs targets). New core:
-  `LifeArea`, `AreaColors` in AppTokens, CupertinoIcons in the tab bar. Checked in the
+  `LifeArea`, `AreaColors` + `ChromeColors` in AppTokens, floating `AppTabBar` (screens end
+  with `AppBottomInset`), Lucide icons (phosphor_flutter 2.1.0 does not compile on 3.47). Checked in the
   simulator light/dark/XXL; impeccable finish review fixes applied. 58 tests pass. Targets are
   constants until settings sync (MS16 ↔ backend DR6). Local dev DB holds 26 demo records dated
   2026-12-16 (project "Tohum turu", blocks, tasks, deadlines, meals, sets) for screenshots;

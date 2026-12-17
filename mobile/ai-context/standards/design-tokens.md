@@ -68,6 +68,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final double minTapTarget;                    // 48
   final double contentMaxWidth, dialogMaxWidth; // 840 · 560
   final AreaColors areas;  // life-area plate colours (light/dark pair): of / stroke / on(LifeArea)
+  final ChromeColors chrome; // tab bar: bar, barBorder, active, idle, signal orange (light/dark pair)
+  // tab bar: tabBarHeight 64 · tabCenter 56 · tabCenterSlot 76 · tabBarShadow · tabCenterShadow · signalFill
   // geometry getters: stackEdge 7 · stackEdgeStep · areaDot 10 · heroAction 52 · navBar 44 · largeTitle 52 (scaled)
   // copyWith / lerp per ThemeExtension contract
 }

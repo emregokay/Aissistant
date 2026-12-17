@@ -28,6 +28,10 @@ colors:
   on-plate-light: "#1A1500"
   on-plate-dark: "#FFFFFF"
   overdue-coral: "#C4302B"
+  signal: "#F26A3A"
+  signal-deep: "#DC4A1F"
+  tab-bar-light: "#2A2B2E"
+  tab-bar-dark: "#2B2C30"
   overdue-coral-dark: "#FF8A80"
 typography:
   stamp:
@@ -146,6 +150,9 @@ Monochrome ground with five saturated plate colours reserved for area identity.
 - Dark: ground #141516, cards #222326, raised #2B2C30, hairline #34363A, muted text #A3A5A8.
 - **Overdue Coral** (#C4302B, dark #FF8A80): the theme error colour, used for overdue items.
 
+### Signal (owner's choice, 2026-12-16)
+- **Signal Orange** (#F26A3A → #DC4A1F, top-to-bottom): the raised Bugün button in the tab bar, and nothing else. It is the one colour that codes no area; white glyph on it (3.4:1, icon-only).
+
 ### Named Rules
 **The Full-Ink Hero Rule.** Text on a filled hero uses the full on-colour (no alpha); hierarchy there comes from size and weight.
 
@@ -182,7 +189,8 @@ Radii 10, 14, 18, 22. Cards use 18, the hero block 22, plate edges round only th
 **Area stack (collapsed).** White or graphite card, radius 18: area dot and label left, large count right, the top item row, then up to three plate-edge slivers (7 px tall, inset 8, 16, 24 px per side, area colour at 100, 70, 45 percent opacity). Empty stacks show a muted line and no edges.
 **Area stack (open).** Cards lay out one under another with a 45 ms stagger over 320 ms; sibling stacks dim to 45 percent opacity over 200 ms.
 **State mark.** 22 px glyph in a 48 px target: open = ring, done = filled disc with ground-colour tick, other = ring with half fill, skipped = muted ring with strike. Open and done use the area stroke colour.
-**Navigation.** Native tab bar on card colour, ink or chalk selected, muted unselected, no indicator pill.
+**Tab bar.** A floating graphite pill (#2A2B2E light, #2B2C30 dark with a 0.5 px #3A3C41 hairline), 64 tall, 16 side insets, resting above the home indicator with a soft shadow (`0 8px 24px`). Order: Hafta, Görevler, Bugün, Spor, Daha fazla. Bugün sits in the middle as a raised 56 px Signal Orange circle with an orange glow (`0 6px 18px`). Side tabs: Lucide icon (300 weight idle, 500 selected) over an 11 px label; selected white, idle #A3A5A8. Labels ignore Dynamic Type, as iOS tab bars do. Content scrolls under the pill; every tab screen ends with room for it.
+**Icons.** Lucide (`lucide_icons_flutter`), one set across the app: thin 300 weight for idle chrome, 500 for selected and for small in-card glyphs (chevrons, the rising arrow).
 
 ## Do's and Don'ts
 ### Do:
@@ -193,7 +201,8 @@ Radii 10, 14, 18, 22. Cards use 18, the hero block 22, plate edges round only th
 - **Do** read spacing and radii from tokens (4 dp grid, 10 to 22).
 ### Don't:
 - **Don't** mix areas in one stack or tint chrome with an area colour.
-- **Don't** use a hue accent for buttons or tabs; the tint is ink or chalk.
+- **Don't** use a hue accent for buttons or tabs; the tint is ink or chalk. The single exception is the Signal Orange Bugün button.
+- **Don't** mix icon sets; Lucide only.
 - **Don't** add eyebrows or kickers above titles, or glyph-style decoration.
 - **Don't** apply shadows in dark; layer with tone.
 - **Don't** animate when Reduce Motion is on.

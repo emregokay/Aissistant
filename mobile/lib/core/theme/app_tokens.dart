@@ -89,6 +89,58 @@ final class AreaColors {
       : onDark;
 }
 
+/// The floating tab bar: a graphite pill in both modes, chalk for the
+/// active tab, and signal orange for the raised Bugün button only (owner's
+/// choice, 2026-12-16) — the one colour that codes no area.
+@immutable
+final class ChromeColors {
+  const ChromeColors({
+    required this.bar,
+    required this.barBorder,
+    required this.barShadow,
+    required this.active,
+    required this.idle,
+    required this.signal,
+    required this.signalDeep,
+    required this.signalGlow,
+    required this.onSignal,
+  });
+
+  static const light = ChromeColors(
+    bar: Color(0xFF2A2B2E),
+    barBorder: Color(0x00000000),
+    barShadow: Color(0x33000000),
+    active: Color(0xFFFFFFFF),
+    idle: Color(0xFFA3A5A8),
+    signal: Color(0xFFF26A3A),
+    signalDeep: Color(0xFFDC4A1F),
+    signalGlow: Color(0x66E5532A),
+    onSignal: Color(0xFFFFFFFF),
+  );
+
+  static const dark = ChromeColors(
+    bar: Color(0xFF2B2C30),
+    barBorder: Color(0xFF3A3C41),
+    barShadow: Color(0x99000000),
+    active: Color(0xFFFFFFFF),
+    idle: Color(0xFFA3A5A8),
+    signal: Color(0xFFF26A3A),
+    signalDeep: Color(0xFFDC4A1F),
+    signalGlow: Color(0x55E5532A),
+    onSignal: Color(0xFFFFFFFF),
+  );
+
+  final Color bar;
+  final Color barBorder;
+  final Color barShadow;
+  final Color active;
+  final Color idle;
+  final Color signal;
+  final Color signalDeep;
+  final Color signalGlow;
+  final Color onSignal;
+}
+
 /// Semantic tokens that do NOT change with the design style.
 @immutable
 class AppTokens extends ThemeExtension<AppTokens> {
@@ -96,6 +148,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.success,
     required this.warning,
     this.areas = AreaColors.light,
+    this.chrome = ChromeColors.light,
     this.space = const AppSpacing(),
     this.iconSm = 16,
     this.iconMd = 24,
@@ -110,11 +163,13 @@ class AppTokens extends ThemeExtension<AppTokens> {
       success: dark ? const Color(0xFF81C784) : const Color(0xFF2E7D32),
       warning: dark ? const Color(0xFFF5C451) : const Color(0xFF9A6700),
       areas: dark ? AreaColors.dark : AreaColors.light,
+      chrome: dark ? ChromeColors.dark : ChromeColors.light,
     );
   }
 
   final AppSpacing space;
   final AreaColors areas;
+  final ChromeColors chrome;
   final Color success;
   final Color warning;
   final double iconSm;
@@ -144,6 +199,33 @@ class AppTokens extends ThemeExtension<AppTokens> {
   double get navBar => 44;
   double get largeTitle => 52;
 
+  /// Floating tab bar: pill height, raised centre button and its slot.
+  double get tabBarHeight => 64;
+  double get tabCenter => 56;
+  double get tabCenterSlot => 76;
+
+  List<BoxShadow> get tabBarShadow => [
+    BoxShadow(
+      color: chrome.barShadow,
+      blurRadius: 24,
+      offset: const Offset(0, 8),
+    ),
+  ];
+
+  List<BoxShadow> get tabCenterShadow => [
+    BoxShadow(
+      color: chrome.signalGlow,
+      blurRadius: 18,
+      offset: const Offset(0, 6),
+    ),
+  ];
+
+  Gradient get signalFill => LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [chrome.signal, chrome.signalDeep],
+  );
+
   /// Inside a Bugün card.
   EdgeInsets get cardInsets =>
       EdgeInsets.symmetric(horizontal: space.lg, vertical: space.md);
@@ -157,6 +239,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     success: success ?? this.success,
     warning: warning ?? this.warning,
     areas: areas,
+    chrome: chrome,
     space: space,
     iconSm: iconSm,
     iconMd: iconMd,
@@ -172,6 +255,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
       success: Color.lerp(success, other.success, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       areas: t < 0.5 ? areas : other.areas,
+      chrome: t < 0.5 ? chrome : other.chrome,
       space: space,
       iconSm: lerpDouble(iconSm, other.iconSm, t)!,
       iconMd: lerpDouble(iconMd, other.iconMd, t)!,

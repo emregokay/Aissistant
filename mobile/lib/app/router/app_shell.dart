@@ -1,46 +1,55 @@
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
+import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
 import 'package:planlayici/core/widgets/widgets.dart';
 
-/// Tab chrome lives here only: Bugün · Hafta · Görevler · Spor · Daha fazla.
+/// Tab chrome lives here only. Visual order Hafta · Görevler · [Bugün] ·
+/// Spor · Daha fazla, with Bugün raised in the middle; branches keep their
+/// route order (Bugün is branch 0).
 class AppShell extends StatelessWidget {
   const AppShell({required this.shell, super.key});
   final StatefulNavigationShell shell;
+
+  /// Visual slot → branch index.
+  static const _branchOf = [1, 2, 0, 3, 4];
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AppScaffold(
       body: shell,
-      bottomBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(CupertinoIcons.calendar),
-            selectedIcon: const Icon(CupertinoIcons.calendar_today),
-            label: l10n.tabToday,
-          ),
-          NavigationDestination(
-            icon: const Icon(CupertinoIcons.rectangle_split_3x1),
-            selectedIcon: const Icon(CupertinoIcons.rectangle_split_3x1_fill),
+      bottomBar: AppTabBar(
+        selected: _branchOf.indexOf(shell.currentIndex),
+        onSelect: (slot) {
+          final branch = _branchOf[slot];
+          shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
+        },
+        tabs: [
+          AppTab(
+            icon: LucideIcons300.calendarDays,
+            selectedIcon: LucideIcons500.calendarDays,
             label: l10n.tabWeek,
           ),
-          NavigationDestination(
-            icon: const Icon(CupertinoIcons.checkmark_square),
-            selectedIcon: const Icon(CupertinoIcons.checkmark_square_fill),
+          AppTab(
+            icon: LucideIcons300.listChecks,
+            selectedIcon: LucideIcons500.listChecks,
             label: l10n.tabTasks,
           ),
-          NavigationDestination(
-            icon: const Icon(CupertinoIcons.flame),
-            selectedIcon: const Icon(CupertinoIcons.flame_fill),
+          AppTab(
+            icon: LucideIcons300.sun,
+            selectedIcon: LucideIcons500.sun,
+            label: l10n.tabToday,
+          ),
+          AppTab(
+            icon: LucideIcons300.dumbbell,
+            selectedIcon: LucideIcons500.dumbbell,
             label: l10n.tabWorkouts,
           ),
-          NavigationDestination(
-            icon: const Icon(CupertinoIcons.ellipsis),
+          AppTab(
+            icon: LucideIcons300.layoutGrid,
+            selectedIcon: LucideIcons500.layoutGrid,
             label: l10n.tabMore,
           ),
         ],

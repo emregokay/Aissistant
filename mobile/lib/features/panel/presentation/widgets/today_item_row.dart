@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
+import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
 import 'package:planlayici/core/theme/app_typography.dart';
@@ -224,7 +224,7 @@ class TodayRowFrame extends StatelessWidget {
             children: [
               if (t.rising)
                 Icon(
-                  CupertinoIcons.arrow_up,
+                  LucideIcons500.arrowUp,
                   size: tokens.iconSm,
                   color: context.colors.onSurface,
                 ),
