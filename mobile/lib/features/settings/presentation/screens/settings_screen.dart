@@ -7,12 +7,13 @@ import 'package:planlayici/core/l10n/generated/app_localizations.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
 import 'package:planlayici/core/sync/sync_state.dart';
 import 'package:planlayici/core/theme/app_typography.dart';
+import 'package:planlayici/core/theme/theme_context.dart';
 import 'package:planlayici/core/utils/formatters.dart';
 import 'package:planlayici/core/widgets/widgets.dart';
 import 'package:planlayici/features/settings/presentation/bloc/settings_cubit.dart';
 import 'package:planlayici/features/settings/presentation/bloc/settings_state.dart';
 
-/// Daha fazla: sync, account, about.
+/// Daha fazla: appearance, sync, account, about.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -53,6 +54,23 @@ class SettingsScreen extends StatelessWidget {
             slivers: [
               SliverList.list(
                 children: [
+                  AppSection(
+                    header: l10n.moreAppearance,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.all(context.tokens.space.md),
+                        child: AppSegmentedControl<ThemeMode>(
+                          segments: {
+                            ThemeMode.system: l10n.themeSystem,
+                            ThemeMode.light: l10n.themeLight,
+                            ThemeMode.dark: l10n.themeDark,
+                          },
+                          selected: s.themeMode,
+                          onChanged: cubit.setThemeMode,
+                        ),
+                      ),
+                    ],
+                  ),
                   AppSection(
                     header: l10n.moreSync,
                     children: [

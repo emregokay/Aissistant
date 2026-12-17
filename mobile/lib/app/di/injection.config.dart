@@ -31,6 +31,7 @@ import 'package:planlayici/core/sync/remote_sync_api.dart' as _i32;
 import 'package:planlayici/core/sync/sync_api.dart' as _i933;
 import 'package:planlayici/core/sync/sync_engine.dart' as _i765;
 import 'package:planlayici/core/sync/sync_triggers.dart' as _i1007;
+import 'package:planlayici/core/theme/theme_controller.dart' as _i884;
 import 'package:planlayici/core/utils/id_generator.dart' as _i737;
 import 'package:planlayici/features/auth/presentation/bloc/login_cubit.dart'
     as _i780;
@@ -176,16 +177,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i110.DevAccess>(),
       ),
     );
-    gh.factory<_i780.LoginCubit>(
-      () => _i780.LoginCubit(gh<_i756.SessionManager>()),
-    );
     gh.factory<_i148.SettingsCubit>(
       () => _i148.SettingsCubit(
         gh<_i756.SessionManager>(),
         gh<_i765.SyncEngine>(),
         gh<_i623.OutboxQueue>(),
+        gh<_i884.ThemeController>(),
         gh<_i1053.BuildInfo>(),
       ),
+    );
+    gh.factory<_i780.LoginCubit>(
+      () => _i780.LoginCubit(gh<_i756.SessionManager>()),
     );
     gh.factory<_i258.TaskFormCubit>(
       () => _i258.TaskFormCubit(gh<_i333.TaskRepository>()),

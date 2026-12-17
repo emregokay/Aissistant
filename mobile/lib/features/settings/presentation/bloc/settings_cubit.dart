@@ -2,28 +2,43 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:planlayici/core/auth/session_manager.dart';
 import 'package:planlayici/core/platform/build_info.dart';
 import 'package:planlayici/core/storage/outbox_state.dart';
 import 'package:planlayici/core/sync/outbox_queue.dart';
 import 'package:planlayici/core/sync/sync_engine.dart';
 import 'package:planlayici/core/sync/sync_state.dart';
+import 'package:planlayici/core/theme/theme_controller.dart';
 import 'package:planlayici/features/settings/presentation/bloc/settings_state.dart';
 
-/// Daha fazla: sync status, manual sync, account, sign-out.
+/// Daha fazla: appearance, sync status, manual sync, account, sign-out.
 @injectable
 class SettingsCubit extends Cubit<SettingsState> {
-  SettingsCubit(this._session, this._sync, this._outbox, this.buildInfo)
-    : super(SettingsState(auth: _session.state.value, sync: _sync.state.value));
+  SettingsCubit(
+    this._session,
+    this._sync,
+    this._outbox,
+    this._theme,
+    this.buildInfo,
+  ) : super(
+        SettingsState(
+          auth: _session.state.value,
+          sync: _sync.state.value,
+          themeMode: _theme.value,
+        ),
+      );
 
   final SessionManager _session;
   final SyncEngine _sync;
   final OutboxQueue _outbox;
+  final ThemeController _theme;
   final BuildInfo buildInfo;
   final _subs = <StreamSubscription<int>>[];
 
   void start() {
     _sync.state.addListener(_onSync);
+    _theme.addListener(_onTheme);
     _subs.addAll([
       _outbox
           .watchCount(state: OutboxState.pending)
@@ -53,6 +68,11 @@ class SettingsCubit extends Cubit<SettingsState> {
     );
   }
 
+  void _onTheme() => _emit(state.copyWith(themeMode: _theme.value));
+
+  /// Light, dark or the system's; the whole app follows at once.
+  Future<void> setThemeMode(ThemeMode mode) => _theme.select(mode);
+
   void _emit(SettingsState next) {
     if (!isClosed) emit(next);
   }
@@ -68,6 +88,7 @@ class SettingsCubit extends Cubit<SettingsState> {
   @override
   Future<void> close() async {
     _sync.state.removeListener(_onSync);
+    _theme.removeListener(_onTheme);
     for (final s in _subs) {
       await s.cancel();
     }

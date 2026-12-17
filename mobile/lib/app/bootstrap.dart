@@ -12,6 +12,7 @@ import 'package:planlayici/core/storage/prefs_store.dart';
 import 'package:planlayici/core/storage/secure_store.dart';
 import 'package:planlayici/core/storage/storage_keys.dart';
 import 'package:planlayici/core/sync/sync_triggers.dart';
+import 'package:planlayici/core/theme/theme_controller.dart';
 import 'package:planlayici/core/utils/formatters.dart';
 
 /// Startup order: binding → env → crash reporter → formatting → stores → DI
@@ -41,6 +42,7 @@ Future<void> bootstrap() async {
       crash: reporter,
       secure: secure,
       db: AppDatabase(),
+      theme: ThemeController.fromPrefs(prefs),
     );
     getIt<SyncTriggers>().start();
     runApp(const App());

@@ -139,6 +139,10 @@
       }
     }
   },
+  "moreAppearance": "Görünüm",
+  "themeSystem": "Sistem",
+  "themeLight": "Açık",
+  "themeDark": "Koyu",
   "moreAbout": "Hakkında",
   "moreVersion": "Sürüm",
   "panelNow": "Şimdi",

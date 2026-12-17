@@ -305,6 +305,18 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get moreAppearance => 'Görünüm';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeLight => 'Açık';
+
+  @override
+  String get themeDark => 'Koyu';
+
+  @override
   String get moreAbout => 'Hakkında';
 
   @override

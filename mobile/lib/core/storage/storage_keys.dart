@@ -8,7 +8,10 @@ abstract final class StorageKeys {
 
   // PrefsStore — every key below is in `prefs` (the allowList)
   static const installed = 'app.installed';
-  static const Set<String> prefs = {installed};
+
+  /// Light, dark or system; a device choice, kept across sign-outs.
+  static const themeMode = 'app.theme_mode';
+  static const Set<String> prefs = {installed, themeMode};
 
   /// Deleted by `StorageWiper.wipeUserData()`.
   static const Set<String> userScoped = {

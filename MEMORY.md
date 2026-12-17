@@ -123,6 +123,11 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   Cubit `openArea`/`toggle` removed. Card shadow strengthened (3 layers) in style_pack. Checked
   in the simulator light/dark/accessibility-medium; 77 tests pass. Harcamalar work from another
   session was still uncommitted in this checkout and stayed out of this commit.
+- Theme choice done 2026-12-18 (owner asked for a light/dark button on Daha fazla): Görünüm section
+  first on Daha fazla, `AppSegmentedControl` Sistem · Açık · Koyu; `ThemeController` (core/theme,
+  ValueNotifier) saved in prefs `app.theme_mode` (kept across sign-out), registered in
+  `configureDependencies(theme:)`, App root's `themeMode` follows it, `SettingsCubit` mirrors it.
+  Checked in the simulator (switch is instant, survives restart); 79 tests pass.
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Pastel world →
   read models if needed → deploy (after D2).
 

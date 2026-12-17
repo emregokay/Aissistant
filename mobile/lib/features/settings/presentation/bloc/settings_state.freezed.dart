@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SettingsState {
 
- AuthState get auth; SyncState get sync; DateTime? get lastSyncedAt; int get pending; int get failed; int get conflicts; bool get signingOut;
+ AuthState get auth; SyncState get sync; DateTime? get lastSyncedAt; int get pending; int get failed; int get conflicts; bool get signingOut; ThemeMode get themeMode;
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $SettingsStateCopyWith<SettingsState> get copyWith => _$SettingsStateCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as SettingsState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsState&&(identical(other.auth, _this.auth) || other.auth == _this.auth)&&(identical(other.sync, _this.sync) || other.sync == _this.sync)&&(identical(other.lastSyncedAt, _this.lastSyncedAt) || other.lastSyncedAt == _this.lastSyncedAt)&&(identical(other.pending, _this.pending) || other.pending == _this.pending)&&(identical(other.failed, _this.failed) || other.failed == _this.failed)&&(identical(other.conflicts, _this.conflicts) || other.conflicts == _this.conflicts)&&(identical(other.signingOut, _this.signingOut) || other.signingOut == _this.signingOut));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsState&&(identical(other.auth, _this.auth) || other.auth == _this.auth)&&(identical(other.sync, _this.sync) || other.sync == _this.sync)&&(identical(other.lastSyncedAt, _this.lastSyncedAt) || other.lastSyncedAt == _this.lastSyncedAt)&&(identical(other.pending, _this.pending) || other.pending == _this.pending)&&(identical(other.failed, _this.failed) || other.failed == _this.failed)&&(identical(other.conflicts, _this.conflicts) || other.conflicts == _this.conflicts)&&(identical(other.signingOut, _this.signingOut) || other.signingOut == _this.signingOut)&&(identical(other.themeMode, _this.themeMode) || other.themeMode == _this.themeMode));
 }
 
 
 @override
 int get hashCode {
   final _this = this as SettingsState;
-  return Object.hash(runtimeType,_this.auth,_this.sync,_this.lastSyncedAt,_this.pending,_this.failed,_this.conflicts,_this.signingOut);
+  return Object.hash(runtimeType,_this.auth,_this.sync,_this.lastSyncedAt,_this.pending,_this.failed,_this.conflicts,_this.signingOut,_this.themeMode);
 }
 
 @override
 String toString() {
   final _this = this as SettingsState;
-  return 'SettingsState(auth: ${_this.auth}, sync: ${_this.sync}, lastSyncedAt: ${_this.lastSyncedAt}, pending: ${_this.pending}, failed: ${_this.failed}, conflicts: ${_this.conflicts}, signingOut: ${_this.signingOut})';
+  return 'SettingsState(auth: ${_this.auth}, sync: ${_this.sync}, lastSyncedAt: ${_this.lastSyncedAt}, pending: ${_this.pending}, failed: ${_this.failed}, conflicts: ${_this.conflicts}, signingOut: ${_this.signingOut}, themeMode: ${_this.themeMode})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $SettingsStateCopyWith<$Res>  {
   factory $SettingsStateCopyWith(SettingsState value, $Res Function(SettingsState) _then) = _$SettingsStateCopyWithImpl;
 @useResult
 $Res call({
- AuthState auth, SyncState sync, DateTime? lastSyncedAt, int pending, int failed, int conflicts, bool signingOut
+ AuthState auth, SyncState sync, DateTime? lastSyncedAt, int pending, int failed, int conflicts, bool signingOut, ThemeMode themeMode
 });
 
 
@@ -68,7 +68,7 @@ class _$SettingsStateCopyWithImpl<$Res>
 
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? auth = null,Object? sync = null,Object? lastSyncedAt = freezed,Object? pending = null,Object? failed = null,Object? conflicts = null,Object? signingOut = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? auth = null,Object? sync = null,Object? lastSyncedAt = freezed,Object? pending = null,Object? failed = null,Object? conflicts = null,Object? signingOut = null,Object? themeMode = null,}) {
   return _then(SettingsState(
 auth: null == auth ? _self.auth : auth // ignore: cast_nullable_to_non_nullable
 as AuthState,sync: null == sync ? _self.sync : sync // ignore: cast_nullable_to_non_nullable
@@ -77,7 +77,8 @@ as DateTime?,pending: null == pending ? _self.pending : pending // ignore: cast_
 as int,failed: null == failed ? _self.failed : failed // ignore: cast_nullable_to_non_nullable
 as int,conflicts: null == conflicts ? _self.conflicts : conflicts // ignore: cast_nullable_to_non_nullable
 as int,signingOut: null == signingOut ? _self.signingOut : signingOut // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as ThemeMode,
   ));
 }
 
@@ -162,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthState auth,  SyncState sync,  DateTime? lastSyncedAt,  int pending,  int failed,  int conflicts,  bool signingOut)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthState auth,  SyncState sync,  DateTime? lastSyncedAt,  int pending,  int failed,  int conflicts,  bool signingOut,  ThemeMode themeMode)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SettingsState() when $default != null:
-return $default(_that.auth,_that.sync,_that.lastSyncedAt,_that.pending,_that.failed,_that.conflicts,_that.signingOut);case _:
+return $default(_that.auth,_that.sync,_that.lastSyncedAt,_that.pending,_that.failed,_that.conflicts,_that.signingOut,_that.themeMode);case _:
   return orElse();
 
 }
@@ -183,10 +184,10 @@ return $default(_that.auth,_that.sync,_that.lastSyncedAt,_that.pending,_that.fai
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthState auth,  SyncState sync,  DateTime? lastSyncedAt,  int pending,  int failed,  int conflicts,  bool signingOut)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthState auth,  SyncState sync,  DateTime? lastSyncedAt,  int pending,  int failed,  int conflicts,  bool signingOut,  ThemeMode themeMode)  $default,) {final _that = this;
 switch (_that) {
 case _SettingsState():
-return $default(_that.auth,_that.sync,_that.lastSyncedAt,_that.pending,_that.failed,_that.conflicts,_that.signingOut);case _:
+return $default(_that.auth,_that.sync,_that.lastSyncedAt,_that.pending,_that.failed,_that.conflicts,_that.signingOut,_that.themeMode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +204,10 @@ return $default(_that.auth,_that.sync,_that.lastSyncedAt,_that.pending,_that.fai
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthState auth,  SyncState sync,  DateTime? lastSyncedAt,  int pending,  int failed,  int conflicts,  bool signingOut)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthState auth,  SyncState sync,  DateTime? lastSyncedAt,  int pending,  int failed,  int conflicts,  bool signingOut,  ThemeMode themeMode)?  $default,) {final _that = this;
 switch (_that) {
 case _SettingsState() when $default != null:
-return $default(_that.auth,_that.sync,_that.lastSyncedAt,_that.pending,_that.failed,_that.conflicts,_that.signingOut);case _:
+return $default(_that.auth,_that.sync,_that.lastSyncedAt,_that.pending,_that.failed,_that.conflicts,_that.signingOut,_that.themeMode);case _:
   return null;
 
 }
@@ -218,7 +219,7 @@ return $default(_that.auth,_that.sync,_that.lastSyncedAt,_that.pending,_that.fai
 
 
 class _SettingsState implements SettingsState {
-  const _SettingsState({required this.auth, required this.sync, this.lastSyncedAt, this.pending = 0, this.failed = 0, this.conflicts = 0, this.signingOut = false});
+  const _SettingsState({required this.auth, required this.sync, this.lastSyncedAt, this.pending = 0, this.failed = 0, this.conflicts = 0, this.signingOut = false, this.themeMode = ThemeMode.system});
   
 
 @override final  AuthState auth;
@@ -228,6 +229,7 @@ class _SettingsState implements SettingsState {
 @override@JsonKey() final  int failed;
 @override@JsonKey() final  int conflicts;
 @override@JsonKey() final  bool signingOut;
+@override@JsonKey() final  ThemeMode themeMode;
 
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +241,18 @@ _$SettingsStateCopyWith<_SettingsState> get copyWith => __$SettingsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsState&&(identical(other.auth, auth) || other.auth == auth)&&(identical(other.sync, sync) || other.sync == sync)&&(identical(other.lastSyncedAt, lastSyncedAt) || other.lastSyncedAt == lastSyncedAt)&&(identical(other.pending, pending) || other.pending == pending)&&(identical(other.failed, failed) || other.failed == failed)&&(identical(other.conflicts, conflicts) || other.conflicts == conflicts)&&(identical(other.signingOut, signingOut) || other.signingOut == signingOut));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsState&&(identical(other.auth, auth) || other.auth == auth)&&(identical(other.sync, sync) || other.sync == sync)&&(identical(other.lastSyncedAt, lastSyncedAt) || other.lastSyncedAt == lastSyncedAt)&&(identical(other.pending, pending) || other.pending == pending)&&(identical(other.failed, failed) || other.failed == failed)&&(identical(other.conflicts, conflicts) || other.conflicts == conflicts)&&(identical(other.signingOut, signingOut) || other.signingOut == signingOut)&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,auth,sync,lastSyncedAt,pending,failed,conflicts,signingOut);
+    return Object.hash(runtimeType,auth,sync,lastSyncedAt,pending,failed,conflicts,signingOut,themeMode);
 }
 
 @override
 String toString() {
-    return 'SettingsState(auth: $auth, sync: $sync, lastSyncedAt: $lastSyncedAt, pending: $pending, failed: $failed, conflicts: $conflicts, signingOut: $signingOut)';
+    return 'SettingsState(auth: $auth, sync: $sync, lastSyncedAt: $lastSyncedAt, pending: $pending, failed: $failed, conflicts: $conflicts, signingOut: $signingOut, themeMode: $themeMode)';
 }
 
 
@@ -261,7 +263,7 @@ abstract mixin class _$SettingsStateCopyWith<$Res> implements $SettingsStateCopy
   factory _$SettingsStateCopyWith(_SettingsState value, $Res Function(_SettingsState) _then) = __$SettingsStateCopyWithImpl;
 @override @useResult
 $Res call({
- AuthState auth, SyncState sync, DateTime? lastSyncedAt, int pending, int failed, int conflicts, bool signingOut
+ AuthState auth, SyncState sync, DateTime? lastSyncedAt, int pending, int failed, int conflicts, bool signingOut, ThemeMode themeMode
 });
 
 
@@ -278,7 +280,7 @@ class __$SettingsStateCopyWithImpl<$Res>
 
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? auth = null,Object? sync = null,Object? lastSyncedAt = freezed,Object? pending = null,Object? failed = null,Object? conflicts = null,Object? signingOut = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? auth = null,Object? sync = null,Object? lastSyncedAt = freezed,Object? pending = null,Object? failed = null,Object? conflicts = null,Object? signingOut = null,Object? themeMode = null,}) {
   return _then(_SettingsState(
 auth: null == auth ? _self.auth : auth // ignore: cast_nullable_to_non_nullable
 as AuthState,sync: null == sync ? _self.sync : sync // ignore: cast_nullable_to_non_nullable
@@ -287,7 +289,8 @@ as DateTime?,pending: null == pending ? _self.pending : pending // ignore: cast_
 as int,failed: null == failed ? _self.failed : failed // ignore: cast_nullable_to_non_nullable
 as int,conflicts: null == conflicts ? _self.conflicts : conflicts // ignore: cast_nullable_to_non_nullable
 as int,signingOut: null == signingOut ? _self.signingOut : signingOut // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as ThemeMode,
   ));
 }
 
