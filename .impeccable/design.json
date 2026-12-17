@@ -110,7 +110,7 @@
     "dos": [
       "Do take every colour, radius and space from the theme tokens (AppTokens, AppStyle); features never type a literal.",
       "Do keep each life area in its own stack and in its own pastel.",
-      "Do use Lucide icons only, thin idle and heavier selected.",
+      "Do use the app glyph set (AppGlyph) for tabs and areas, line idle and duotone selected; Lucide only for small utility icons.",
       "Do use bold tabular SF numerals under grey labels for values.",
       "Do swap animations to instant under Reduce Motion."
     ],

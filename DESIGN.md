@@ -129,7 +129,7 @@ components:
 
 A calm dashboard of one person's day. A warm off-white ground carries three large soft colour blobs (peach, rose, pale blue); every card is translucent white glass floating over them, with a wide soft shadow. Colour is not decoration: it codes the five life areas, each with its own pastel. Everything else is ink on glass. The owner pinned this look with a reference image (soft pastel finance app, 2026-12-17) after rejecting a heavy, stamped earlier look.
 
-The system follows the iPhone's light/dark setting. Dark keeps the same structure: near-black ground, dimmed blobs, graphite glass, pastels lifted to lighter tones. Type is the platform's San Francisco face only (nothing bundled); numbers are bold with tabular figures. Icons are Lucide, thin when idle and heavier when selected.
+The system follows the iPhone's light/dark setting. Dark keeps the same structure: near-black ground, dimmed blobs, graphite glass, pastels lifted to lighter tones. Type is the platform's San Francisco face only (nothing bundled); numbers are bold with tabular figures. The tab bar and the life areas use the app's own glyph set (drawn in code on a 24 grid): a line style for idle tabs and a duotone style (soft base under a solid key shape, with real cut-outs) for selected tabs and area icons. Small utility icons (chevrons, plus, check, alert) are Lucide.
 
 **Key Characteristics:**
 - Painted blobs behind translucent glass cards; no real blur.
@@ -207,7 +207,7 @@ Translucent white (graphite in dark), 28px radius, 0.5px light edge, soft shadow
 The one dark card: diagonal graphite gradient, same 28px radius, white text, muted grey label. Holds an area chip and relative-time chip (soft white-12% stadiums), a 44px tabular time, title, a segmented day-progress strip, and a full-width white ok pill (50px, ink text, check icon).
 
 ### Area Row and Icon
-44px soft-tint circle holding a 20px Lucide glyph in the strong tone; grey subtitle, bold tabular value at right, thin pastel progress bar under. Tapping expands the area's items in place (320ms ease-out-cubic, 45ms stagger, chevron turns); one area open at a time.
+44px soft-tint circle holding a 26px duotone glyph in the strong tone (iş briefcase, ders mortarboard, spor dumbbell, beslenme bowl with sprout, kişisel person with sparkle); grey subtitle, bold tabular value at right, thin pastel progress bar under. Tapping expands the area's items in place (320ms ease-out-cubic, 45ms stagger, chevron turns); one area open at a time.
 
 ### Check Circle
 24px circle in the area's strong tone: 2px outline when open, filled with a check when done; 48px tap area.
@@ -216,7 +216,7 @@ The one dark card: diagonal graphite gradient, same 28px radius, white text, mut
 44px glass circle with 0.5px edge, ink icon; used for header actions such as new task.
 
 ### Tab Bar
-White glass pill floating above the bottom inset (bar 64px, 8px padding, 48px circular items), icons only. Visual order: Hafta, Görevler, Bugün, Spor, Daha fazla. Selected item is an ink circle with a chalk, heavier icon; idle icons are thin and muted. Selection triggers a light haptic; it ignores text scaling.
+White glass pill floating above the bottom inset (bar 64px, 8px padding, 48px circular items), icons only. Visual order: Hafta, Görevler, Bugün, Spor, Daha fazla. Glyphs: Hafta calendar with a solid header and today's cell, Görevler two stacked cards with a tick, Bugün a sun with alternating rays, Spor a dumbbell, Daha fazla three tiles and a circle. Selected item is an ink circle whose glyph turns duotone with a small pop (fade + scale from 0.7, 200ms); idle glyphs are 1.7-unit line drawings in muted grey. Selection triggers a light haptic; it ignores text scaling.
 
 ### Buttons
 Filled buttons are ink pills (50px minimum height); snackbars invert (ink on light, chalk on dark).
@@ -226,7 +226,7 @@ Filled buttons are ink pills (50px minimum height); snackbars invert (ink on lig
 ### Do:
 - **Do** take every colour, radius and space from the theme tokens (AppTokens, AppStyle); features never type a literal.
 - **Do** keep each life area in its own stack and in its own pastel.
-- **Do** use Lucide icons only, thin idle and heavier selected.
+- **Do** use the app glyph set (`AppGlyph`) for tabs and areas, line idle and duotone selected; Lucide only for small utility icons. No Material or Cupertino glyphs.
 - **Do** use bold tabular SF numerals under grey labels for values.
 - **Do** swap animations to instant under Reduce Motion.
 

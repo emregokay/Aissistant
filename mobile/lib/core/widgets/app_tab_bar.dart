@@ -5,21 +5,19 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/theme/app_motion.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
+import 'package:planlayici/core/widgets/app_glyph.dart';
 
-/// One destination of [AppTabBar]; [label] is for VoiceOver only.
+/// One destination of [AppTabBar]: line glyph when idle, duotone when
+/// selected; [label] is for VoiceOver only.
 class AppTab {
-  const AppTab({
-    required this.icon,
-    required this.selectedIcon,
-    required this.label,
-  });
-  final IconData icon;
-  final IconData selectedIcon;
+  const AppTab({required this.glyph, required this.label});
+  final AppGlyph glyph;
   final String label;
 }
 
-/// The floating tab bar: a white glass pill (graphite in dark), icons only;
-/// the selected destination sits in a filled ink circle.
+/// The floating tab bar: a white glass pill (graphite in dark), the app's
+/// own glyphs only; the selected destination sits in a filled ink circle
+/// and its glyph turns duotone with a small pop.
 class AppTabBar extends StatelessWidget {
   const AppTabBar({
     required this.tabs,
@@ -111,10 +109,27 @@ class _Item extends StatelessWidget {
                 : chrome.selected.withValues(alpha: 0),
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            selected ? tab.selectedIcon : tab.icon,
-            size: tokens.iconMd,
-            color: selected ? chrome.onSelected : chrome.idle,
+          child: IconTheme(
+            data: IconThemeData(
+              size: tokens.iconMd,
+              color: selected ? chrome.onSelected : chrome.idle,
+            ),
+            child: AnimatedSwitcher(
+              duration: AppMotion.of(context, AppMotion.dim),
+              switchInCurve: AppMotion.easeOut,
+              transitionBuilder: (child, t) => FadeTransition(
+                opacity: t,
+                child: ScaleTransition(
+                  scale: Tween<double>(begin: 0.7, end: 1).animate(t),
+                  child: child,
+                ),
+              ),
+              child: AppGlyphIcon(
+                tab.glyph,
+                key: ValueKey(selected),
+                duotone: selected,
+              ),
+            ),
           ),
         ),
       ),

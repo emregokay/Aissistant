@@ -1,6 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons_300.dart';
-import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
 import 'package:planlayici/core/widgets/widgets.dart';
@@ -27,31 +25,11 @@ class AppShell extends StatelessWidget {
           shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
         },
         tabs: [
-          AppTab(
-            icon: LucideIcons300.calendarDays,
-            selectedIcon: LucideIcons500.calendarDays,
-            label: l10n.tabWeek,
-          ),
-          AppTab(
-            icon: LucideIcons300.listChecks,
-            selectedIcon: LucideIcons500.listChecks,
-            label: l10n.tabTasks,
-          ),
-          AppTab(
-            icon: LucideIcons300.sun,
-            selectedIcon: LucideIcons500.sun,
-            label: l10n.tabToday,
-          ),
-          AppTab(
-            icon: LucideIcons300.dumbbell,
-            selectedIcon: LucideIcons500.dumbbell,
-            label: l10n.tabWorkouts,
-          ),
-          AppTab(
-            icon: LucideIcons300.layoutGrid,
-            selectedIcon: LucideIcons500.layoutGrid,
-            label: l10n.tabMore,
-          ),
+          AppTab(glyph: AppGlyph.week, label: l10n.tabWeek),
+          AppTab(glyph: AppGlyph.tasks, label: l10n.tabTasks),
+          AppTab(glyph: AppGlyph.today, label: l10n.tabToday),
+          AppTab(glyph: AppGlyph.gym, label: l10n.tabWorkouts),
+          AppTab(glyph: AppGlyph.more, label: l10n.tabMore),
         ],
       ),
     );

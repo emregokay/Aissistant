@@ -90,8 +90,9 @@ light impact on ok/done.
 | Tasks | `TaskTile`: `AppCheckCircle` in the area colour, title, "area · Bitiş" with "Gecikti" in red, priority badge |
 | App bar buttons | back and actions are round glass buttons (`AppCircleButton.styleOf`) on the page inset |
 | Undo | every ok / done shows a snackbar (ink fill) with "Geri al" |
-| Tab bar | `AppTabBar`: white glass pill (graphite in dark), icons only (labels for VoiceOver), selected in an ink circle; visual order Hafta · Görevler · Bugün · Spor · Daha fazla (`_branchOf` in `app_shell.dart`); ignores text scaling; `extendBody`, so every tab screen ends with `AppBottomInset()` |
-| Icons | Lucide only (`lucide_icons_flutter`): 300 idle tabs and large empty-state glyphs, 500 everywhere else, 600 for the check tick. Not `phosphor_flutter` 2.1.0 (extends final `IconData`); no Material or Cupertino glyphs |
+| Tab bar | `AppTabBar`: white glass pill (graphite in dark), `AppTab(glyph:, label:)` (labels for VoiceOver), selected in an ink circle where the glyph switches line → duotone with a fade + scale pop (`dim`); visual order Hafta · Görevler · Bugün · Spor · Daha fazla (`_branchOf` in `app_shell.dart`); ignores text scaling; `extendBody`, so every tab screen ends with `AppBottomInset()` |
+| Glyphs | `AppGlyphIcon` (`core/widgets/app_glyph.dart`): the app's own set drawn as Dart paths on a 24 grid (week, tasks, today, gym, more, work, course, nutrition, personal). Line style (1.7 strokes) for idle tabs; duotone (base at 36% + solid key, cut-outs via `BlendMode.clear` in a layer) for the selected tab and `AppAreaIcon` (26 pt in the 44 circle). Colour and size come from `IconTheme`, like `Icon`; adding a glyph = one `_Spec` builder |
+| Icons | Lucide (`lucide_icons_flutter`) for small utility icons only (chevrons, plus, check, alert, back): 300 for large empty-state glyphs, 500 elsewhere, 600 for the check tick. Not `phosphor_flutter` 2.1.0 (extends final `IconData`); no Material or Cupertino glyphs |
 | Large text | at text scale ≥ 1.2 a row's trailing value moves under the title; subtitles take 3 lines |
 
 ## Anti-patterns

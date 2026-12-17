@@ -1,7 +1,7 @@
-import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
 import 'package:planlayici/core/utils/life_area.dart';
+import 'package:planlayici/core/widgets/app_glyph.dart';
 
 /// The ground of every screen: warm off-white (graphite in dark) with three
 /// soft colour blobs painted behind the content. Painted, never blurred.
@@ -96,17 +96,17 @@ class AppCard extends StatelessWidget {
   }
 }
 
-/// A life area's icon in its soft pastel circle.
+/// A life area's duotone glyph in its soft pastel circle.
 class AppAreaIcon extends StatelessWidget {
   const AppAreaIcon({required this.area, super.key});
   final LifeArea area;
 
-  static IconData iconOf(LifeArea a) => switch (a) {
-    LifeArea.work => LucideIcons500.briefcase,
-    LifeArea.course => LucideIcons500.graduationCap,
-    LifeArea.gym => LucideIcons500.dumbbell,
-    LifeArea.nutrition => LucideIcons500.apple,
-    LifeArea.personal => LucideIcons500.sparkles,
+  static AppGlyph glyphOf(LifeArea a) => switch (a) {
+    LifeArea.work => AppGlyph.work,
+    LifeArea.course => AppGlyph.course,
+    LifeArea.gym => AppGlyph.gym,
+    LifeArea.nutrition => AppGlyph.nutrition,
+    LifeArea.personal => AppGlyph.personal,
   };
 
   @override
@@ -120,10 +120,14 @@ class AppAreaIcon extends StatelessWidget {
         ),
         child: SizedBox.square(
           dimension: tokens.iconCircle,
-          child: Icon(
-            iconOf(area),
-            size: tokens.iconGlyph,
-            color: tokens.areas.of(area),
+          child: Center(
+            child: IconTheme(
+              data: IconThemeData(
+                size: tokens.areaGlyph,
+                color: tokens.areas.of(area),
+              ),
+              child: AppGlyphIcon(glyphOf(area), duotone: true),
+            ),
           ),
         ),
       ),

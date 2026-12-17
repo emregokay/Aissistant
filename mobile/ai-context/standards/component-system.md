@@ -32,7 +32,7 @@ As built (2026-12-17, Pastel pack): `app_card.dart` holds `AppBackdrop` (painted
 `AppScaffold` wraps in it), `AppCard` (glass surface: `child`, `onTap`), `AppAreaIcon(area:)` (soft pastel
 circle), `AppProgressBar(value:, area:)` and `AppCircleButton(icon:, label:, onPressed:)` (44 pt glass button;
 `AppCircleButton.styleOf` also styles app bar buttons). `AppCheckCircle(value:, area:, semanticLabel:, onTap:)`
-(`app_check_circle.dart`) is the round completion toggle. Catalog widgets take a `LifeArea`, never a `Color`.
+(`app_check_circle.dart`) is the round completion toggle. `AppGlyphIcon(glyph, duotone:)` (`app_glyph.dart`) paints the app's own glyphs in the ambient `IconTheme`; product icons are these code-drawn glyphs, not SVG assets. Catalog widgets take a `LifeArea`, never a `Color`.
 
 HARD RULE: feature code (`lib/features/**`) never instantiates a raw widget for a catalog role. Greppable
 list: `Scaffold(`, `FilledButton`, `ElevatedButton`, `OutlinedButton(`, `TextButton(`, `IconButton(`,

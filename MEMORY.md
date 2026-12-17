@@ -29,8 +29,9 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   translucent white glass cards (radius 28), one dark card per screen (Bugün's Sıradaki), grey labels
   over bold numbers, each area its own pastel (iş blue, ders amber, spor coral-orange kept apart
   from error red, beslenme green, kişisel lavender). System light/dark, iPhone only, SF font (owner
-  declined bundling Archivo), Lucide icons only. Tab bar: white pill, icons only, selected in an ink
-  circle; the orange raised Bugün button is gone (owner chose "like the image"); order Hafta ·
+  declined bundling Archivo). Icons (2026-12-17, owner asked for self-made modern icons): own glyph
+  set `AppGlyph` drawn in code (line idle, duotone selected/areas); Lucide only for small utility
+  icons. Tab bar: white pill, icons only, selected in an ink circle; the orange raised Bugün button is gone (owner chose "like the image"); order Hafta ·
   Görevler · Bugün · Spor · Daha fazla. Areas stay grouped, never mixed (owner, 2026-12-16).
   Source: root `DESIGN.md` + `.impeccable/design.json`; product truth `PRODUCT.md`; code recipe
   `mobile/ai-context/standards/design-language.md`.

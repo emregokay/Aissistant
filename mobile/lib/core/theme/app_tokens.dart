@@ -223,6 +223,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
   double get iconCircle => 44;
   double get iconGlyph => 20;
 
+  /// An area's duotone glyph inside its [iconCircle].
+  double get areaGlyph => 26;
+
   /// Small dot naming an area (chips, non-actionable rows).
   double get areaDot => 8;
 

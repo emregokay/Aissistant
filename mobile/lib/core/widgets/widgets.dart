@@ -6,6 +6,7 @@ export 'app_chip.dart';
 export 'app_dialog.dart';
 export 'app_empty_state.dart';
 export 'app_error_view.dart';
+export 'app_glyph.dart';
 export 'app_list_tile.dart';
 export 'app_refresh.dart';
 export 'app_scaffold.dart';
