@@ -957,6 +957,60 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'bitiş {time}'**
   String panelEnds(String time);
+
+  /// No description provided for @panelGreetMorning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günaydın'**
+  String get panelGreetMorning;
+
+  /// No description provided for @panelGreetDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi günler'**
+  String get panelGreetDay;
+
+  /// No description provided for @panelGreetEvening.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi akşamlar'**
+  String get panelGreetEvening;
+
+  /// No description provided for @panelNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki'**
+  String get panelNext;
+
+  /// No description provided for @panelAreas.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alanlar'**
+  String get panelAreas;
+
+  /// No description provided for @panelOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'açık'**
+  String get panelOpen;
+
+  /// No description provided for @panelDayProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ok}/{total} ok'**
+  String panelDayProgress(int ok, int total);
+
+  /// No description provided for @panelDayUnit.
+  ///
+  /// In tr, this message translates to:
+  /// **'gün'**
+  String get panelDayUnit;
+
+  /// No description provided for @panelProteinLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Protein'**
+  String get panelProteinLabel;
 }
 
 class _AppLocalizationsDelegate

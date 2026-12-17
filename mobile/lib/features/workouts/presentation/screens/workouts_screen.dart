@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
 import 'package:planlayici/core/widgets/widgets.dart';
@@ -28,7 +29,7 @@ class WorkoutsScreen extends StatelessWidget {
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: AppEmptyState(
-                      icon: Icons.fitness_center,
+                      icon: LucideIcons300.dumbbell,
                       title: l10n.workoutsEmptyTitle,
                       body: l10n.workoutsEmptyBody,
                     ),

@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
@@ -8,14 +9,17 @@ import 'package:planlayici/core/widgets/widgets.dart';
 import 'package:planlayici/features/panel/domain/entities/today_board.dart';
 import 'package:planlayici/features/panel/presentation/bloc/panel_cubit.dart';
 import 'package:planlayici/features/panel/presentation/bloc/panel_state.dart';
-import 'package:planlayici/features/panel/presentation/widgets/area_stack_view.dart';
+import 'package:planlayici/features/panel/presentation/widgets/areas_card.dart';
 import 'package:planlayici/features/panel/presentation/widgets/next_block_card.dart';
 import 'package:planlayici/features/panel/presentation/widgets/today_item_row.dart';
 
-/// Bugün: the next block with its one-tap ok, then one stack per life
-/// area; tapping a stack lays its cards out one under another.
+/// Bugün: greeting and date, the dark Sıradaki card with its one-tap ok,
+/// then Alanlar: a row per life area that opens into its items.
 class PanelScreen extends StatelessWidget {
-  const PanelScreen({super.key});
+  const PanelScreen({required this.onAddTask, super.key});
+
+  /// Opens the new-task form; wired to typed routes by the router.
+  final VoidCallback onAddTask;
 
   @override
   Widget build(BuildContext context) {
@@ -40,29 +44,21 @@ class PanelScreen extends StatelessWidget {
               loading: board == null,
               child: CustomScrollView(
                 slivers: [
-                  SliverAppBar.large(
-                    toolbarHeight: tokens.navBar,
-                    expandedHeight:
-                        tokens.navBar +
-                        MediaQuery.textScalerOf(context)
-                            .scale(tokens.largeTitle),
-                    title: Text(l10n.tabToday),
-                  ),
                   SliverPadding(
-                    padding: tokens.pageInsets,
-                    sliver: SliverToBoxAdapter(
-                      child: Text(
-                        AppFormat.longDay(s.now),
-                        style: context.text.bodyLarge?.copyWith(
-                          color: context.colors.onSurfaceVariant,
-                        ),
+                    padding: tokens.pageInsets.add(
+                      EdgeInsets.only(
+                        top:
+                            MediaQuery.paddingOf(context).top + tokens.space.lg,
                       ),
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: _Header(now: s.now, onAdd: onAddTask),
                     ),
                   ),
                   if (board != null) ...[
                     SliverPadding(
                       padding: tokens.pageInsets.add(
-                        EdgeInsets.only(top: tokens.space.lg),
+                        EdgeInsets.only(top: tokens.space.xl),
                       ),
                       sliver: SliverToBoxAdapter(
                         child: NextBlockCard(
@@ -74,23 +70,32 @@ class PanelScreen extends StatelessWidget {
                     ),
                     SliverPadding(
                       padding: tokens.pageInsets.add(
-                        EdgeInsets.only(top: tokens.space.lg),
+                        EdgeInsets.fromLTRB(
+                          tokens.space.xs,
+                          tokens.space.xl,
+                          tokens.space.xs,
+                          tokens.space.md,
+                        ),
                       ),
-                      sliver: SliverList.separated(
-                        itemCount: board.stacks.length,
-                        separatorBuilder: (_, _) =>
-                            SizedBox(height: tokens.space.md),
-                        itemBuilder: (context, i) {
-                          final st = board.stacks[i];
-                          return AreaStackView(
-                            key: ValueKey(st.area),
-                            stack: st,
-                            open: s.openArea == st.area,
-                            dimmed: s.openArea != null && s.openArea != st.area,
-                            onToggle: () => cubit.toggle(st.area),
-                            actions: actions,
-                          );
-                        },
+                      sliver: SliverToBoxAdapter(
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            l10n.panelAreas,
+                            style: context.text.titleMedium,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: tokens.pageInsets,
+                      sliver: SliverToBoxAdapter(
+                        child: AreasCard(
+                          stacks: board.stacks,
+                          openArea: s.openArea,
+                          onToggle: cubit.toggle,
+                          actions: actions,
+                        ),
                       ),
                     ),
                   ],
@@ -130,5 +135,53 @@ class PanelScreen extends StatelessWidget {
         onAction: () => cubit.setTaskDone(t.id, done: false),
       );
     }
+  }
+}
+
+/// Greeting by the hour, then the date as the screen's title; a round
+/// "+" for a new task on the right.
+class _Header extends StatelessWidget {
+  const _Header({required this.now, required this.onAdd});
+  final DateTime now;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final greet = now.hour < 12
+        ? l10n.panelGreetMorning
+        : now.hour < 18
+        ? l10n.panelGreetDay
+        : l10n.panelGreetEvening;
+    final title = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          greet,
+          style: context.text.bodyMedium?.copyWith(
+            color: context.colors.onSurfaceVariant,
+          ),
+        ),
+        SizedBox(height: context.tokens.space.xs),
+        Semantics(
+          header: true,
+          child: Text(
+            AppFormat.longDay(now),
+            style: context.text.headlineMedium,
+          ),
+        ),
+      ],
+    );
+    return Row(
+      children: [
+        Expanded(child: title),
+        SizedBox(width: context.tokens.space.md),
+        AppCircleButton(
+          icon: LucideIcons500.plus,
+          label: l10n.tasksAdd,
+          onPressed: onAdd,
+        ),
+      ],
+    );
   }
 }

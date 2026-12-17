@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
+import 'package:planlayici/core/widgets/app_card.dart';
 
-/// Inset-grouped section: header + cell block with hairline separators.
+/// A titled glass card holding rows with hairline separators.
 class AppSection extends StatelessWidget {
   const AppSection({required this.children, this.header, super.key});
 
@@ -11,7 +12,6 @@ class AppSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final style = context.style;
     return Padding(
       padding: tokens.pageInsets.add(tokens.sectionGap),
       child: Column(
@@ -20,25 +20,19 @@ class AppSection extends StatelessWidget {
           if (header != null)
             Padding(
               padding: EdgeInsets.fromLTRB(
-                tokens.space.lg,
+                tokens.space.xs,
                 0,
-                tokens.space.lg,
-                tokens.space.sm,
+                tokens.space.xs,
+                tokens.space.md,
               ),
               child: Semantics(
                 header: true,
-                child: Text(
-                  header!.toUpperCase(),
-                  style: context.text.labelLarge?.copyWith(
-                    color: context.colors.onSurfaceVariant,
-                  ),
-                ),
+                child: Text(header!, style: context.text.titleMedium),
               ),
             ),
-          ClipRRect(
-            borderRadius: style.cardRadius,
-            child: Material(
-              color: style.surface2,
+          AppCard(
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: tokens.space.xs),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -46,7 +40,7 @@ class AppSection extends StatelessWidget {
                     if (i > 0)
                       Divider(
                         indent: tokens.space.lg,
-                        height: style.borderWidth,
+                        endIndent: tokens.space.lg,
                       ),
                     children[i],
                   ],

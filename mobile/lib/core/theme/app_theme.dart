@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/theme/app_tokens.dart';
 import 'package:planlayici/core/theme/app_typography.dart';
@@ -7,7 +8,7 @@ import 'package:planlayici/core/theme/style_pack.dart';
 abstract final class AppTheme {
   static ThemeData build({required Brightness brightness}) {
     final dark = brightness == Brightness.dark;
-    // Monochrome chrome; the tint is ink (light) / chalk (dark).
+    // Ink selection on pastel glass; colour comes from the areas.
     final scheme =
         ColorScheme.fromSeed(
           seedColor: ink,
@@ -18,51 +19,86 @@ abstract final class AppTheme {
           onPrimary: dark ? ink : chalk,
           onSurface: dark ? chalk : ink,
           onSurfaceVariant: dark
-              ? const Color(0xFFA3A5A8)
-              : const Color(0xFF5E6064),
-          error: dark ? const Color(0xFFFF8A80) : const Color(0xFFC4302B),
+              ? const Color(0xFF9C9CA3)
+              : const Color(0xFF5C5C61),
+          error: dark ? const Color(0xFFFF8F87) : const Color(0xFFBF3A32),
         );
     final style = stylePack(scheme);
+    final tokens = AppTokens.of(scheme);
     final base = ThemeData(colorScheme: scheme, brightness: brightness);
     final text = AppTypography.build(base.textTheme, style);
+    final pill = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(style.radiusXl),
+    );
     return base.copyWith(
-      scaffoldBackgroundColor: style.surface1,
+      // Screens paint the ground and its colour blobs (AppBackdrop).
+      scaffoldBackgroundColor: Colors.transparent,
+      canvasColor: style.surfaceOverlay,
       textTheme: text,
-      extensions: [AppTokens.of(scheme), style],
+      extensions: [tokens, style],
       appBarTheme: AppBarTheme(
-        backgroundColor: style.surface1,
+        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
-        centerTitle: true,
+        // Transparent bar: the status bar follows the theme, not the fill.
+        systemOverlayStyle: dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
+        centerTitle: false,
         foregroundColor: scheme.onSurface,
-        // No titleTextStyle: it would override the large title. Small bars
-        // use `titleLarge` (17 semibold), large ones `headlineMedium`.
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: style.surface2,
-        indicatorColor: Colors.transparent,
-        surfaceTintColor: Colors.transparent,
-        iconTheme: WidgetStateProperty.resolveWith(
-          (s) => IconThemeData(
-            color: s.contains(WidgetState.selected)
-                ? scheme.primary
-                : scheme.onSurfaceVariant,
-          ),
-        ),
-        labelTextStyle: WidgetStateProperty.resolveWith(
-          (s) => text.labelSmall?.copyWith(
-            color: s.contains(WidgetState.selected)
-                ? scheme.primary
-                : scheme.onSurfaceVariant,
-          ),
-        ),
+        titleTextStyle: text.headlineMedium?.copyWith(color: scheme.onSurface),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(50),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(style.radiusMd),
-          ),
+          minimumSize: Size.fromHeight(tokens.heroAction),
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          textStyle: text.labelLarge,
+          shape: pill,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: scheme.onSurface,
+          textStyle: text.labelLarge,
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(foregroundColor: scheme.onSurface),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: style.surface2,
+        selectedColor: scheme.primary,
+        labelStyle: text.labelMedium?.copyWith(color: scheme.onSurface),
+        secondaryLabelStyle: text.labelMedium?.copyWith(
+          color: scheme.onPrimary,
+        ),
+        checkmarkColor: scheme.onPrimary,
+        side: BorderSide(color: style.borderColor),
+        shape: pill,
+      ),
+      checkboxTheme: CheckboxThemeData(
+        shape: const CircleBorder(),
+        side: BorderSide(color: scheme.onSurfaceVariant, width: 1.5),
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? scheme.primary
+              : Colors.transparent,
+        ),
+        checkColor: WidgetStatePropertyAll(scheme.onPrimary),
+      ),
+      switchTheme: SwitchThemeData(
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? scheme.primary : null,
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          backgroundColor: style.surface2,
+          selectedBackgroundColor: scheme.primary,
+          selectedForegroundColor: scheme.onPrimary,
+          side: BorderSide(color: style.borderColor),
+          shape: pill,
         ),
       ),
       inputDecorationTheme: const InputDecorationTheme(
@@ -75,11 +111,32 @@ abstract final class AppTheme {
         space: style.borderWidth,
       ),
       listTileTheme: ListTileThemeData(
-        tileColor: style.surface2,
-        minTileHeight: 48,
+        tileColor: Colors.transparent,
+        minTileHeight: 56,
+        contentPadding: EdgeInsets.symmetric(horizontal: tokens.space.lg),
+        titleTextStyle: text.titleSmall?.copyWith(color: scheme.onSurface),
+        subtitleTextStyle: text.bodySmall?.copyWith(
+          color: scheme.onSurfaceVariant,
+        ),
       ),
-      snackBarTheme: const SnackBarThemeData(
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: style.surfaceOverlay,
+        shape: RoundedRectangleBorder(borderRadius: style.sheetRadius),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: style.surfaceOverlay,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(style.radiusLg),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
+        backgroundColor: dark ? chalk : ink,
+        contentTextStyle: text.bodyMedium?.copyWith(color: dark ? ink : chalk),
+        actionTextColor: dark ? ink : chalk,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(style.radiusMd),
+        ),
       ),
     );
   }

@@ -1,4 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons_300.dart';
+import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
@@ -21,9 +23,9 @@ class TaskListScreen extends StatelessWidget {
     return AppScaffold(
       title: l10n.tabTasks,
       actions: [
-        IconButton(
-          tooltip: l10n.tasksAdd,
-          icon: const Icon(Icons.add),
+        AppCircleButton(
+          icon: LucideIcons500.plus,
+          label: l10n.tasksAdd,
           onPressed: () => onOpen(null),
         ),
       ],
@@ -55,7 +57,7 @@ class TaskListScreen extends StatelessWidget {
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: AppEmptyState(
-                        icon: Icons.checklist,
+                        icon: LucideIcons300.listChecks,
                         title: l10n.tasksEmptyTitle,
                         body: l10n.tasksEmptyBody,
                         action: AppButton.primary(

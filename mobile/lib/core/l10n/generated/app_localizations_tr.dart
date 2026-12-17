@@ -501,4 +501,33 @@ class AppLocalizationsTr extends AppLocalizations {
   String panelEnds(String time) {
     return 'bitiş $time';
   }
+
+  @override
+  String get panelGreetMorning => 'Günaydın';
+
+  @override
+  String get panelGreetDay => 'İyi günler';
+
+  @override
+  String get panelGreetEvening => 'İyi akşamlar';
+
+  @override
+  String get panelNext => 'Sıradaki';
+
+  @override
+  String get panelAreas => 'Alanlar';
+
+  @override
+  String get panelOpen => 'açık';
+
+  @override
+  String panelDayProgress(int ok, int total) {
+    return '$ok/$total ok';
+  }
+
+  @override
+  String get panelDayUnit => 'gün';
+
+  @override
+  String get panelProteinLabel => 'Protein';
 }

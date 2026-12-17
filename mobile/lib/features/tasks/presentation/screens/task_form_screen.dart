@@ -1,5 +1,6 @@
 import 'package:clock/clock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
@@ -182,10 +183,10 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                           ),
                           onTap: () => _pickDate(cubit, draft.dueDate),
                           trailing: draft.dueDate == null
-                              ? const Icon(Icons.calendar_today_outlined)
+                              ? const Icon(LucideIcons500.calendar)
                               : IconButton(
                                   tooltip: l10n.taskClearDue,
-                                  icon: const Icon(Icons.clear),
+                                  icon: const Icon(LucideIcons500.x),
                                   onPressed: () => cubit.edit(
                                     (d) => d.copyWith(dueDate: null),
                                   ),

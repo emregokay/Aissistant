@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/auth/auth_state.dart';
 import 'package:planlayici/core/auth/biometric_lock.dart';
@@ -78,7 +79,7 @@ class SettingsScreen extends StatelessWidget {
                       ),
                       AppListTile(
                         title: Text(l10n.moreSyncNow),
-                        trailing: const Icon(Icons.sync),
+                        trailing: const Icon(LucideIcons500.refreshCw),
                         onTap: s.sync is SyncRunning ? null : cubit.syncNow,
                       ),
                     ],

@@ -20,7 +20,7 @@ final class TodayActions {
   final ValueChanged<TaskItem> onTaskDone;
 }
 
-/// One card's content: leading mark (or area dot), title + detail, and the
+/// One item's row: leading mark (or area dot), title + detail, and the
 /// right-aligned time or measure.
 class TodayItemRow extends StatelessWidget {
   const TodayItemRow({required this.item, required this.actions, super.key});
@@ -45,7 +45,7 @@ class TodayItemRow extends StatelessWidget {
       final TaskItem t => (
         StateMark(
           state: MarkState.open,
-          color: context.tokens.areas.stroke(t.area),
+          color: context.tokens.areas.of(t.area),
           label: l10n.panelCompleteTask,
           onTap: () => actions.onTaskDone(t),
         ),
@@ -129,7 +129,7 @@ class TodayItemRow extends StatelessWidget {
 
   Widget _blockMark(BuildContext context, BlockItem b) {
     final l10n = context.l10n;
-    final color = context.tokens.areas.stroke(b.area);
+    final color = context.tokens.areas.of(b.area);
     return switch (b.status) {
       BlockStatus.planned => StateMark(
         state: MarkState.open,
@@ -166,7 +166,7 @@ class TodayTrail {
   final bool rising;
 }
 
-/// The small plate-colour dot that names an area.
+/// The small dot that names an area on a row without an action.
 class AreaDot extends StatelessWidget {
   const AreaDot({required this.color, super.key});
   final Color color;
@@ -231,7 +231,7 @@ class TodayRowFrame extends StatelessWidget {
               Flexible(
                 child: Text(
                   t.text,
-                  style: text.bodyMedium
+                  style: text.bodySmall
                       ?.merge(AppTypography.tabular)
                       .copyWith(
                         color: t.alert ? context.colors.error : muted,
@@ -246,7 +246,11 @@ class TodayRowFrame extends StatelessWidget {
     return Row(
       children: [
         leading,
-        SizedBox(width: tokens.space.xs),
+        // Aligns the title with the area name above the list.
+        SizedBox(
+          width:
+              tokens.space.md - (tokens.minTapTarget - tokens.iconCircle) / 2,
+        ),
         Expanded(
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: tokens.space.sm),
@@ -258,7 +262,7 @@ class TodayRowFrame extends StatelessWidget {
                   title,
                   maxLines: large ? 3 : 2,
                   overflow: TextOverflow.ellipsis,
-                  style: text.titleSmall
+                  style: text.bodyMedium
                       ?.merge(titleStyle)
                       .copyWith(color: titleColor),
                 ),

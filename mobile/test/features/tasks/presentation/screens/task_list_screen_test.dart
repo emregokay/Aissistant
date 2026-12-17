@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/storage/sync_status.dart';
+import 'package:planlayici/core/widgets/widgets.dart';
 import 'package:planlayici/features/tasks/domain/entities/task_priority.dart';
 import 'package:planlayici/features/tasks/domain/entities/task_status.dart';
 import 'package:planlayici/features/tasks/presentation/bloc/task_list_cubit.dart';
@@ -59,9 +60,9 @@ void main() {
         task('Biten', status: TaskStatus.done),
       ]);
       final opened = await pump(tester, repo);
-      expect(find.text('YAPILACAK (2)'), findsOneWidget);
-      expect(find.text('BEKLIYOR (1)'), findsOneWidget);
-      expect(find.text('TAMAMLANDI (1)'), findsOneWidget);
+      expect(find.text('Yapılacak (2)'), findsOneWidget);
+      expect(find.text('Bekliyor (1)'), findsOneWidget);
+      expect(find.text('Tamamlandı (1)'), findsOneWidget);
       expect(find.textContaining('Gecikti'), findsOneWidget);
       expect(find.text('Yüksek'), findsOneWidget);
       expect(find.byTooltip('Gönderilmeyi bekliyor'), findsOneWidget);
@@ -73,9 +74,9 @@ void main() {
     testWidgets('the checkbox completes a task', (tester) async {
       final repo = FakeTaskRepository([task('Rapor')]);
       await pump(tester, repo);
-      await tester.tap(find.byType(Checkbox));
+      await tester.tap(find.byType(AppCheckCircle));
       await tester.pump();
-      expect(find.text('TAMAMLANDI (1)'), findsOneWidget);
+      expect(find.text('Tamamlandı (1)'), findsOneWidget);
     });
 
     testWidgets('meets a11y guidelines in light and dark', (tester) async {

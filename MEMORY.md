@@ -24,14 +24,16 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   Mobile dev flavor keeps the key in a gitignored config file.
 - 2026-12-15 — Scope: personal use by the owner only, for now (no multi-user, no store
   release planned yet).
-- 2026-12-16 — Visual world "Plaka" (impeccable skill, owner picked it from 5 sketches):
-  IWF plate colours code life areas only (iş blue, ders yellow, spor red, beslenme green,
-  kişisel gray), monochrome ink/chalk tint, system light/dark, iPhone only. Each area is its
-  own card stack (never mixed); tapping opens it. System SF font, heavy tabular numerals —
-  owner declined bundling Archivo. Tab bar (2026-12-17, owner's reference image): floating
-  graphite pill, Bugün raised in the middle in signal orange (owner chose orange over the
-  palette rule), Lucide icons. Source: root `DESIGN.md` + `.impeccable/design.json`;
-  product truth `PRODUCT.md`; code recipe `mobile/ai-context/standards/design-language.md`.
+- 2026-12-17 — Visual world "Pastel" replaces "Plaka" (owner: Plaka looked "8 years old"; pinned
+  a soft finance-app reference image): warm off-white ground with painted peach/rose/blue blobs,
+  translucent white glass cards (radius 28), one dark card per screen (Bugün's Sıradaki), grey labels
+  over bold numbers, each area its own pastel (iş blue, ders amber, spor coral-orange kept apart
+  from error red, beslenme green, kişisel lavender). System light/dark, iPhone only, SF font (owner
+  declined bundling Archivo), Lucide icons only. Tab bar: white pill, icons only, selected in an ink
+  circle; the orange raised Bugün button is gone (owner chose "like the image"); order Hafta ·
+  Görevler · Bugün · Spor · Daha fazla. Areas stay grouped, never mixed (owner, 2026-12-16).
+  Source: root `DESIGN.md` + `.impeccable/design.json`; product truth `PRODUCT.md`; code recipe
+  `mobile/ai-context/standards/design-language.md`.
 - 2026-12-12 — Token-saving mode and agent model policy live in `CLAUDE.md`.
 
 ## Open questions (waiting on owner)
@@ -100,7 +102,13 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   constants until settings sync (MS16 ↔ backend DR6). Local dev DB holds 26 demo records dated
   2026-12-16 (project "Tohum turu", blocks, tasks, deadlines, meals, sets) for screenshots;
   owner chose to keep them.
-- Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Plaka world →
+- Pastel redesign done 2026-12-17: new theme (style_pack, tokens, typography), core `AppBackdrop`,
+  `AppCard`, `AppAreaIcon`, `AppProgressBar`, `AppCircleButton`, `AppCheckCircle`; Bugün rebuilt
+  (greeting + date + "+" new task, dark Sıradaki card with day segments and ok pill, Alanlar card
+  with a row per area that opens in place); Görevler/Ayarlar/form inherit. Checked in the simulator
+  light/dark/XXL; impeccable finish review fixes applied. 58 tests pass. Local dev DB also holds 6
+  demo records dated 2026-12-17 (5 blocks + 1 meal; ids in the session scratchpad only).
+- Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Pastel world →
   read models if needed → deploy (after D2).
 
 ## Environment facts

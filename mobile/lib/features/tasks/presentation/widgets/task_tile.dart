@@ -1,14 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/l10n/l10n.dart';
+import 'package:planlayici/core/theme/app_typography.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
 import 'package:planlayici/core/utils/formatters.dart';
+import 'package:planlayici/core/utils/life_area.dart';
 import 'package:planlayici/core/widgets/widgets.dart';
 import 'package:planlayici/features/tasks/domain/entities/task.dart';
 import 'package:planlayici/features/tasks/domain/entities/task_priority.dart';
 import 'package:planlayici/features/tasks/presentation/models/task_labels.dart';
 
-/// One task row: complete toggle, title, area · due date (red when
-/// overdue), priority and sync markers.
+/// One task row: round complete toggle in the area colour, title,
+/// area · due date ("Gecikti" in red), priority and sync markers.
 class TaskTile extends StatelessWidget {
   const TaskTile({
     required this.task,
@@ -34,9 +36,10 @@ class TaskTile extends StatelessWidget {
     ].join(' · ');
     return AppListTile(
       onTap: onTap,
-      leading: Checkbox.adaptive(
+      leading: AppCheckCircle(
         value: task.isDone,
-        onChanged: (_) => onToggle(),
+        area: LifeArea.fromTaskArea(task.area.name),
+        onTap: onToggle,
         semanticLabel: task.isDone
             ? l10n.taskMarkUndone(task.title)
             : l10n.taskMarkDone(task.title),
@@ -44,15 +47,25 @@ class TaskTile extends StatelessWidget {
       title: Text(
         task.title,
         style: task.isDone
-            ? TextStyle(
-                decoration: TextDecoration.lineThrough,
+            ? AppTypography.struck.copyWith(
                 color: context.colors.onSurfaceVariant,
               )
             : null,
       ),
-      subtitle: Text(
-        overdue ? '$meta · ${l10n.taskOverdue}' : meta,
-        style: overdue ? TextStyle(color: context.colors.error) : null,
+      subtitle: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: meta),
+            if (overdue)
+              TextSpan(
+                text: ' · ${l10n.taskOverdue}',
+                style: TextStyle(
+                  color: context.colors.error,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+          ],
+        ),
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,

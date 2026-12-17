@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
 import 'package:planlayici/core/widgets/app_button.dart';
@@ -22,7 +23,7 @@ class AppErrorView extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(
-          Icons.error_outline,
+          LucideIcons500.circleAlert,
           size: context.tokens.iconLg,
           color: context.colors.error,
         ),

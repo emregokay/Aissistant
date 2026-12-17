@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/storage/sync_status.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
@@ -21,7 +22,7 @@ class SyncBadge extends StatelessWidget {
     SyncStatus.pending => Tooltip(
       message: pendingLabel,
       child: Icon(
-        Icons.schedule,
+        LucideIcons500.clock,
         size: context.tokens.iconSm,
         color: context.colors.onSurfaceVariant,
         semanticLabel: pendingLabel,
@@ -30,7 +31,7 @@ class SyncBadge extends StatelessWidget {
     SyncStatus.failed => Tooltip(
       message: failedLabel,
       child: Icon(
-        Icons.error_outline,
+        LucideIcons500.circleAlert,
         size: context.tokens.iconSm,
         color: context.colors.error,
         semanticLabel: failedLabel,

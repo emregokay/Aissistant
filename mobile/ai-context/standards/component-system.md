@@ -28,6 +28,12 @@ catalog is why a design-style swap is a token diff with zero widget changes
 | Mode switch | `AppSegmentedControl<T>` (`app_segmented_control.dart`) | `SegmentedButton<T>` | `segments: Map<T, String>` (2–4), `selected`, `onChanged` | `selectionClick` haptic through `AppHaptics` only |
 | Progress | `AppProgress` (`app_progress.dart`) | `CircularProgressIndicator.adaptive`, `LinearProgressIndicator` | `AppProgress.circular(size: 16 \| 24)`, `AppProgress.linear(value)` | determinate variants expose `value` semantics |
 
+As built (2026-12-17, Pastel pack): `app_card.dart` holds `AppBackdrop` (painted ground + blobs; every
+`AppScaffold` wraps in it), `AppCard` (glass surface: `child`, `onTap`), `AppAreaIcon(area:)` (soft pastel
+circle), `AppProgressBar(value:, area:)` and `AppCircleButton(icon:, label:, onPressed:)` (44 pt glass button;
+`AppCircleButton.styleOf` also styles app bar buttons). `AppCheckCircle(value:, area:, semanticLabel:, onTap:)`
+(`app_check_circle.dart`) is the round completion toggle. Catalog widgets take a `LifeArea`, never a `Color`.
+
 HARD RULE: feature code (`lib/features/**`) never instantiates a raw widget for a catalog role. Greppable
 list: `Scaffold(`, `FilledButton`, `ElevatedButton`, `OutlinedButton(`, `TextButton(`, `IconButton(`,
 `TextField(`, `TextFormField(`, `Card(`, `ListTile(`, `showModalBottomSheet(`, `showDialog(`,

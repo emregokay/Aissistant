@@ -315,5 +315,24 @@
         "type": "String"
       }
     }
-  }
+  },
+  "panelGreetMorning": "Günaydın",
+  "panelGreetDay": "İyi günler",
+  "panelGreetEvening": "İyi akşamlar",
+  "panelNext": "Sıradaki",
+  "panelAreas": "Alanlar",
+  "panelOpen": "açık",
+  "panelDayProgress": "{ok}/{total} ok",
+  "@panelDayProgress": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "panelDayUnit": "gün",
+  "panelProteinLabel": "Protein"
 }

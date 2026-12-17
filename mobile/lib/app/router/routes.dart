@@ -112,7 +112,9 @@ class PanelRoute extends GoRouteData with $PanelRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) => BlocProvider(
     create: (_) => getIt<PanelCubit>()..start(),
-    child: const PanelScreen(),
+    child: PanelScreen(
+      onAddTask: () => unawaited(const TaskNewRoute().push<void>(context)),
+    ),
   );
 }
 

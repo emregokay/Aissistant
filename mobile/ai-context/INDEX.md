@@ -1,7 +1,7 @@
 # Planlayıcı — Mobile AI Context
 
 Single-user personal weekly planner: time blocks (plan vs done), tasks and projects, a university course, a gym log with progression, nutrition and notes. · Flutter 3.47 / Dart 3.13 · package `planlayici` · iOS 15+, Android 8+ (API 26).
-Profile **enterprise** · state bloc · backend rest · design style **plaka** (custom, replaced cupertino-native 2026-12-16).
+Profile **enterprise** · state bloc · backend rest · design style **pastel** (custom, owner's reference 2026-12-17; replaced plaka, which replaced cupertino-native).
 
 ## Reading order
 
@@ -29,7 +29,7 @@ Read in order before coding.
 
 ### UI & design
 16. [standards/design-tokens.md](standards/design-tokens.md) — `ThemeData` as the single token source: `ColorScheme`, `AppTokens`, `AppStyle` slot contract
-17. [standards/design-language.md](standards/design-language.md) — the instantiated **Plaka** pack: surfaces, area colours, type slots, treatments
+17. [standards/design-language.md](standards/design-language.md) — the instantiated **Pastel** pack: surfaces, area colours, type slots, treatments
 18. [standards/design-craft.md](standards/design-craft.md) — AI-tell blocklist, hierarchy, 8-pt rhythm, density per profile, thumb zones, copy, checklist
 19. [standards/component-system.md](standards/component-system.md) — the `App*` catalog: one widget per role, wraps `material_ui`, variants not parameters
 20. [standards/screen-anatomy-and-patterns.md](standards/screen-anatomy-and-patterns.md) — seven screen types, `AppScaffold` slots, one sliver tree, refresh and pagination

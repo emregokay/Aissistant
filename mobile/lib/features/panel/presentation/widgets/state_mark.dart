@@ -31,7 +31,7 @@ class StateMark extends StatelessWidget {
         state,
         color,
         context.colors.onSurfaceVariant,
-        context.style.surface2,
+        context.colors.surface,
       ),
     );
     return Semantics(

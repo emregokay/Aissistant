@@ -1,83 +1,78 @@
 ---
 name: Planlayıcı
-description: A personal day loaded like a barbell. Competition-plate colours code life areas on a monochrome ink and chalk ground.
+description: A calm pastel glass dashboard of the day. Soft white cards float over painted colour blobs; each life area keeps its own pastel; one dark card holds the next decision.
 colors:
-  ink: "#151617"
-  chalk: "#F1F1EF"
-  ground-light: "#ECEDEE"
-  card-light: "#FFFFFF"
-  card-inset-light: "#F6F6F7"
-  hairline-light: "#D5D6D9"
-  muted-light: "#5E6064"
-  ground-dark: "#141516"
-  card-dark: "#222326"
-  card-raised-dark: "#2B2C30"
-  hairline-dark: "#34363A"
-  muted-dark: "#A3A5A8"
-  plate-work: "#1E5BD8"
-  plate-work-dark: "#2F6BEA"
-  plate-course: "#E9B500"
-  plate-course-dark: "#F4C21B"
-  plate-course-stroke: "#AD8200"
-  plate-gym: "#D72630"
-  plate-gym-dark: "#D72630"
-  plate-nutrition: "#1B7F41"
-  plate-nutrition-dark: "#23934D"
-  plate-personal: "#6B6E73"
-  plate-personal-dark: "#E6E6E3"
-  on-plate-light: "#1A1500"
-  on-plate-dark: "#FFFFFF"
-  overdue-coral: "#C4302B"
-  signal: "#F26A3A"
-  signal-deep: "#DC4A1F"
-  tab-bar-light: "#2A2B2E"
-  tab-bar-dark: "#2B2C30"
-  overdue-coral-dark: "#FF8A80"
+  ink: "#17171A"
+  chalk: "#F5F4F2"
+  ground-light: "#F4F2F0"
+  ground-dark: "#0F0F12"
+  glass-light: "#FFFFFF"
+  glass-dark: "#1C1C21"
+  muted-light: "#5C5C61"
+  muted-dark: "#9C9CA3"
+  error-light: "#BF3A32"
+  error-dark: "#FF8F87"
+  hero-top: "#26262B"
+  hero-bottom: "#141417"
+  hero-muted: "#ABABB2"
+  work-blue: "#3D6FE0"
+  work-blue-tint: "#E4ECFC"
+  course-amber: "#A87400"
+  course-amber-tint: "#FBF0D6"
+  gym-coral: "#D9582F"
+  gym-coral-tint: "#FDE7DC"
+  nutrition-green: "#238A50"
+  nutrition-green-tint: "#E0F3E7"
+  personal-lavender: "#8466D6"
+  personal-lavender-tint: "#ECE6FA"
+  work-blue-dark: "#8AACF7"
+  course-amber-dark: "#F2C14E"
+  gym-coral-dark: "#F4A07E"
+  nutrition-green-dark: "#6CCB8E"
+  personal-lavender-dark: "#BBA7F2"
 typography:
-  stamp:
+  display:
     fontFamily: "SF Pro (system)"
-    fontSize: "56px"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "-2px"
+    fontSize: "44px"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-1.4px"
     fontFeature: "tnum"
-  large-title:
+  headline:
     fontFamily: "SF Pro (system)"
-    fontSize: "32px"
-    fontWeight: 800
-    letterSpacing: "-0.5px"
-  count:
-    fontFamily: "SF Pro (system)"
-    fontSize: "24px"
-    fontWeight: 800
-    lineHeight: 1.1
+    fontSize: "30px"
+    fontWeight: 700
+    lineHeight: 1.15
     letterSpacing: "-0.6px"
-    fontFeature: "tnum"
-  hero-title:
+  headline-small:
     fontFamily: "SF Pro (system)"
-    fontSize: "20px"
-    fontWeight: 600
-    lineHeight: 1.25
-    letterSpacing: "-0.2px"
-  bar-title:
+    fontSize: "22px"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.4px"
+    fontFeature: "tnum"
+  title:
     fontFamily: "SF Pro (system)"
     fontSize: "17px"
     fontWeight: 600
-    letterSpacing: "-0.2px"
-  card-title:
-    fontFamily: "SF Pro (system)"
-    fontSize: "16px"
-    fontWeight: 600
     lineHeight: 1.25
+    letterSpacing: "-0.2px"
+  body:
+    fontFamily: "SF Pro (system)"
+    fontSize: "15px"
+    fontWeight: 400
+    letterSpacing: "0px"
   label:
     fontFamily: "SF Pro (system)"
     fontSize: "13px"
-    fontWeight: 600
+    fontWeight: 500
+    letterSpacing: "0px"
 rounded:
-  sm: "10px"
-  md: "14px"
-  lg: "18px"
-  xl: "22px"
+  sm: "12px"
+  md: "18px"
+  lg: "28px"
+  xl: "32px"
+  full: "999px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -86,123 +81,158 @@ spacing:
   xl: "24px"
   xxl: "32px"
 components:
-  next-block:
-    backgroundColor: "{colors.plate-work}"
-    textColor: "{colors.on-plate-dark}"
-    rounded: "{rounded.xl}"
-    padding: "18px 16px 18px 18px"
-  ok-button:
-    backgroundColor: "{colors.on-plate-dark}"
-    textColor: "{colors.ink}"
-    rounded: "999px"
-    size: "52px"
-  area-card:
-    backgroundColor: "{colors.card-light}"
-    textColor: "{colors.ink}"
+  glass-card:
+    backgroundColor: "{colors.glass-light}"
     rounded: "{rounded.lg}"
-    padding: "12px 16px"
-  area-card-dark:
-    backgroundColor: "{colors.card-dark}"
+    padding: "20px"
+  hero-card:
+    backgroundColor: "{colors.hero-top}"
+    textColor: "#FFFFFF"
+    rounded: "{rounded.lg}"
+    padding: "20px"
+  hero-ok-pill:
+    backgroundColor: "#FFFFFF"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    height: "50px"
+  circle-button:
+    backgroundColor: "{colors.glass-light}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    size: "44px"
+  area-icon:
+    backgroundColor: "{colors.work-blue-tint}"
+    textColor: "{colors.work-blue}"
+    rounded: "{rounded.full}"
+    size: "44px"
+  tab-bar:
+    backgroundColor: "{colors.glass-light}"
+    rounded: "{rounded.full}"
+    padding: "8px"
+    height: "64px"
+  tab-item:
+    textColor: "{colors.muted-light}"
+    rounded: "{rounded.full}"
+    size: "48px"
+  tab-item-selected:
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.chalk}"
-    rounded: "{rounded.lg}"
-    padding: "12px 16px"
-  plate-edge:
-    backgroundColor: "{colors.plate-gym}"
-    rounded: "{rounded.md}"
-    height: "7px"
-  state-mark:
-    size: "22px"
-    height: "48px"
-    width: "48px"
+    rounded: "{rounded.full}"
+    size: "48px"
 ---
 
 # Design System: Planlayıcı
 
 ## Overview
-**Creative North Star: "The Loaded Barbell"**
 
-The day is a bar loaded with plates. Each life area owns one competition-plate colour (work blue, course yellow, gym red, nutrition green, personal chalk) and its own stack of cards. Tucked cards show as plate-edge slivers, so an area's load reads before it opens. Everything else is monochrome: cool chalk-concrete ground and white cards in light, rubber-black ground and graphite cards in dark, with ink or chalk as the one interactive tint. Colour codes areas and never decorates.
+**Creative North Star: "The Pastel Daybook"**
 
-The build is iOS-native chrome (large title, native tab bar, 44-plus pt targets, SF text) carrying one loud idea. Numerals are stamped: heavy, tabular, tightly tracked system SF; words stay quiet in the same family. It rejects the category default of a grey inset list of counts with a single accent.
+A calm dashboard of one person's day. A warm off-white ground carries three large soft colour blobs (peach, rose, pale blue); every card is translucent white glass floating over them, with a wide soft shadow. Colour is not decoration: it codes the five life areas, each with its own pastel. Everything else is ink on glass. The owner pinned this look with a reference image (soft pastel finance app, 2026-12-17) after rejecting a heavy, stamped earlier look.
+
+The system follows the iPhone's light/dark setting. Dark keeps the same structure: near-black ground, dimmed blobs, graphite glass, pastels lifted to lighter tones. Type is the platform's San Francisco face only (nothing bundled); numbers are bold with tabular figures. Icons are Lucide, thin when idle and heavier when selected.
 
 **Key Characteristics:**
-- Five plate colours as area codes only; interactive tint is ink (light) or chalk (dark).
-- Plate-edge slivers under collapsed stacks, narrowing step by step.
-- Stamped tabular numerals at weight 800 for times and counts.
-- Generous radii (14 to 22), hairline 0.5 px borders, one soft shadow in light only.
-- Follows system light and dark; Reduce Motion swaps instantly.
+- Painted blobs behind translucent glass cards; no real blur.
+- One pastel per life area, used for area identification only.
+- At most one dark card per screen (the Sıradaki hero).
+- Grey small labels above bold tabular values.
+- Floating white pill tab bar, icons only.
+- iPhone only; Dynamic Type and Reduce Motion respected.
 
 ## Colors
-Monochrome ground with five saturated plate colours reserved for area identity.
+
+A warm neutral ground and ink text, with five pastels that each mean one life area.
 
 ### Primary
-- **Ink** (#151617): interactive tint and text in light. **Chalk** (#F1F1EF): the same role in dark.
+- **Ink** (#17171A): text, filled buttons, the selected tab circle. In dark, Chalk (#F5F4F2) takes this role.
 
-### Secondary (plate colours, area codes)
-- **Barbell Blue** (#1E5BD8, dark #2F6BEA): iş. Filled Sıradaki block, stack dot, plate edges.
-- **Plate Yellow** (#E9B500, dark #F4C21B): ders. Text on it is #1A1500. Strokes and marks on a card use the stronger #AD8200 in light (3:1) so the yellow stays legible.
-- **Iron Red** (#D72630 in both modes; brighter reds fail 4.5:1 for white text on the hero): spor.
-- **Gym Green** (#1B7F41, dark #23934D): beslenme.
-- **Chalk Grey** (#6B6E73, dark #E6E6E3): kişisel; appears only when it has items.
+### Secondary (life areas; strong tone / soft tint)
+- **İş Blue** (#3D6FE0 / #E4ECFC): work. Dark: #8AACF7 over a 20% tint.
+- **Ders Amber** (#A87400 / #FBF0D6): course. Dark: #F2C14E.
+- **Spor Coral** (#D9582F / #FDE7DC): gym, a coral-orange kept apart from error red. Dark: #F4A07E.
+- **Beslenme Green** (#238A50 / #E0F3E7): nutrition. Dark: #6CCB8E.
+- **Kişisel Lavender** (#8466D6 / #ECE6FA): personal. Dark: #BBA7F2.
 
 ### Neutral
-- Light: ground #ECEDEE, cards #FFFFFF, inset #F6F6F7, hairline #D5D6D9, muted text #5E6064.
-- Dark: ground #141516, cards #222326, raised #2B2C30, hairline #34363A, muted text #A3A5A8.
-- **Overdue Coral** (#C4302B, dark #FF8A80): the theme error colour, used for overdue items.
-
-### Signal (owner's choice, 2026-12-16)
-- **Signal Orange** (#F26A3A → #DC4A1F, top-to-bottom): the raised Bugün button in the tab bar, and nothing else. It is the one colour that codes no area; white glyph on it (3.4:1, icon-only).
+- **Warm Ground** (#F4F2F0 light, #0F0F12 dark): the page under the blobs.
+- **Glass** (white at 82% light, #1C1C21 at 85% dark): cards. Inner tile: white 70% / white 8%.
+- **Muted** (#5C5C61 light, #9C9CA3 dark): secondary text and idle tab icons.
+- **Hero Graphite** (#26262B to #141417 diagonal; dark #34343B to #232328): the dark Sıradaki card; muted text on it #ABABB2.
+- **Error** (#BF3A32 light, #FF8F87 dark): failures and overdue emphasis only.
+- **Blobs**: peach #FFC8B2, rose #F7C2D0, blue #C9DCF7 at 60-70% alpha in light; the same hues at 15-20% in dark.
 
 ### Named Rules
-**The Full-Ink Hero Rule.** Text on a filled hero uses the full on-colour (no alpha); hierarchy there comes from size and weight.
-
-**The Plates Only Rule.** Plate colours identify an area (dot, stack edges, hero fill, state marks); they never decorate headers, buttons or backgrounds of other things.
-**The On-Plate Text Rule.** Text on a plate fill is chosen by brightness: #1A1500 on yellow and chalk, white on blue, red, green.
+**The Area Pastel Rule.** A pastel appears only to name its life area (icon circle, progress fill, check circle, dot). Never use one as a generic accent, and never mix areas in one stack.
+**The Coral Is Not Red Rule.** Spor coral and error red must stay distinguishable; overdue states do not borrow the gym colour for meaning.
+**The One Dark Card Rule.** Only the next-block hero is dark; everything else is glass or tinted.
 
 ## Typography
-**Display and Body Font:** San Francisco (platform system font); no bundled face. Numerals are the signature: heavy, tabular, tight.
+
+**Display / Body Font:** SF Pro via the platform default (no bundled face). Weight and tabular figures carry the character, not a custom family.
 
 ### Hierarchy
-- **Stamp** (800, 56/1.0, -2 tracking, tabular): the Sıradaki time.
-- **Large title** (800, 32, -0.5): "Bugün".
-- **Count** (800, 24/1.1, -0.6, tabular): stack counts.
-- **Hero title** (600, 20/1.25): Sıradaki block title.
-- **Bar title** (600, 17): small nav bars.
-- **Card title** (600, 16/1.25): item rows.
-- **Label** (600, 13): stack labels and meta.
-
-Struck-through titles mark skipped items.
+- **Display** (700, 44px, 1.05, -1.4 tracking, tabular): the hero's block time.
+- **Headline** (700, 30px, 1.15): screen-level headings.
+- **Headline Small** (700, 22px, tabular): values and the date.
+- **Title** (600, 19/17/15px): card and row titles.
+- **Body** (400, 16/15px): item text; Small is 13px for subtitles.
+- **Label** (500-600, 12-15px): chips, pills, button text; 12px labels are tabular.
 
 ## Layout
-4 dp grid (4, 8, 12, 16, 24, 32). Page side inset 16; section gap 24; content max width 640. Card inner padding 12 by 16; hero padding 18/16/16/18. One CustomScrollView per screen with an iOS large-title bar: 44 nav bar + a 52 title line scaled by Dynamic Type. Tap targets 48 dp. Stacks sit one per area in a single column; one stack open at a time.
+
+Single column, page inset 16px, content capped at 640px wide. Spacing on a 4px grid (4, 8, 12, 16, 24, 32); gap between sections 24px; card padding 20px. Touch targets 48px minimum (tab items 48, icon circles 44). Every screen ends with a bottom inset that clears the floating tab bar. At text scale 1.2 and above, rows reflow so titles keep their width.
 
 ## Elevation & Depth
-Tonal layering first: ground, card, raised. Depth between stacks comes from plate-edge slivers, not shadow. Light cards carry one soft shadow; dark cards carry none.
 
-**Shadow Vocabulary:** light `0 1px 2px rgba(0,0,0,.08), 0 6px 16px rgba(0,0,0,.06)`. A dark shadow token exists (`0 8px 20px rgba(0,0,0,.6)`) but the stack card does not apply it.
+Depth is soft glass over colour, not borders. Cards sit on a wide, low-contrast shadow with a 0.5px light hairline edge.
+
+**Shadow Vocabulary**
+- **Card (light):** `0 1px 2px rgba(43,26,20,.04), 0 14px 40px rgba(43,26,20,.08)`.
+- **Card (dark):** `0 12px 30px rgba(0,0,0,.4)`.
+- **Tab bar:** `0 10px 30px` of the selected ink at 10%.
+
+### Named Rules
+**The Painted Glass Rule.** Translucency reads over painted radial blobs only. Never apply BackdropFilter blur.
 
 ## Shapes
-Radii 10, 14, 18, 22. Cards use 18, the hero block 22, plate edges round only their bottom corners at 14. Ok button and state marks are circles. Borders are 0.5 px hairlines.
+
+Generous and round. Cards 28px radius; sheets and dialogs 32 and 28; inner shapes 12-18; everything interactive that is small is a full circle or stadium (icon circles, check circles, ok pill, tab bar). Progress bars are 5px tall with fully rounded ends.
 
 ## Components
-**Sıradaki block.** Full-width, filled in the next item's plate colour, radius 22: 56 px stamp time, minutes-until line, title, area and project line, a 52 px round ok button top right.
-**Area stack (collapsed).** White or graphite card, radius 18: area dot and label left, large count right, the top item row, then up to three plate-edge slivers (7 px tall, inset 8, 16, 24 px per side, area colour at 100, 70, 45 percent opacity). Empty stacks show a muted line and no edges.
-**Area stack (open).** Cards lay out one under another with a 45 ms stagger over 320 ms; sibling stacks dim to 45 percent opacity over 200 ms.
-**State mark.** 22 px glyph in a 48 px target: open = ring, done = filled disc with ground-colour tick, other = ring with half fill, skipped = muted ring with strike. Open and done use the area stroke colour.
-**Tab bar.** A floating graphite pill (#2A2B2E light, #2B2C30 dark with a 0.5 px #3A3C41 hairline), 64 tall, 16 side insets, resting above the home indicator with a soft shadow (`0 8px 24px`). Order: Hafta, Görevler, Bugün, Spor, Daha fazla. Bugün sits in the middle as a raised 56 px Signal Orange circle with an orange glow (`0 6px 18px`). Side tabs: Lucide icon (300 weight idle, 500 selected) over an 11 px label; selected white, idle #A3A5A8. Labels ignore Dynamic Type, as iOS tab bars do. Content scrolls under the pill; every tab screen ends with room for it.
-**Icons.** Lucide (`lucide_icons_flutter`), one set across the app: thin 300 weight for idle chrome, 500 for selected and for small in-card glyphs (chevrons, the rising arrow).
+
+### Glass Card
+Translucent white (graphite in dark), 28px radius, 0.5px light edge, soft shadow, 20px padding. Optional tap makes the whole card an ink-splash target. Section cards divide rows with inset hairlines.
+
+### Hero Card (Sıradaki)
+The one dark card: diagonal graphite gradient, same 28px radius, white text, muted grey label. Holds an area chip and relative-time chip (soft white-12% stadiums), a 44px tabular time, title, a segmented day-progress strip, and a full-width white ok pill (50px, ink text, check icon).
+
+### Area Row and Icon
+44px soft-tint circle holding a 20px Lucide glyph in the strong tone; grey subtitle, bold tabular value at right, thin pastel progress bar under. Tapping expands the area's items in place (320ms ease-out-cubic, 45ms stagger, chevron turns); one area open at a time.
+
+### Check Circle
+24px circle in the area's strong tone: 2px outline when open, filled with a check when done; 48px tap area.
+
+### Circle Button
+44px glass circle with 0.5px edge, ink icon; used for header actions such as new task.
+
+### Tab Bar
+White glass pill floating above the bottom inset (bar 64px, 8px padding, 48px circular items), icons only. Visual order: Hafta, Görevler, Bugün, Spor, Daha fazla. Selected item is an ink circle with a chalk, heavier icon; idle icons are thin and muted. Selection triggers a light haptic; it ignores text scaling.
+
+### Buttons
+Filled buttons are ink pills (50px minimum height); snackbars invert (ink on light, chalk on dark).
 
 ## Do's and Don'ts
+
 ### Do:
-- **Do** use plate colours only to code the five life areas.
-- **Do** set times and counts in tabular 800-weight SF.
-- **Do** show an area's load as plate-edge slivers under its collapsed stack.
-- **Do** use #AD8200 for yellow strokes on light cards.
-- **Do** read spacing and radii from tokens (4 dp grid, 10 to 22).
+- **Do** take every colour, radius and space from the theme tokens (AppTokens, AppStyle); features never type a literal.
+- **Do** keep each life area in its own stack and in its own pastel.
+- **Do** use Lucide icons only, thin idle and heavier selected.
+- **Do** use bold tabular SF numerals under grey labels for values.
+- **Do** swap animations to instant under Reduce Motion.
+
 ### Don't:
-- **Don't** mix areas in one stack or tint chrome with an area colour.
-- **Don't** use a hue accent for buttons or tabs; the tint is ink or chalk. The single exception is the Signal Orange Bugün button.
-- **Don't** mix icon sets; Lucide only.
-- **Don't** add eyebrows or kickers above titles, or glyph-style decoration.
-- **Don't** apply shadows in dark; layer with tone.
-- **Don't** animate when Reduce Motion is on.
+- **Don't** add BackdropFilter blur; paint blobs instead.
+- **Don't** put a second dark card on a screen.
+- **Don't** use Material or Cupertino glyphs, or bundle a display font.
+- **Don't** use area pastels as generic accents, or coral where error red is meant.
+- **Don't** return to the heavy stamped look, competition-plate colours, or a coloured raised tab.

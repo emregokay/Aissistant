@@ -1,265 +1,125 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T00:00:00Z",
+  "generatedAt": "2026-12-17T00:00:00Z",
   "title": "Design System: Planlayıcı",
   "extensions": {
     "colorMeta": {
-      "ink": {
-        "role": "primary",
-        "displayName": "Ink",
-        "canonical": "#151617",
-        "tonalRamp": [
-          "#151617",
-          "#2B2C2E",
-          "#424446",
-          "#5E6064",
-          "#85878B",
-          "#AEB0B3",
-          "#D5D6D9",
-          "#F1F1EF"
-        ]
-      },
-      "chalk": {
-        "role": "primary",
-        "displayName": "Chalk",
-        "canonical": "#F1F1EF",
-        "tonalRamp": [
-          "#151617",
-          "#2B2C2E",
-          "#424446",
-          "#5E6064",
-          "#85878B",
-          "#AEB0B3",
-          "#D5D6D9",
-          "#F1F1EF"
-        ]
-      },
-      "plate-work": {
-        "role": "secondary",
-        "displayName": "Barbell Blue",
-        "canonical": "#1E5BD8",
-        "tonalRamp": [
-          "#0B1F4D",
-          "#12337F",
-          "#1A47B0",
-          "#1E5BD8",
-          "#4F80E3",
-          "#86A5EC",
-          "#BBCCF4",
-          "#E6EDFB"
-        ]
-      },
-      "plate-course": {
-        "role": "secondary",
-        "displayName": "Plate Yellow",
-        "canonical": "#E9B500",
-        "tonalRamp": [
-          "#4D3B00",
-          "#7A5F00",
-          "#AD8200",
-          "#E9B500",
-          "#F4C21B",
-          "#F8D55E",
-          "#FBE7A3",
-          "#FEF6D9"
-        ]
-      },
-      "plate-gym": {
-        "role": "secondary",
-        "displayName": "Iron Red",
-        "canonical": "#D72630",
-        "tonalRamp": [
-          "#4D0A0F",
-          "#7D1119",
-          "#AD1822",
-          "#D72630",
-          "#E0313B",
-          "#EC7B82",
-          "#F4B5B9",
-          "#FBE4E5"
-        ]
-      },
-      "plate-nutrition": {
-        "role": "secondary",
-        "displayName": "Gym Green",
-        "canonical": "#1B7F41",
-        "tonalRamp": [
-          "#07260F",
-          "#0E4224",
-          "#145F31",
-          "#1B7F41",
-          "#23934D",
-          "#5DB67F",
-          "#A0D6B3",
-          "#DDF1E5"
-        ]
-      },
-      "plate-personal": {
-        "role": "secondary",
-        "displayName": "Chalk Grey",
-        "canonical": "#6B6E73",
-        "tonalRamp": [
-          "#1E1F21",
-          "#37393C",
-          "#505256",
-          "#6B6E73",
-          "#8E9094",
-          "#B3B5B8",
-          "#D5D6D9",
-          "#E6E6E3"
-        ]
-      },
-      "overdue-coral": {
-        "role": "neutral",
-        "displayName": "Overdue Coral",
-        "canonical": "#C4302B",
-        "tonalRamp": [
-          "#4A0E0C",
-          "#7A1814",
-          "#A32420",
-          "#C4302B",
-          "#E0605B",
-          "#FF8A80",
-          "#FFBDB7",
-          "#FFE6E3"
-        ]
-      }
+      "ink": {"role": "primary", "displayName": "Ink", "canonical": "#17171A", "tonalRamp": ["#17171A", "#2E2E32", "#47474C", "#5C5C61", "#85858A", "#B0B0B4", "#D8D8DB", "#F5F4F2"]},
+      "chalk": {"role": "primary", "displayName": "Chalk", "canonical": "#F5F4F2", "tonalRamp": ["#2A2A2C", "#47474A", "#6B6B6E", "#98989B", "#BDBDBF", "#D8D8D9", "#EAEAE9", "#F5F4F2"]},
+      "ground-light": {"role": "neutral", "displayName": "Warm Ground", "canonical": "#F4F2F0", "tonalRamp": ["#3A3836", "#585553", "#787472", "#9C9895", "#BDB9B6", "#D6D2CF", "#E8E5E2", "#F4F2F0"]},
+      "ground-dark": {"role": "neutral", "displayName": "Night Ground", "canonical": "#0F0F12", "tonalRamp": ["#0F0F12", "#1C1C21", "#2A2A30", "#3A3A41", "#55555C", "#7A7A82", "#9C9CA3", "#C8C8CC"]},
+      "glass-light": {"role": "neutral", "displayName": "Glass", "canonical": "#FFFFFF", "tonalRamp": ["#6E6E70", "#8A8A8C", "#A6A6A8", "#C0C0C2", "#D6D6D8", "#E8E8E9", "#F4F4F5", "#FFFFFF"]},
+      "hero-top": {"role": "neutral", "displayName": "Hero Graphite", "canonical": "#26262B", "tonalRamp": ["#141417", "#1B1B1F", "#26262B", "#34343B", "#4C4C54", "#6E6E76", "#ABABB2", "#D4D4D8"]},
+      "error-light": {"role": "error", "displayName": "Error Red", "canonical": "#BF3A32", "tonalRamp": ["#4A1511", "#701F1A", "#962A24", "#BF3A32", "#D96A63", "#EB9A94", "#F6C7C4", "#FBE9E8"]},
+      "work-blue": {"role": "secondary", "displayName": "İş Blue", "canonical": "#3D6FE0", "tonalRamp": ["#14264F", "#1E3B80", "#2B54B8", "#3D6FE0", "#6F94EA", "#9DB6F1", "#C7D6F7", "#E4ECFC"]},
+      "course-amber": {"role": "secondary", "displayName": "Ders Amber", "canonical": "#A87400", "tonalRamp": ["#3D2A00", "#664600", "#8A5F00", "#A87400", "#D19A1F", "#E6BE5C", "#F3DB9E", "#FBF0D6"]},
+      "gym-coral": {"role": "secondary", "displayName": "Spor Coral", "canonical": "#D9582F", "tonalRamp": ["#4A1D0E", "#7A3017", "#AB4425", "#D9582F", "#E5825F", "#EEA78D", "#F7CDBD", "#FDE7DC"]},
+      "nutrition-green": {"role": "secondary", "displayName": "Beslenme Green", "canonical": "#238A50", "tonalRamp": ["#0B3320", "#125234", "#1B6F44", "#238A50", "#4FAA76", "#85C8A0", "#BCE2CB", "#E0F3E7"]},
+      "personal-lavender": {"role": "secondary", "displayName": "Kişisel Lavender", "canonical": "#8466D6", "tonalRamp": ["#2D2352", "#463784", "#614CB0", "#8466D6", "#A48BE3", "#C2B0EC", "#DDD2F5", "#ECE6FA"]}
     },
     "typographyMeta": {
-      "stamp": {
-        "displayName": "Stamp",
-        "purpose": "Sıradaki time; heavy tabular numerals."
-      },
-      "large-title": {
-        "displayName": "Large title",
-        "purpose": "Screen title."
-      },
-      "count": {
-        "displayName": "Count",
-        "purpose": "Stack counts."
-      },
-      "hero-title": {
-        "displayName": "Hero title",
-        "purpose": "Sıradaki block title."
-      },
-      "bar-title": {
-        "displayName": "Bar title",
-        "purpose": "Small nav bar title."
-      },
-      "card-title": {
-        "displayName": "Card title",
-        "purpose": "Item rows."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Stack labels and meta."
-      }
+      "display": {"displayName": "Display", "purpose": "The hero's block time only; bold tabular SF."},
+      "headline": {"displayName": "Headline", "purpose": "Screen-level headings."},
+      "headline-small": {"displayName": "Headline Small", "purpose": "Date and bold values."},
+      "title": {"displayName": "Title", "purpose": "Card and row titles."},
+      "body": {"displayName": "Body", "purpose": "Item text and grey subtitles."},
+      "label": {"displayName": "Label", "purpose": "Chips, pills and button text."}
     },
     "shadows": [
-      {
-        "name": "card-light",
-        "value": "0 1px 2px rgba(0,0,0,0.08), 0 6px 16px rgba(0,0,0,0.06)",
-        "purpose": "Stack card in light only."
-      },
-      {
-        "name": "raised-dark",
-        "value": "0 8px 20px rgba(0,0,0,0.6)",
-        "purpose": "Token defined; not applied on stack cards."
-      }
+      {"name": "card-light", "value": "0 1px 2px rgba(43,26,20,0.04), 0 14px 40px rgba(43,26,20,0.08)", "purpose": "Glass and hero cards, light mode."},
+      {"name": "card-dark", "value": "0 12px 30px rgba(0,0,0,0.4)", "purpose": "Glass and hero cards, dark mode."},
+      {"name": "tab-bar", "value": "0 10px 30px rgba(23,23,26,0.10)", "purpose": "Floating tab bar pill."}
     ],
     "motion": [
-      {
-        "name": "expand",
-        "value": "320ms easeOutCubic",
-        "purpose": "Stack opens or closes."
-      },
-      {
-        "name": "stagger",
-        "value": "45ms per card",
-        "purpose": "Cards lay out one under another."
-      },
-      {
-        "name": "dim",
-        "value": "200ms to 45% opacity",
-        "purpose": "Sibling stacks recede."
-      },
-      {
-        "name": "skeleton-delay",
-        "value": "200ms",
-        "purpose": "Skeleton never appears sooner."
-      }
+      {"name": "ease-out", "value": "cubic-bezier(0.33, 1, 0.68, 1)", "purpose": "All transitions (easeOutCubic)."},
+      {"name": "dim", "value": "200ms", "purpose": "Tab selection and state fades."},
+      {"name": "expand", "value": "320ms", "purpose": "Area row expanding its items in place."},
+      {"name": "stagger", "value": "45ms", "purpose": "Delay between rising item rows."},
+      {"name": "skeleton-delay", "value": "200ms", "purpose": "Skeleton appears only after this wait."},
+      {"name": "reduce-motion", "value": "0ms", "purpose": "All durations collapse when animations are disabled."}
     ],
     "breakpoints": []
   },
   "components": [
     {
-      "name": "Sıradaki block",
+      "name": "Glass Card",
       "kind": "card",
-      "refersTo": "next-block",
-      "description": "Next item, filled in its area colour.",
-      "html": "<div class=\"ds-next\"><div><div class=\"ds-t\">14:30</div><div class=\"ds-m\">42 dk sonra</div><div class=\"ds-h\">Ortak toplantısı</div></div><button class=\"ds-ok\">ok</button></div>",
-      "css": ".ds-next{display:flex;justify-content:space-between;background:#1E5BD8;color:#fff;border-radius:22px;padding:18px 16px 18px 18px;font-family:-apple-system,system-ui,sans-serif}.ds-t{font-size:56px;font-weight:800;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums}.ds-m{font-size:13px;font-weight:600;opacity:.82}.ds-h{font-size:20px;font-weight:600;margin-top:12px}.ds-ok{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#151617;font-weight:800;cursor:pointer}.ds-ok:hover{opacity:.9}.ds-ok:focus-visible{outline:2px solid #fff;outline-offset:2px}.ds-ok:active{transform:scale(.96)}"
+      "refersTo": "glass-card",
+      "description": "Translucent white card with hairline edge and wide soft shadow.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-label\">Alanlar</div><div class=\"ds-value\">5 alan</div></div>",
+      "css": ".ds-card{background:rgba(255,255,255,0.82);border:0.5px solid rgba(255,255,255,0.7);border-radius:28px;padding:20px;box-shadow:0 1px 2px rgba(43,26,20,0.04),0 14px 40px rgba(43,26,20,0.08);font-family:-apple-system,system-ui,sans-serif;color:#17171A;width:280px}.ds-label{font-size:13px;font-weight:500;color:#5C5C61}.ds-value{font-size:22px;font-weight:700;letter-spacing:-0.4px;font-variant-numeric:tabular-nums}"
     },
     {
-      "name": "Area stack",
+      "name": "Hero Card (Sıradaki)",
       "kind": "card",
-      "refersTo": "area-card",
-      "description": "Collapsed stack with plate-edge slivers.",
-      "html": "<div class=\"ds-stack\"><div class=\"ds-card\"><span class=\"ds-dot\"></span><span class=\"ds-l\">Spor</span><span class=\"ds-c\">4</span></div><div class=\"ds-e1\"></div><div class=\"ds-e2\"></div><div class=\"ds-e3\"></div></div>",
-      "css": ".ds-stack{font-family:-apple-system,system-ui,sans-serif;width:300px}.ds-card{display:flex;align-items:center;gap:8px;background:#fff;color:#151617;border-radius:18px;padding:12px 16px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.06);cursor:pointer}.ds-card:hover{background:#F6F6F7}.ds-card:focus-visible{outline:2px solid #151617}.ds-card:active{transform:scale(.99)}.ds-dot{width:10px;height:10px;border-radius:50%;background:#D72630}.ds-l{font-size:13px;font-weight:600;flex:1}.ds-c{font-size:24px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums}.ds-e1,.ds-e2,.ds-e3{height:7px;border-radius:0 0 14px 14px;background:#D72630}.ds-e1{margin:0 8px}.ds-e2{margin:0 16px;opacity:.7}.ds-e3{margin:0 24px;opacity:.45}"
+      "refersTo": "hero-card",
+      "description": "The one dark card per screen, with the ok pill.",
+      "html": "<div class=\"ds-hero\"><div class=\"ds-hl\">Sıradaki</div><div class=\"ds-time\">14:30</div><div class=\"ds-title\">Sunum hazırlığı</div><button class=\"ds-ok\">ok</button></div>",
+      "css": ".ds-hero{background:linear-gradient(135deg,#26262B,#141417);border-radius:28px;padding:20px;width:280px;color:#fff;font-family:-apple-system,system-ui,sans-serif;box-shadow:0 14px 40px rgba(43,26,20,0.08)}.ds-hl{font-size:13px;font-weight:500;color:#ABABB2}.ds-time{font-size:44px;font-weight:700;line-height:1.05;letter-spacing:-1.4px;font-variant-numeric:tabular-nums}.ds-title{font-size:19px;font-weight:600;margin:8px 0 16px}.ds-ok{width:100%;height:50px;border:0;border-radius:999px;background:#fff;color:#17171A;font-size:15px;font-weight:700;cursor:pointer}.ds-ok:hover{background:#F4F2F0}.ds-ok:focus-visible{outline:2px solid #fff;outline-offset:2px}.ds-ok:active{opacity:.85}"
     },
     {
-      "name": "State marks",
+      "name": "Area Row",
       "kind": "custom",
-      "refersTo": "state-mark",
-      "description": "Ring, filled, half, struck.",
-      "html": "<div class=\"ds-marks\"><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"9.5\" fill=\"none\" stroke=\"#1E5BD8\" stroke-width=\"2.2\"/></svg><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"10.5\" fill=\"#1E5BD8\"/><path d=\"M7 11l2 3 6-5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"9.5\" fill=\"none\" stroke=\"#1E5BD8\" stroke-width=\"2.2\"/><path d=\"M11 1.5a9.5 9.5 0 0 1 0 19z\" fill=\"#1E5BD8\"/></svg><svg width=\"22\" height=\"22\"><circle cx=\"11\" cy=\"11\" r=\"9.5\" fill=\"none\" stroke=\"#5E6064\" stroke-width=\"2.2\"/><path d=\"M5 17L17 5\" stroke=\"#5E6064\" stroke-width=\"2.2\"/></svg></div>",
-      "css": ".ds-marks{display:flex;gap:16px;padding:13px;cursor:pointer}.ds-marks svg:hover{opacity:.8}"
+      "refersTo": "area-icon",
+      "description": "Tinted icon circle, name, grey subtitle, value and thin pastel progress bar.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-ic\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3D6FE0\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/></svg></span><div class=\"ds-mid\"><div class=\"ds-top\"><b>İş</b><b class=\"ds-n\">3/5</b></div><div class=\"ds-sub\">2 kaldı</div><div class=\"ds-track\"><i></i></div></div></div>",
+      "css": ".ds-row{display:flex;gap:12px;align-items:flex-start;width:280px;font-family:-apple-system,system-ui,sans-serif;color:#17171A}.ds-ic{width:44px;height:44px;border-radius:50%;background:#E4ECFC;display:grid;place-items:center;flex:none}.ds-mid{flex:1}.ds-top{display:flex;justify-content:space-between;font-size:15px;font-weight:600}.ds-n{font-size:17px;font-variant-numeric:tabular-nums}.ds-sub{font-size:13px;color:#5C5C61;margin:2px 0 8px}.ds-track{height:5px;border-radius:5px;background:#E4ECFC}.ds-track i{display:block;height:100%;width:60%;border-radius:5px;background:#3D6FE0}"
     },
     {
-      "name": "Tab bar",
-      "kind": "navigation",
+      "name": "Check Circle",
+      "kind": "custom",
+      "refersTo": "area-icon",
+      "description": "Task completion mark in the area's strong tone.",
+      "html": "<button class=\"ds-chk\" aria-label=\"Tamamla\"></button>",
+      "css": ".ds-chk{width:24px;height:24px;border-radius:50%;border:2px solid #238A50;background:transparent;cursor:pointer;padding:0}.ds-chk:hover{background:#E0F3E7}.ds-chk:focus-visible{outline:2px solid #17171A;outline-offset:3px}.ds-chk:active{background:#238A50}"
+    },
+    {
+      "name": "Circle Button",
+      "kind": "button",
+      "refersTo": "circle-button",
+      "description": "44px glass round icon button for a screen's own action.",
+      "html": "<button class=\"ds-cb\" aria-label=\"Yeni görev\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#17171A\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 12h14M12 5v14\"/></svg></button>",
+      "css": ".ds-cb{width:44px;height:44px;border-radius:50%;border:0.5px solid rgba(255,255,255,0.7);background:rgba(255,255,255,0.82);box-shadow:0 14px 40px rgba(43,26,20,0.08);display:grid;place-items:center;cursor:pointer}.ds-cb:hover{background:#fff}.ds-cb:focus-visible{outline:2px solid #17171A;outline-offset:2px}.ds-cb:active{transform:scale(.96)}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
       "refersTo": "tab-bar",
-      "description": "Floating graphite pill; Bugün raised in the middle as a Signal Orange circle; Lucide icons.",
-      "html": "<nav class=\"ds-tab\"><span>Hafta</span><span>Görevler</span><b class=\"ds-home\"></b><span>Spor</span><span>Daha fazla</span></nav>",
-      "css": ".ds-tab{display:flex;align-items:center;justify-content:space-around;height:64px;margin:0 16px;padding:0 8px;border-radius:32px;background:#2A2B2E;color:#A3A5A8;font:500 11px -apple-system,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2)}.ds-home{width:56px;height:56px;border-radius:50%;background:linear-gradient(#F26A3A,#DC4A1F);box-shadow:0 6px 18px rgba(229,83,42,.4)}"
+      "description": "Floating white glass pill, icons only, selected in an ink circle.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-t\" aria-label=\"Hafta\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"2\"/><path d=\"M3 9h18M8 2v4M16 2v4\"/></svg></button><button class=\"ds-t ds-sel\" aria-label=\"Bugün\" aria-current=\"page\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2\"/></svg></button></nav>",
+      "css": ".ds-tabs{display:inline-flex;gap:8px;padding:8px;border-radius:999px;background:rgba(255,255,255,0.95);border:0.5px solid rgba(255,255,255,0.7);box-shadow:0 10px 30px rgba(23,23,26,0.10)}.ds-t{width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:#5C5C61;display:grid;place-items:center;cursor:pointer;transition:background .2s cubic-bezier(.33,1,.68,1)}.ds-t:hover{background:rgba(23,23,26,0.06)}.ds-t:focus-visible{outline:2px solid #17171A;outline-offset:2px}.ds-t:active{opacity:.8}.ds-sel{background:#17171A;color:#F5F4F2}.ds-sel:hover{background:#17171A}"
     }
   ],
   "narrative": {
-    "northStar": "The Loaded Barbell",
-    "overview": "The day is a bar loaded with plates. Each life area owns one competition-plate colour (work blue, course yellow, gym red, nutrition green, personal chalk) and its own stack of cards. Tucked cards show as plate-edge slivers, so an area's load reads before it opens. Everything else is monochrome, with ink or chalk as the one interactive tint. Colour codes areas and never decorates.",
+    "northStar": "The Pastel Daybook",
+    "overview": "A calm dashboard of one person's day. A warm off-white ground carries three large soft colour blobs (peach, rose, pale blue); every card is translucent white glass floating over them, with a wide soft shadow. Colour is not decoration: it codes the five life areas, each with its own pastel. Everything else is ink on glass. The owner pinned this look with a reference image (soft pastel finance app, 2026-12-17) after rejecting a heavy, stamped earlier look.",
     "keyCharacteristics": [
-      "Five plate colours as area codes only; interactive tint is ink (light) or chalk (dark).",
-      "Plate-edge slivers under collapsed stacks, narrowing step by step.",
-      "Stamped tabular numerals at weight 800 for times and counts.",
-      "Generous radii (14 to 22), hairline 0.5 px borders, one soft shadow in light only.",
-      "Follows system light and dark; Reduce Motion swaps instantly."
+      "Painted blobs behind translucent glass cards; no real blur.",
+      "One pastel per life area, used for area identification only.",
+      "At most one dark card per screen (the Sıradaki hero).",
+      "Grey small labels above bold tabular values.",
+      "Floating white pill tab bar, icons only.",
+      "iPhone only; Dynamic Type and Reduce Motion respected."
     ],
     "rules": [
-      {
-        "name": "The Plates Only Rule",
-        "body": "Plate colours identify an area (dot, stack edges, hero fill, state marks); they never decorate headers, buttons or backgrounds of other things.",
-        "section": "colors"
-      },
-      {
-        "name": "The On-Plate Text Rule",
-        "body": "Text on a plate fill is chosen by brightness: #1A1500 on yellow and chalk, white on blue, red, green.",
-        "section": "colors"
-      }
+      {"name": "The Area Pastel Rule", "body": "A pastel appears only to name its life area (icon circle, progress fill, check circle, dot). Never use one as a generic accent, and never mix areas in one stack.", "section": "colors"},
+      {"name": "The Coral Is Not Red Rule", "body": "Spor coral and error red must stay distinguishable; overdue states do not borrow the gym colour for meaning.", "section": "colors"},
+      {"name": "The One Dark Card Rule", "body": "Only the next-block hero is dark; everything else is glass or tinted.", "section": "colors"},
+      {"name": "The Painted Glass Rule", "body": "Translucency reads over painted radial blobs only. Never apply BackdropFilter blur.", "section": "elevation"}
     ],
     "dos": [
-      "Do use plate colours only to code the five life areas.",
-      "Do set times and counts in tabular 800-weight SF.",
-      "Do show an area's load as plate-edge slivers under its collapsed stack.",
-      "Do use #AD8200 for yellow strokes on light cards.",
-      "Do read spacing and radii from tokens (4 dp grid, 10 to 22)."
+      "Do take every colour, radius and space from the theme tokens (AppTokens, AppStyle); features never type a literal.",
+      "Do keep each life area in its own stack and in its own pastel.",
+      "Do use Lucide icons only, thin idle and heavier selected.",
+      "Do use bold tabular SF numerals under grey labels for values.",
+      "Do swap animations to instant under Reduce Motion."
     ],
     "donts": [
-      "Don't mix areas in one stack or tint chrome with an area colour.",
-      "Don't use a hue accent for buttons or tabs; the tint is ink or chalk.",
-      "Don't add eyebrows or kickers above titles, or glyph-style decoration.",
-      "Don't apply shadows in dark; layer with tone.",
-      "Don't animate when Reduce Motion is on."
+      "Don't add BackdropFilter blur; paint blobs instead.",
+      "Don't put a second dark card on a screen.",
+      "Don't use Material or Cupertino glyphs, or bundle a display font.",
+      "Don't use area pastels as generic accents, or coral where error red is meant.",
+      "Don't return to the heavy stamped look, competition-plate colours, or a coloured raised tab."
     ]
   }
 }

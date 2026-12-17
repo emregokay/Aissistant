@@ -21,8 +21,9 @@ final class AppSpacing {
   final double xxl;
 }
 
-/// Competition-plate colours, one per life area (IWF: 20 kg blue, 15 kg
-/// yellow, 25 kg red, 10 kg green, 5 kg white). They code areas only.
+/// One pastel per life area: [of] is the strong tone (icons, progress
+/// fill, marks; ≥ 3:1 on its tint and on a card), [tint] the soft circle
+/// and track behind it. Area colours code areas only.
 @immutable
 final class AreaColors {
   const AreaColors({
@@ -31,31 +32,37 @@ final class AreaColors {
     required this.gym,
     required this.nutrition,
     required this.personal,
-    required this.onLight,
-    required this.onDark,
-    required this.courseStroke,
+    required this.workTint,
+    required this.courseTint,
+    required this.gymTint,
+    required this.nutritionTint,
+    required this.personalTint,
   });
 
   static const light = AreaColors(
-    work: Color(0xFF1E5BD8),
-    course: Color(0xFFE9B500),
-    gym: Color(0xFFD72630),
-    nutrition: Color(0xFF1B7F41),
-    personal: Color(0xFF6B6E73),
-    onLight: Color(0xFF1A1500),
-    onDark: Color(0xFFFFFFFF),
-    courseStroke: Color(0xFFAD8200),
+    work: Color(0xFF3D6FE0),
+    course: Color(0xFFA87400),
+    gym: Color(0xFFD9582F),
+    nutrition: Color(0xFF238A50),
+    personal: Color(0xFF8466D6),
+    workTint: Color(0xFFE4ECFC),
+    courseTint: Color(0xFFFBF0D6),
+    gymTint: Color(0xFFFDE7DC),
+    nutritionTint: Color(0xFFE0F3E7),
+    personalTint: Color(0xFFECE6FA),
   );
 
   static const dark = AreaColors(
-    work: Color(0xFF2F6BEA),
-    course: Color(0xFFF4C21B),
-    gym: Color(0xFFD72630), // brighter reds fail white text (4.5:1)
-    nutrition: Color(0xFF23934D),
-    personal: Color(0xFFE6E6E3),
-    onLight: Color(0xFF1A1500),
-    onDark: Color(0xFFFFFFFF),
-    courseStroke: Color(0xFFF4C21B),
+    work: Color(0xFF8AACF7),
+    course: Color(0xFFF2C14E),
+    gym: Color(0xFFF4A07E),
+    nutrition: Color(0xFF6CCB8E),
+    personal: Color(0xFFBBA7F2),
+    workTint: Color(0x338AACF7),
+    courseTint: Color(0x33F2C14E),
+    gymTint: Color(0x33F4A07E),
+    nutritionTint: Color(0x336CCB8E),
+    personalTint: Color(0x33BBA7F2),
   );
 
   final Color work;
@@ -63,13 +70,11 @@ final class AreaColors {
   final Color gym;
   final Color nutrition;
   final Color personal;
-
-  /// Yellow strong enough (≥ 3:1) for lines and marks on a card.
-  final Color courseStroke;
-
-  /// Text on a light plate (yellow, chalk) / on a dark plate.
-  final Color onLight;
-  final Color onDark;
+  final Color workTint;
+  final Color courseTint;
+  final Color gymTint;
+  final Color nutritionTint;
+  final Color personalTint;
 
   Color of(LifeArea a) => switch (a) {
     LifeArea.work => work,
@@ -79,66 +84,90 @@ final class AreaColors {
     LifeArea.personal => personal,
   };
 
-  /// The area colour for strokes and small marks on a card surface.
-  Color stroke(LifeArea a) => a == LifeArea.course ? courseStroke : of(a);
-
-  /// Foreground for text placed ON the area colour.
-  Color on(LifeArea a) =>
-      ThemeData.estimateBrightnessForColor(of(a)) == Brightness.light
-      ? onLight
-      : onDark;
+  Color tint(LifeArea a) => switch (a) {
+    LifeArea.work => workTint,
+    LifeArea.course => courseTint,
+    LifeArea.gym => gymTint,
+    LifeArea.nutrition => nutritionTint,
+    LifeArea.personal => personalTint,
+  };
 }
 
-/// The floating tab bar: a graphite pill in both modes, chalk for the
-/// active tab, and signal orange for the raised Bugün button only (owner's
-/// choice, 2026-12-16) — the one colour that codes no area.
+/// The glass world's fixed colours: the backdrop blobs, the dark hero card
+/// and the floating tab bar.
 @immutable
 final class ChromeColors {
   const ChromeColors({
+    required this.blobPeach,
+    required this.blobRose,
+    required this.blobBlue,
+    required this.cardEdge,
+    required this.heroTop,
+    required this.heroBottom,
+    required this.heroEdge,
+    required this.onHero,
+    required this.onHeroMuted,
+    required this.heroChip,
     required this.bar,
-    required this.barBorder,
-    required this.barShadow,
-    required this.active,
+    required this.barEdge,
+    required this.selected,
+    required this.onSelected,
     required this.idle,
-    required this.signal,
-    required this.signalDeep,
-    required this.signalGlow,
-    required this.onSignal,
   });
 
   static const light = ChromeColors(
-    bar: Color(0xFF2A2B2E),
-    barBorder: Color(0x00000000),
-    barShadow: Color(0x33000000),
-    active: Color(0xFFFFFFFF),
-    idle: Color(0xFFA3A5A8),
-    signal: Color(0xFFF26A3A),
-    signalDeep: Color(0xFFDC4A1F),
-    signalGlow: Color(0x66E5532A),
-    onSignal: Color(0xFFFFFFFF),
+    blobPeach: Color(0xB3FFC8B2),
+    blobRose: Color(0x99F7C2D0),
+    blobBlue: Color(0xA6C9DCF7),
+    cardEdge: Color(0xB3FFFFFF),
+    heroTop: Color(0xFF26262B),
+    heroBottom: Color(0xFF141417),
+    heroEdge: Color(0x00000000),
+    onHero: Color(0xFFFFFFFF),
+    onHeroMuted: Color(0xFFABABB2),
+    heroChip: Color(0x1FFFFFFF),
+    bar: Color(0xF2FFFFFF),
+    barEdge: Color(0xB3FFFFFF),
+    selected: Color(0xFF17171A),
+    onSelected: Color(0xFFFFFFFF),
+    idle: Color(0xFF5C5C61),
   );
 
   static const dark = ChromeColors(
-    bar: Color(0xFF2B2C30),
-    barBorder: Color(0xFF3A3C41),
-    barShadow: Color(0x99000000),
-    active: Color(0xFFFFFFFF),
-    idle: Color(0xFFA3A5A8),
-    signal: Color(0xFFF26A3A),
-    signalDeep: Color(0xFFDC4A1F),
-    signalGlow: Color(0x55E5532A),
-    onSignal: Color(0xFFFFFFFF),
+    blobPeach: Color(0x33FF9E80),
+    blobRose: Color(0x26F08AA8),
+    blobBlue: Color(0x2E7FA8F0),
+    cardEdge: Color(0x14FFFFFF),
+    heroTop: Color(0xFF34343B),
+    heroBottom: Color(0xFF232328),
+    heroEdge: Color(0x1FFFFFFF),
+    onHero: Color(0xFFFFFFFF),
+    onHeroMuted: Color(0xFFB4B4BB),
+    heroChip: Color(0x1FFFFFFF),
+    bar: Color(0xF2212126),
+    barEdge: Color(0x1AFFFFFF),
+    selected: Color(0xFFF5F4F2),
+    onSelected: Color(0xFF17171A),
+    idle: Color(0xFF9C9CA3),
   );
 
+  final Color blobPeach;
+  final Color blobRose;
+  final Color blobBlue;
+
+  /// The light hairline that gives a glass card its edge.
+  final Color cardEdge;
+  final Color heroTop;
+  final Color heroBottom;
+  final Color heroEdge;
+  final Color onHero;
+  final Color onHeroMuted;
+  final Color heroChip;
   final Color bar;
-  final Color barBorder;
-  final Color barShadow;
-  final Color active;
+  final Color barEdge;
+  final Color selected;
+  final Color onSelected;
   final Color idle;
-  final Color signal;
-  final Color signalDeep;
-  final Color signalGlow;
-  final Color onSignal;
 }
 
 /// Semantic tokens that do NOT change with the design style.
@@ -160,7 +189,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
   factory AppTokens.of(ColorScheme s) {
     final dark = s.brightness == Brightness.dark;
     return AppTokens(
-      success: dark ? const Color(0xFF81C784) : const Color(0xFF2E7D32),
+      success: dark ? const Color(0xFF6CCB8E) : const Color(0xFF1F7A47),
       warning: dark ? const Color(0xFFF5C451) : const Color(0xFF9A6700),
       areas: dark ? AreaColors.dark : AreaColors.light,
       chrome: dark ? ChromeColors.dark : ChromeColors.light,
@@ -178,7 +207,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final double minTapTarget;
   final double contentMaxWidth;
 
-  /// Side insets of inset-grouped content.
+  /// Side insets of page content.
   EdgeInsets get pageInsets => EdgeInsets.symmetric(horizontal: space.lg);
 
   /// Padding of a full-width block (forms, empty states).
@@ -187,52 +216,39 @@ class AppTokens extends ThemeExtension<AppTokens> {
   /// Vertical gap between sections.
   EdgeInsets get sectionGap => EdgeInsets.only(top: space.xl);
 
-  /// Bugün plate geometry: a tucked card's edge height, how much narrower
-  /// each deeper edge gets, the area dot, the hero ok button.
-  double get stackEdge => 7;
-  double get stackEdgeStep => space.sm;
-  double get areaDot => 10;
-  double get heroAction => 52;
+  /// Inside a glass card and the dark hero card.
+  EdgeInsets get cardInsets => EdgeInsets.all(space.lg + space.xs);
 
-  /// iOS nav bar height, and the large-title line under it (scale the
-  /// latter with the text scaler: bar = navBar + scale(largeTitle)).
-  double get navBar => 44;
-  double get largeTitle => 52;
+  /// Soft icon circle (area rows, header button) and its glyph.
+  double get iconCircle => 44;
+  double get iconGlyph => 20;
 
-  /// Floating tab bar: pill height, raised centre button and its slot.
+  /// Small dot naming an area (chips, non-actionable rows).
+  double get areaDot => 8;
+
+  /// Thin progress bar under an area row.
+  double get progressHeight => 5;
+
+  /// The hero's ok pill.
+  double get heroAction => 50;
+
+  /// Floating tab bar: pill height and one destination's circle.
   double get tabBarHeight => 64;
-  double get tabCenter => 56;
-  double get tabCenterSlot => 76;
+  double get tabItem => 48;
 
   List<BoxShadow> get tabBarShadow => [
     BoxShadow(
-      color: chrome.barShadow,
-      blurRadius: 24,
-      offset: const Offset(0, 8),
+      color: chrome.selected.withValues(alpha: 0.10),
+      blurRadius: 30,
+      offset: const Offset(0, 10),
     ),
   ];
 
-  List<BoxShadow> get tabCenterShadow => [
-    BoxShadow(
-      color: chrome.signalGlow,
-      blurRadius: 18,
-      offset: const Offset(0, 6),
-    ),
-  ];
-
-  Gradient get signalFill => LinearGradient(
-    begin: Alignment.topCenter,
-    end: Alignment.bottomCenter,
-    colors: [chrome.signal, chrome.signalDeep],
+  Gradient get heroFill => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [chrome.heroTop, chrome.heroBottom],
   );
-
-  /// Inside a Bugün card.
-  EdgeInsets get cardInsets =>
-      EdgeInsets.symmetric(horizontal: space.lg, vertical: space.md);
-
-  /// Inside the filled Sıradaki block.
-  EdgeInsets get heroInsets =>
-      EdgeInsets.fromLTRB(space.lg + 2, space.lg, space.lg, space.lg + 2);
 
   @override
   AppTokens copyWith({Color? success, Color? warning}) => AppTokens(
