@@ -5,6 +5,8 @@ import { recordMapper, type SyncEntity } from "#core/sync/sync-entity.js";
 import { taskDef } from "#modules/tasks/tasks.schema.js";
 import { timeBlockDef } from "#modules/planning/planning.schema.js";
 import { mealDef } from "#modules/nutrition/nutrition.schema.js";
+import { expenseDef } from "#modules/expenses/expenses.schema.js";
+import { zMoney } from "#core/validation/rules.js";
 import { SyncRegistry } from "#modules/sync/sync.registry.js";
 import { z } from "zod";
 
@@ -31,6 +33,17 @@ describe("recordMapper (wire formats)", () => {
     const meal = recordMapper(mealDef)({ ...row, date: new Date("2026-12-07T00:00:00Z"), meal: "lunch", text: "x",
       proteinG: { toString: () => "45.5" }, kcal: 700 });
     expect(meal.proteinG).toBe(45.5);
+    const spent = recordMapper(expenseDef)({ ...row, date: new Date("2026-12-17T00:00:00Z"), amount: { toFixed: () => "1250.50" },
+      currency: "TRY", categoryId: "c" });
+    expect(spent.amount).toBe("1250.50");
+  });
+});
+
+describe("zMoney", () => {
+  it("normalises to scale 2 and refuses numbers, zero, signs and a third fraction digit", () => {
+    expect(["12", "12.5", "0012.50", "0.01", "9999999999.99"].map((v) => zMoney.parse(v)))
+      .toEqual(["12.00", "12.50", "12.50", "0.01", "9999999999.99"]);
+    for (const bad of [12.5, "0", "0.00", "-1", "1.234", "1,5", "", "12345678901"]) expect(zMoney.safeParse(bad).success).toBe(false);
   });
 });
 

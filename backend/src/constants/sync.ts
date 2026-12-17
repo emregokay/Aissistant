@@ -6,6 +6,7 @@ export const SYNC_ENTITY_NAMES = [
   "exercise", "program_item", "workout_set",                    // workouts
   "meal", "body_measurement",                                   // nutrition
   "note",                                                       // notes
+  "expense_category", "expense",                                // expenses
 ] as const;
 export type SyncEntityName = (typeof SYNC_ENTITY_NAMES)[number];
 

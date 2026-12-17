@@ -10,7 +10,8 @@ export interface SyncRow {
 
 /** Prisma client keys of the syncable models. */
 export type SyncModel = "week" | "timeBlock" | "dailyCheckIn" | "weeklyGoal" | "task" | "project" | "courseDeadline"
-  | "courseTopic" | "exercise" | "programItem" | "workoutSet" | "meal" | "bodyMeasurement" | "note";
+  | "courseTopic" | "exercise" | "programItem" | "workoutSet" | "meal" | "bodyMeasurement" | "note" | "expenseCategory"
+  | "expense";
 
 // The delegates differ only in their field types; the generic table needs the shared columns alone.
 interface Delegate {

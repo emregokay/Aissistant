@@ -56,3 +56,9 @@ export const zInstant = z.iso.datetime({ offset: true });          // ISO 8601 w
 // A measure (kg, hours, litres, %) as a JSON number in [0, max] with at most `scale` fraction digits — never money.
 export const zMeasure = (max: number, scale: number) => z.number().min(0).max(max)
   .refine((v) => Math.abs(v * 10 ** scale - Math.round(v * 10 ** scale)) < 1e-6, { message: `En fazla ${scale} ondalık basamak.` });
+// Money as a decimal string > 0 for a Decimal(12,2) column: ≤ 10 integer and ≤ 2 fraction digits, normalised to the
+// column's scale ("012.5" → "12.50") so a re-sent value equals the stored one. Never a JSON number, never a float.
+export const zMoney = z.string().trim()
+  .regex(/^\d{1,10}(\.\d{1,2})?$/u, { message: 'Tutar en fazla 2 ondalık basamaklı bir metin olmalı (ör. "1250.50").' })
+  .transform((v) => { const [whole = "0", frac = ""] = v.split("."); return `${BigInt(whole).toString()}.${frac.padEnd(2, "0")}`; })
+  .refine((v) => v !== "0.00", { message: "Tutar sıfırdan büyük olmalı." });

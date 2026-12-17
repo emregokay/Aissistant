@@ -38,6 +38,8 @@ model User {
   meals             Meal[]
   bodyMeasurements  BodyMeasurement[]
   notes             Note[]
+  expenseCategories ExpenseCategory[]
+  expenses          Expense[]
 }
 
 // Targets from the planner's "Ayarlar" sheet, one row per user (identity owns it; PATCH /me/settings is planned).
@@ -144,7 +146,7 @@ model SyncCounter {
 // Every row: client-generated UUID v7 `id` (no default), owner `userId`, `version` (1 on create, +1 per
 // applied change), `changeSeq` (the owner's SyncCounter value of the last change: the pull cursor),
 // server `createdAt`/`updatedAt`, soft delete `deletedAt`. References between entities (projectId,
-// weekId, exerciseId) are plain uuids checked per push item by the sync module, not foreign keys.
+// weekId, exerciseId, categoryId) are plain uuids checked per push item by the sync module, not foreign keys.
 
 enum Category {
   work
@@ -257,6 +259,14 @@ enum NoteAction {
   required
   task_created
   none
+}
+
+// ISO 4217 codes on the wire as-is (standards/api-standards.md §Wire formats: money + sibling currency).
+enum Currency {
+  TRY
+  USD
+  EUR
+  GBP
 }
 
 // planning
@@ -536,6 +546,41 @@ model Note {
   updatedAt DateTime    @updatedAt
   deletedAt DateTime?
   user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+// expenses: the owner's own categories (seeded defaults, more added from the app) and spending. Money is
+// Decimal(12,2) + `currency`; it crosses the wire as a decimal string, never a JSON number.
+model ExpenseCategory {
+  id        String    @id @db.Uuid
+  userId    String    @db.Uuid
+  name      String
+  position  Int       @default(0)
+  version   Int       @default(1)
+  changeSeq BigInt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, changeSeq])
+}
+
+model Expense {
+  id         String    @id @db.Uuid
+  userId     String    @db.Uuid
+  date       DateTime  @db.Date
+  amount     Decimal   @db.Decimal(12, 2)
+  currency   Currency  @default(TRY)
+  categoryId String    @db.Uuid
+  note       String?
+  version    Int       @default(1)
+  changeSeq  BigInt
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, changeSeq])
 }

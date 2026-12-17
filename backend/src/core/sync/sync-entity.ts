@@ -10,6 +10,7 @@ export interface FieldCodec {
   dates?: readonly string[];      // @db.Date ↔ "YYYY-MM-DD"
   instants?: readonly string[];   // DateTime ↔ ISO 8601 UTC
   decimals?: readonly string[];   // Decimal ↔ JSON number (measures, never money)
+  money?: readonly string[];      // Decimal(12,2) ↔ decimal string at scale 2 ("1250.50"); written as the string
 }
 
 /**
@@ -57,7 +58,7 @@ export const recordSchema = <S extends z.ZodRawShape>(def: SyncEntityDefinition<
 /** Row → wire record: pure, the entity's mapper. */
 export function recordMapper(def: { shape: z.ZodRawShape; codec?: FieldCodec }) {
   const fields = Object.keys(def.shape);
-  const { dates = [], instants = [], decimals = [] } = def.codec ?? {};
+  const { dates = [], instants = [], decimals = [], money = [] } = def.codec ?? {};
   return (row: SyncRow): SyncRecord => {
     const out: SyncRecord = {
       id: row.id, version: row.version, createdAt: row.createdAt.toISOString(), updatedAt: row.updatedAt.toISOString(),
@@ -69,6 +70,7 @@ export function recordMapper(def: { shape: z.ZodRawShape; codec?: FieldCodec }) 
       else if (dates.includes(key)) out[key] = (value as Date).toISOString().slice(0, 10);
       else if (instants.includes(key)) out[key] = (value as Date).toISOString();
       else if (decimals.includes(key)) out[key] = Number(String(value));   // Decimal(p,s) of a measure: exact in a double
+      else if (money.includes(key)) out[key] = (value as { toFixed(digits: number): string }).toFixed(2);   // never a number
       else out[key] = value;
     }
     return out;

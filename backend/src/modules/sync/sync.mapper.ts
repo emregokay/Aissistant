@@ -3,6 +3,7 @@ import type { SyncEntityName } from "#constants/sync.js";
 import type { SyncRecord } from "#core/sync/sync-entity.js";
 import type { SyncRow } from "#db/index.js";
 import { courseRecords } from "#modules/course/index.js";
+import { expensesRecords } from "#modules/expenses/index.js";
 import { notesRecords } from "#modules/notes/index.js";
 import { nutritionRecords } from "#modules/nutrition/index.js";
 import { planningRecords } from "#modules/planning/index.js";
@@ -12,6 +13,7 @@ import type { PullResult, PushOutcome } from "./sync.service.js";
 
 const RECORDS: Record<SyncEntityName, { schema: z.ZodObject; toRecord: (row: SyncRow) => SyncRecord }> = {
   ...planningRecords, ...tasksRecords, ...courseRecords, ...workoutsRecords, ...nutritionRecords, ...notesRecords,
+  ...expensesRecords,
 };
 const entries = Object.entries(RECORDS) as [SyncEntityName, (typeof RECORDS)[SyncEntityName]][];
 const recordOf = (entity: SyncEntityName, row: SyncRow) => RECORDS[entity].toRecord(row);

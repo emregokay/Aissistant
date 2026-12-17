@@ -43,7 +43,7 @@ src/
 └── modules/
     ├── identity/       # POST auth/login, POST auth/refresh, DELETE sessions, GET me; binds SESSION_RESOLVER (SessionService),
     │                   # PERMISSION_SOURCE (AuthorizationService: every key), DETACHED_AUDIT (SecurityEventsService); bootstrapOwner
-    ├── planning/ tasks/ course/ workouts/ nutrition/ notes/
+    ├── planning/ tasks/ course/ workouts/ nutrition/ notes/ expenses/
     │                   # one module each: <d>.schema.ts (Zod entity defs), <d>.mapper.ts (record schemas), <d>.repository.ts,
     │                   # <d>.sync.ts (exported *Sync port provider), <d>.module.ts, index.ts; no routes
     ├── sync/           # GET sync/pull, POST sync/push (@Idempotent); SyncRegistry built from the six *Sync providers
@@ -125,6 +125,7 @@ One Nest module per domain (`modular-monolith`). Domain modules have no routes y
 | **workouts** | `workouts` | **live (sync):** exercise catalog, program A/B/C (seeded), workout sets; planned: progress and today's card |
 | **nutrition** | `nutrition` | **live (sync):** meals (protein, kcal), body measurements |
 | **notes** | `notes` | **live (sync):** notes by area and project, action, tags |
+| **expenses** | `expenses` | **live (sync):** spending (date, money amount + currency, category, note) and the owner's own categories |
 | **sync** | `sync` | **live:** pull (per-user change cursor, tombstones) and push (per-item transaction, `STALE_VERSION` server wins, `Idempotency-Key`); owns no table |
 
 See also: [architecture/folder-structure.md](architecture/folder-structure.md) · [architecture/request-flow.md](architecture/request-flow.md) · [database/orm-models.md](database/orm-models.md)

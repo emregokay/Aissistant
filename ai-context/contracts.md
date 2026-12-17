@@ -36,7 +36,8 @@ Wire name (`entity` in sync) is lower_snake. Every record carries the system fie
 the device), `version` (1 on create, +1 per applied change), `createdAt`, `updatedAt` (server instants),
 `deletedAt` (instant or `null`), then the fields below. `?` = nullable. Formats: date `YYYY-MM-DD`, instant
 ISO 8601 (sent with any offset, returned UTC), time `HH:MM` (`end` may be `24:00`), measures are JSON numbers
-with at most the shown fraction digits. References must name a row of the same user (alive or deleted).
+with at most the shown fraction digits; money is a decimal string at scale 2 (`"1250.50"`, never a JSON
+number), normalised on write (`"12.5"` → `"12.50"`). References must name a row of the same user (alive or deleted).
 
 | Entity | Module | Fields (defaults on create in brackets) |
 |---|---|---|
@@ -54,9 +55,13 @@ with at most the shown fraction digits. References must name a row of the same u
 | `meal` | nutrition | `date`, `meal`, `text`, `proteinG?` (1), `kcal?`, `note?` |
 | `body_measurement` | nutrition | `date`, `weightKg?` (2), `waistCm?` (1), `fatPct?` (1), `note?` |
 | `note` | notes | `date`, `area`, `projectId?` → project, `title`, `body?`, `action?`, `tags` [[]] (≤ 20 × ≤ 50 chars) |
+| `expense_category` | expenses | `name` (1–40), `position` [0] |
+| `expense` | expenses | `date`, `amount` (money, > 0, ≤ 9999999999.99), `currency` [TRY], `categoryId` → expense_category, `note?` |
 
 No uniqueness on `week.startDate` or `daily_check_in.date`: two offline devices can each create one; the
-client shows the oldest (`createdAt`) and offers to merge.
+client shows the oldest (`createdAt`) and offers to merge. `npm run seed` adds seven default `expense_category`
+rows (Yemek, Ulaşım, Şirket, Ders, Spor, Kişisel, Diğer, positions 0–6); the app adds more. Totals never mix
+currencies: the client sums each currency apart (the monthly budget counts `TRY` only).
 
 ## Enums
 
@@ -80,6 +85,7 @@ backend Prisma schema, which already referenced this section.)
 | `course_deadline.status` | `pending` `preparing` `completed` |
 | `course_topic.status` | `not_started` `studying` `done` `needs_review` |
 | `note.action` | `required` `task_created` `none` |
+| `expense.currency` | `TRY` `USD` `EUR` `GBP` (ISO 4217, upper case: the one exception to lower_snake) |
 
 ## Sync
 
@@ -126,4 +132,4 @@ push result (not an error status): `STALE_VERSION`, `VALIDATION_ERROR`, `NOT_FOU
 - Every entity carries `updatedAt` (server time) and `version`; push sends the base
   `version`, a mismatch answers `STALE_VERSION` for that item only.
 - Deletes are soft (`deletedAt`) and travel through pull like any change.
-- Seeded rows (`npm run seed`: exercise catalog, A/B/C program) are ordinary records with stable ids.
+- Seeded rows (`npm run seed`: exercise catalog, A/B/C program, default expense categories) are ordinary records with stable ids.

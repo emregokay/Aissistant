@@ -19,12 +19,12 @@ All **21 models** (and 18 enums) in `prisma/schema.prisma`, grouped by domain. O
 | `UserSettings` | The user's targets (gym days/week, protein g, kcal, water L, sleep h, load step kg), `userId` PK; defaults from the sheet's "Ayarlar"; written by `npm run seed`, route `PATCH /me/settings` planned |
 | `SecurityEvent` | Sign-in attempts (failed ones too), logout, lockout, token reuse, guard refusals of writes (`ACCESS_DENIED`); enums `SecurityEventType`, `SecurityEventResult`; retention per [../security/session-and-device-tracking.md](../security/session-and-device-tracking.md) (job not built) |
 
-## Syncable entities (14)
+## Syncable entities (16)
 
 Owned one module each, reached by the `sync` module only through the module's exported `*Sync` port
 (`#core/sync/sync-entity`). Every row: client UUID v7 `id` (no default), `userId` → `User` (cascade),
 `version`, `changeSeq` (`@@unique([userId, changeSeq])`: the pull cursor), `createdAt`, `updatedAt`,
-`deletedAt` (registered soft delete). References between them (`projectId`, `weekId`, `exerciseId`) are
+`deletedAt` (registered soft delete). References between them (`projectId`, `weekId`, `exerciseId`, `categoryId`) are
 plain uuids checked per push item for the same owner, never foreign keys: a tombstoned parent stays
 referable and an offline child never fails on order. Fields and enums: root `ai-context/contracts.md`.
 
@@ -36,6 +36,7 @@ referable and an offline child never fails on order. Fields and enums: root `ai-
 | workouts | `Exercise`, `ProgramItem`, `WorkoutSet` (catalog + A/B/C program seeded) |
 | nutrition | `Meal`, `BodyMeasurement` |
 | notes | `Note` (`tags` is `text[]`) |
+| expenses | `ExpenseCategory` (owner's own; 7 defaults seeded), `Expense` (`amount` `Decimal(12,2)` + enum `Currency` TRY/USD/EUR/GBP; on the wire a decimal string, never a number) |
 
 ## Reliability & delivery (2)
 

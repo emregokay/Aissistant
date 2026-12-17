@@ -10,7 +10,7 @@ this doc as the categorized map.
 | Category | Folder / prefix | Purpose | Examples |
 |----------|-----------------|---------|----------|
 | **Bootstrap** | `scripts/bootstrap/`, `npm run bootstrap:*` | Idempotent first-time setup: RBAC seed, config defaults, admin user | `bootstrap:owner` (the one user, from `OWNER_USERNAME` / `OWNER_PASSWORD`, argon2id via `#core/hash`) |
-| **Seed** | `scripts/seed/`, `npm run seed` | Owner's starting data — NEVER part of bootstrap | `seed` (`scripts/seed/domain.ts`): the exercise catalog and the A/B/C program of the planner sheet, after `bootstrap:owner` |
+| **Seed** | `scripts/seed/`, `npm run seed` | Owner's starting data — NEVER part of bootstrap | `seed` (`scripts/seed/domain.ts`): the exercise catalog and the A/B/C program of the planner sheet, and the default expense categories, after `bootstrap:owner` |
 | **Maintenance** | `scripts/maintenance/`, `npm run maintenance:*` | One-shot fixes, backfills, retention prunes, status reports | `maintenance:db-status`, `maintenance:backfill-*` |
 | **Sync** | `scripts/sync/`, `npm run sync:*` | Long-running external-provider synchronization (separate process) | `sync:apple:full` |
 | **Ops** | `scripts/ops/` | Server-side cron shells, data refresh, log rotation helpers | refresh + restart wrappers |
@@ -44,7 +44,8 @@ npm run maintenance:backfill-order-totals:apply  # same script with --apply
 - Ids are stable (`uuidv7From("seed:<ownerId>:<key>")`, `#core/ids`): a re-run answers `applied` for rows it
   already wrote and changes nothing; a row the owner edited or deleted since answers `STALE_VERSION` and stays.
 - Also ensures the owner's `UserSettings` row (defaults of the sheet's "Ayarlar" targets). Data:
-  `scripts/seed/workout-program.ts`, transcribed from `docs/reference/Haftalik_Planlayici.xlsx`.
+  `scripts/seed/workout-program.ts`, transcribed from `docs/reference/Haftalik_Planlayici.xlsx`; the seven default
+  `expense_category` rows (Yemek, Ulaşım, Şirket, Ders, Spor, Kişisel, Diğer; owner 2026-12-17) are in `domain.ts`.
 - Every run takes counter values, so a re-run leaves cursor gaps: harmless.
 
 ## Admin script-runner registry

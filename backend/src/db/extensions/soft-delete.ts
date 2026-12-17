@@ -5,7 +5,7 @@ import { Prisma } from "#generated/prisma/client.js";
  *  `deletedAt` column on it would suggest otherwise. The model name, not the table name. */
 export const SOFT_DELETE_MODELS: ReadonlySet<string> = new Set<string>([
   "Week", "TimeBlock", "DailyCheckIn", "WeeklyGoal", "Task", "Project", "CourseDeadline", "CourseTopic",
-  "Exercise", "ProgramItem", "WorkoutSet", "Meal", "BodyMeasurement", "Note",   // every syncable entity
+  "Exercise", "ProgramItem", "WorkoutSet", "Meal", "BodyMeasurement", "Note", "ExpenseCategory", "Expense",   // every syncable entity
 ]);
 
 const READ_OPS = new Set(["findMany", "findFirst", "findFirstOrThrow", "findUnique", "findUniqueOrThrow", "count", "aggregate", "groupBy"]);

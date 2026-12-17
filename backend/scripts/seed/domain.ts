@@ -1,4 +1,4 @@
-// npm run seed — the owner's exercise catalog and A/B/C program (operations/scripts.md §Seed). Idempotent: rows
+// npm run seed — the owner's exercise catalog, A/B/C program and default expense categories (operations/scripts.md §Seed). Idempotent: rows
 // carry stable ids and go through the sync push path, so a re-run changes nothing and an owner's later edit or
 // delete of a seeded row is kept (it answers STALE_VERSION and stays as the owner left it).
 import "#core/validation/zod-locale.js";
@@ -18,6 +18,9 @@ import { EXERCISE_CATALOG, PROGRAM } from "./workout-program.js";
 class SeedModule {}
 
 const SEED_EPOCH_MS = Date.UTC(2026, 11, 12);   // the timestamp part of every seeded id
+// The default spending categories (owner, 2026-12-17); the app adds more. The key is the stable part of the id.
+const EXPENSE_CATEGORIES = [["food", "Yemek"], ["transport", "Ulaşım"], ["company", "Şirket"], ["course", "Ders"],
+  ["gym", "Spor"], ["personal", "Kişisel"], ["other", "Diğer"]] as const;
 
 const app = await NestFactory.createApplicationContext(SeedModule, { logger: false });
 try {
@@ -32,6 +35,8 @@ try {
     ...PROGRAM.map((row, i) => ({ entity: "program_item" as const, op: "upsert" as const, id: id(`program:${row.day}:${row.exercise}`),
       data: { day: row.day, position: i, exerciseId: id(`exercise:${row.exercise}`), sets: row.sets, repMin: row.repMin,
         repMax: row.repMax, restSec: row.restSec, note: row.note ?? null } })),
+    ...EXPENSE_CATEGORIES.map(([key, name], position) => ({ entity: "expense_category" as const, op: "upsert" as const,
+      id: id(`expense_category:${key}`), data: { name, position } })),
   ];
   const tally: Record<string, number> = {};
   for (let i = 0; i < mutations.length; i += PUSH_BATCH_MAX) {

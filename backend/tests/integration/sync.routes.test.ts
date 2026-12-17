@@ -179,6 +179,48 @@ describe("pull and push", () => {
   });
 });
 
+describe("expenses (money on the wire)", () => {
+  const category = (id: string, name = "Yemek") => ({ entity: "expense_category", op: "upsert", id, data: { name } });
+  const expense = (id: string, categoryId: string, data: Record<string, unknown> = {}) =>
+    ({ entity: "expense", op: "upsert", id, data: { date: "2026-12-17", amount: "1250.5", categoryId, ...data } });
+
+  it("amount travels as a decimal string at scale 2; currency defaults to TRY; a re-sent create converges", async () => {
+    const before = (await pullAll()).cursor;
+    const categoryId = uuidv7(), expenseId = uuidv7();
+    const out = await results([category(categoryId), expense(expenseId, categoryId, { note: "Öğle" })]);
+    expect(out.map((r) => r.status)).toEqual(["applied", "applied"]);
+    expect(out[0]!.record).toMatchObject({ name: "Yemek", position: 0 });
+    expect(out[1]!.record).toMatchObject({ amount: "1250.50", currency: "TRY", categoryId, date: "2026-12-17", note: "Öğle" });
+
+    const again = await results([expense(expenseId, categoryId, { amount: "01250.50", note: "Öğle" })]);
+    expect(again[0]).toMatchObject({ status: "applied", version: 1 });
+    const usd = await results([{ entity: "expense", op: "upsert", id: expenseId, baseVersion: 1, data: { amount: "9999999999.99", currency: "USD" } }]);
+    expect(usd[0]!.record).toMatchObject({ version: 2, amount: "9999999999.99", currency: "USD" });
+
+    const { changes } = await pullAll(before);
+    expect(changes.map((c) => c.entity)).toEqual(["expense_category", "expense"]);   // parents first, one row each
+    expect(changes[1]!.record.amount).toBe("9999999999.99");
+  });
+
+  it("refuses a number, zero, a third fraction digit, an unknown currency and a missing category", async () => {
+    const categoryId = uuidv7();
+    await results([category(categoryId, "Ulaşım")]);
+    const out = await results([
+      expense(uuidv7(), categoryId, { amount: 12.5 }),
+      expense(uuidv7(), categoryId, { amount: "0.00" }),
+      expense(uuidv7(), categoryId, { amount: "1.234", currency: "TL" }),
+      expense(uuidv7(), uuidv7()),
+      category(uuidv7(), ""),
+    ]);
+    expect(out.map((r) => r.code)).toEqual(Array(5).fill("VALIDATION_ERROR"));
+    expect(Object.keys(out[0]!.errors.fieldErrors)).toEqual(["data.amount"]);
+    expect(out[1]!.errors.fieldErrors["data.amount"]).toEqual(["Tutar sıfırdan büyük olmalı."]);
+    expect(Object.keys(out[2]!.errors.fieldErrors).sort()).toEqual(["data.amount", "data.currency"]);
+    expect(out[3]!.errors.fieldErrors["data.categoryId"]).toEqual(["Bağlı kayıt bulunamadı."]);
+    expect(out[4]!.errors.fieldErrors["data.name"]).toBeDefined();
+  });
+});
+
 describe("ownership", () => {
   it("another user's ids are invisible: pull, upsert, delete and references", async () => {
     const SECOND_H: Headers = { authorization: secondBearer };
