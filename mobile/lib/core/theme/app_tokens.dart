@@ -274,11 +274,10 @@ class AppTokens extends ThemeExtension<AppTokens> {
   double get areaBadgeRadius => 14;
   double get areaBadgeLarge => 56;
 
-  /// The brand mark: beside Bugün's greeting and above the sign-in form;
-  /// its corner as a share of its side (close to the iOS icon curve).
+  /// The brand mark's square: beside Bugün's greeting and above the
+  /// sign-in form.
   double get logoSmall => 44;
   double get logoLarge => 96;
-  double get logoCornerRatio => 0.225;
 
   /// The small progress ring on an area tile and its stroke.
   double get areaRing => 30;

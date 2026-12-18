@@ -138,7 +138,7 @@ The system follows the iPhone's light/dark setting. Dark keeps the same structur
 - Grey small labels above bold tabular values.
 - Floating white pill tab bar, icons only.
 - iPhone only; Dynamic Type and Reduce Motion respected.
-- Brand mark: geometric coral "P" on a black rounded tile (app icon, Bugün header, sign-in).
+- Brand mark: geometric coral "P", no background in the app (Bugün header, sign-in); the app icon sets it on the warm ground.
 
 ## Colors
 
