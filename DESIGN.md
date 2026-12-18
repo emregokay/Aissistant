@@ -127,7 +127,7 @@ components:
 
 **Creative North Star: "The Pastel Daybook"**
 
-A calm dashboard of one person's day. A warm off-white ground carries three large soft colour blobs (peach, rose, pale blue); every card is translucent white glass floating over them, with a wide soft shadow. Colour is not decoration: it codes the five life areas, each with its own pastel. Everything else is ink on glass. The owner pinned this look with a reference image (soft pastel finance app, 2026-12-17) after rejecting a heavy, stamped earlier look.
+A calm dashboard of one person's day. A warm off-white ground (near-black in dark) carries one vermilion glow from the top-right corner, orange fading into the ground; every card is translucent white glass floating over them, with a wide soft shadow. Colour is not decoration: it codes the five life areas, each with its own pastel. Everything else is ink on glass. The owner pinned this look with a reference image (soft pastel finance app, 2026-12-17) after rejecting a heavy, stamped earlier look.
 
 The system follows the iPhone's light/dark setting. Dark keeps the same structure: near-black ground, dimmed blobs, graphite glass, pastels lifted to lighter tones. Type is the platform's San Francisco face only (nothing bundled); numbers are bold with tabular figures. The tab bar and the life areas use the app's own glyph set (drawn in code on a 24 grid): a line style for idle tabs and a duotone style (soft base under a solid key shape, with real cut-outs) for selected tabs and area icons. Small utility icons (chevrons, plus, check, alert) are Lucide.
 
@@ -160,7 +160,7 @@ A warm neutral ground and ink text, with five pastels that each mean one life ar
 - **Muted** (#5C5C61 light, #9C9CA3 dark): secondary text and idle tab icons.
 - **Hero Graphite** (#26262B to #141417 diagonal; dark #34343B to #232328): the dark Sıradaki card; muted text on it #ABABB2.
 - **Error** (#BF3A32 light, #FF8F87 dark): failures and overdue emphasis only.
-- **Blobs**: peach #FFC8B2, rose #F7C2D0, blue #C9DCF7 at 60-70% alpha in light; the same hues at 15-20% in dark.
+- **Glow** (2026-12-18, replaced the blobs): Altek vermilion #FF4B32 (altekcs.com) radiating from the top-right corner and fading into the ground: orange to black in dark (95% at the corner), a peach wash on off-white in light (50%).
 
 ### Named Rules
 **The Area Pastel Rule.** A pastel appears only to name its life area (area badge, progress ring and bar, check circle, dot). Never use one as a generic accent, and never mix areas in one stack.

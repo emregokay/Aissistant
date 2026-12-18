@@ -5,71 +5,55 @@ import 'package:planlayici/core/theme/theme_context.dart';
 import 'package:planlayici/core/utils/life_area.dart';
 import 'package:planlayici/core/widgets/app_glyph.dart';
 
-/// The ground of every screen: warm off-white (graphite in dark) with three
-/// soft colour blobs painted behind the content. Painted, never blurred.
+/// The ground of every screen: Altek vermilion glowing from the top right
+/// corner and fading into the ground (near-black in dark, off-white in
+/// light). The greeting at the top left stays on the faded part, so muted
+/// text keeps its contrast. Painted, never blurred.
 class AppBackdrop extends StatelessWidget {
   const AppBackdrop({required this.child, super.key});
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.tokens.chrome;
     return CustomPaint(
-      painter: _BlobPainter(
+      painter: _GlowPainter(
         ground: context.style.surface1,
-        peach: c.blobPeach,
-        rose: c.blobRose,
-        blue: c.blobBlue,
+        glow: context.tokens.chrome.glow,
       ),
       child: RepaintBoundary(child: child),
     );
   }
 }
 
-class _BlobPainter extends CustomPainter {
-  _BlobPainter({
-    required this.ground,
-    required this.peach,
-    required this.rose,
-    required this.blue,
-  });
+class _GlowPainter extends CustomPainter {
+  _GlowPainter({required this.ground, required this.glow});
   final Color ground;
-  final Color peach;
-  final Color rose;
-  final Color blue;
+  final Color glow;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = ground);
+    final area = Offset.zero & size;
+    canvas.drawRect(area, Paint()..color = ground);
     final w = size.width;
-    void blob(Offset c, double r, Color color) {
-      final rect = Rect.fromCircle(center: c, radius: r);
-      canvas.drawCircle(
-        c,
-        r,
-        Paint()
-          ..shader = RadialGradient(
-            colors: [
-              color,
-              color.withValues(alpha: color.a * 0.45),
-              color.withValues(alpha: 0),
-            ],
-            stops: const [0, 0.5, 1],
-          ).createShader(rect),
-      );
-    }
-
-    blob(Offset(w * 0.05, w * 0.02), w * 0.9, peach);
-    blob(Offset(w * 0.98, w * 0.3), w * 0.75, rose);
-    blob(Offset(w * 0.9, w * 1.15), w * 0.85, blue);
+    final center = Offset(w * 1.05, -w * 0.05);
+    final glowRect = Rect.fromCircle(center: center, radius: w * 1.45);
+    canvas.drawRect(
+      area,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            glow,
+            glow.withValues(alpha: glow.a * 0.45),
+            glow.withValues(alpha: glow.a * 0.12),
+            glow.withValues(alpha: 0),
+          ],
+          stops: const [0, 0.35, 0.7, 1],
+        ).createShader(glowRect),
+    );
   }
 
   @override
-  bool shouldRepaint(_BlobPainter o) =>
-      o.ground != ground ||
-      o.peach != peach ||
-      o.rose != rose ||
-      o.blue != blue;
+  bool shouldRepaint(_GlowPainter o) => o.ground != ground || o.glow != glow;
 }
 
 /// A glass card: translucent white (graphite in dark), large radius, a light

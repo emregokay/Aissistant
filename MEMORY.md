@@ -142,6 +142,10 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   dev builds (dev key set) sign in through the key on the button, fields unread
   (`devSignInAvailable` / `signInWithDevKey`); prod keeps the real `/auth/login`. Checked in the
   simulator after a sign-out (data synced back).
+- Backdrop glow 2026-12-18 (owner: orange-to-black gradient from the altekcs.com orange): the three
+  pastel blobs are gone; `AppBackdrop` paints one radial glow of Altek vermilion #FF4B32 from the
+  top-right corner into the ground (`chrome.glow`, dark 95% / light 50%). Checked in the simulator
+  (dark); light not looked at yet.
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Pastel world →
   read models if needed → deploy (after D2).
 

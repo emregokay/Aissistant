@@ -128,14 +128,12 @@ final class AreaColors {
   };
 }
 
-/// The glass world's fixed colours: the backdrop blobs, the dark hero card
+/// The glass world's fixed colours: the backdrop glow, the dark hero card
 /// and the floating tab bar.
 @immutable
 final class ChromeColors {
   const ChromeColors({
-    required this.blobPeach,
-    required this.blobRose,
-    required this.blobBlue,
+    required this.glow,
     required this.cardEdge,
     required this.heroTop,
     required this.heroBottom,
@@ -152,9 +150,7 @@ final class ChromeColors {
   });
 
   static const light = ChromeColors(
-    blobPeach: Color(0xB3FFC8B2),
-    blobRose: Color(0x99F7C2D0),
-    blobBlue: Color(0xA6C9DCF7),
+    glow: Color(0x80FF4B32),
     cardEdge: Color(0xB3FFFFFF),
     heroTop: Color(0xFF26262B),
     heroBottom: Color(0xFF141417),
@@ -171,9 +167,7 @@ final class ChromeColors {
   );
 
   static const dark = ChromeColors(
-    blobPeach: Color(0x33FF9E80),
-    blobRose: Color(0x26F08AA8),
-    blobBlue: Color(0x2E7FA8F0),
+    glow: Color(0xF2FF4B32),
     cardEdge: Color(0x14FFFFFF),
     heroTop: Color(0xFF34343B),
     heroBottom: Color(0xFF232328),
@@ -189,9 +183,9 @@ final class ChromeColors {
     chartTrack: Color(0x1FFFFFFF),
   );
 
-  final Color blobPeach;
-  final Color blobRose;
-  final Color blobBlue;
+  /// Altek vermilion (#FF4B32, altekcs.com) glowing from the top right
+  /// corner and fading into the ground: orange to black in dark.
+  final Color glow;
 
   /// The light hairline that gives a glass card its edge.
   final Color cardEdge;

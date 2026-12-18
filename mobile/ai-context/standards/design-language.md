@@ -31,8 +31,10 @@ is the root `DESIGN.md` (+ `.impeccable/design.json`); this file is the code-sid
 | Secondary text | `#5C5C61` (≥ 4.5:1 on the blob-tinted ground) | `#9C9CA3` |
 | Error / overdue | `#BF3A32` | `#FF8F87` |
 
-Blobs (`AppTokens.chrome.blobPeach/Rose/Blue`) are radial gradients painted by `AppBackdrop` (top-left peach,
-right rose, bottom-right blue); never `BackdropFilter`. The dark Sıradaki card is a `heroTop → heroBottom`
+The backdrop (owner, 2026-12-18; replaced the three blobs) is one radial glow painted by `AppBackdrop`:
+Altek vermilion `#FF4B32` (altekcs.com) from the top-right corner fading into the ground, orange to black in
+dark (`AppTokens.chrome.glow`, 95% dark / 50% light). The greeting at the top left stays on the faded part so
+muted text keeps ≥ 4.5:1. Never `BackdropFilter`. The dark Sıradaki card is a `heroTop → heroBottom`
 gradient with `onHero` / `onHeroMuted` text and `heroChip` pills.
 
 Area colours live in `AppTokens.areas` (`AreaColors`, light/dark pair): `of(area)` is the strong tone (icon,
