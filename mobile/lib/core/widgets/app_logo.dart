@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:planlayici/core/theme/app_assets.dart';
 import 'package:planlayici/core/theme/theme_context.dart';
 
-/// The brand mark as an app-icon tile: the logo's own off-white square with
+/// The brand mark as an app-icon tile: the logo's own square with
 /// rounded corners and the card shadow, so it reads the same on the light
 /// and the dark ground. [large] heads the sign-in screen. Decorative unless
 /// a [semanticLabel] is given.

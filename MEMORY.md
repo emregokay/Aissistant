@@ -131,8 +131,8 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
 - Demo blocks 2026-12-18 (owner wanted to see Sıradaki filled): two time_blocks for 2026-12-18 pushed
   through `/sync/push` with the dev key (09:00–10:30 iş "Yatırımcı sunumu provası" in Tohum turu,
   14:00–15:30 ders "Ödev 2 kaynakçası"); local dev data only; owner chose to keep them.
-- Brand mark done 2026-12-18 (owner sent the logo: ink serif "P" + peach dot on off-white): app icon
-  iOS + Android from the 512 px source (sips), `assets/images/brand/logo.png` 1/2/3×, `AppAssets`,
+- Brand mark done 2026-12-18 (first logo ink serif "P" + peach dot; same day the owner swapped in a
+  geometric coral "P" on black, 1024 px, current): app icon iOS + Android from the source (sips), `assets/images/brand/logo.png` 1/2/3×, `AppAssets`,
   core `AppLogo` (rounded tile, card shadow) beside Bugün's greeting and heading a redesigned
   sign-in screen (centred logo, form card). Checked in the simulator (home icon, Bugün, sign-in);
   79 tests pass. Harcamalar WIP stayed out of the commit.
