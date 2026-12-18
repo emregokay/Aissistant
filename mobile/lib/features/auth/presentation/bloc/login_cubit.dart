@@ -5,7 +5,8 @@ import 'package:planlayici/core/errors/result.dart';
 import 'package:planlayici/features/auth/presentation/bloc/login_state.dart';
 
 /// Username + password sign-in. On success the session state flips and the
-/// router guard leaves the login route.
+/// router guard leaves the login route. In a dev build (dev key configured)
+/// the form is a mock: the button signs in through the key, fields unread.
 @injectable
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this._session) : super(const LoginState());
@@ -19,6 +20,16 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<void> submit() async {
     if (state.submitting) return;
+    if (_session.devSignInAvailable) {
+      // Dev build: a mock form, the button lets the owner straight in.
+      emit(
+        state.copyWith(submitting: true, failure: null, fieldErrors: const {}),
+      );
+      await _session.signInWithDevKey();
+      if (isClosed) return;
+      emit(state.copyWith(submitting: false));
+      return;
+    }
     final errors = {
       if (state.username.trim().isEmpty) 'username': 'required',
       if (state.password.isEmpty) 'password': 'required',

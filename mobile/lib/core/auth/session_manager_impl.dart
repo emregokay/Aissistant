@@ -85,6 +85,15 @@ class SessionManagerImpl implements SessionManager {
   }
 
   @override
+  bool get devSignInAvailable => _dev.apiKey != null;
+
+  @override
+  Future<void> signInWithDevKey() async {
+    if (!devSignInAvailable || _state.value is Authenticated) return;
+    _set(const Authenticated(AuthMethod.devApiKey));
+  }
+
+  @override
   Future<void> logout() async {
     await _sync.stop();
     _api.cancelAll();

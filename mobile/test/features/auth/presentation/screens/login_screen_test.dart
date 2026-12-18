@@ -44,6 +44,19 @@ void main() {
       expect(session.state.value, isA<Authenticated>());
     });
 
+    testWidgets('dev build: the button signs in with empty fields', (
+      tester,
+    ) async {
+      session.devKey = true;
+      await pump(tester);
+      await tester.tap(find.widgetWithText(FilledButton, 'Giriş yap'));
+      await tester.pump();
+      expect(find.text('Bu alan zorunlu.'), findsNothing);
+      expect(session.attempts, isEmpty);
+      expect(session.devSignIns, 1);
+      expect(session.state.value, isA<Authenticated>());
+    });
+
     testWidgets('wrong credentials show the server message', (tester) async {
       session.answer = const UnauthorizedFailure(code: 'INVALID_CREDENTIALS');
       await pump(tester);

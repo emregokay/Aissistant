@@ -15,6 +15,13 @@ abstract interface class SessionManager {
     required String password,
   });
 
+  /// Dev builds only (a dev API key is configured): the sign-in screen is a
+  /// mock and its button signs in as the owner through the key.
+  bool get devSignInAvailable;
+
+  /// Signs in through the dev key, no credentials; a no-op without one.
+  Future<void> signInWithDevKey();
+
   /// Sign out this device: stop sync, best-effort `DELETE /sessions`, wipe.
   Future<void> logout();
 }

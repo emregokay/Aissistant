@@ -135,8 +135,11 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   iOS + Android from the 512 px source (sips), `assets/images/brand/logo.png` 1/2/3×, `AppAssets`,
   core `AppLogo` (rounded tile, card shadow) beside Bugün's greeting and heading a redesigned
   sign-in screen (centred logo, form card). Checked in the simulator (home icon, Bugün, sign-in);
-  79 tests pass. The simulator was left signed out on the sign-in screen (data is on the server;
-  hot restart signs back in with the dev key). Harcamalar WIP stayed out of the commit.
+  79 tests pass. Harcamalar WIP stayed out of the commit.
+- Mock sign-in 2026-12-18 (owner: the sign-in UI should be a mock, "Giriş yap" must just let me in):
+  dev builds (dev key set) sign in through the key on the button, fields unread
+  (`devSignInAvailable` / `signInWithDevKey`); prod keeps the real `/auth/login`. Checked in the
+  simulator after a sign-out (data synced back).
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Pastel world →
   read models if needed → deploy (after D2).
 

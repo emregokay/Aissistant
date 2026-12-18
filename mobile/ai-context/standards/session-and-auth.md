@@ -121,6 +121,8 @@ HARD RULE: local logout always succeeds offline; the server revoke is best-effor
 - Dev flavor only: the `X-Api-Key` header, read from `DEV_API_KEY` in the gitignored `config/dev.local.json`, signs the
   simulator in as the owner without the form (only while no password session exists). Prod builds never read that file
   or send the header (`AppEnv` throws if a prod build carries the key); the backend refuses the key in production.
+  After a sign-out the dev sign-in screen is a mock (owner, 2026-12-18): `SessionManager.devSignInAvailable` → the
+  button calls `signInWithDevKey()` and never reads the fields or calls `/auth/login`.
 
 ## Biometric unlock (local_auth 3.0.2, 2026) — not built yet: stand-in MS1 in [../MAINTENANCE_NOTES.md](../MAINTENANCE_NOTES.md)
 

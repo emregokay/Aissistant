@@ -27,6 +27,20 @@ class FakeSessionManager implements SessionManager {
     return const Ok(null);
   }
 
+  /// Set to act as a dev build; [devSignIns] counts key sign-ins.
+  bool devKey = false;
+  int devSignIns = 0;
+
+  @override
+  bool get devSignInAvailable => devKey;
+
+  @override
+  Future<void> signInWithDevKey() async {
+    if (!devKey) return;
+    devSignIns++;
+    _state.value = const Authenticated(AuthMethod.devApiKey);
+  }
+
   @override
   Future<void> logout() async => _state.value = const Unauthenticated();
 }
