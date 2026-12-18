@@ -9,6 +9,7 @@ export 'app_empty_state.dart';
 export 'app_error_view.dart';
 export 'app_glyph.dart';
 export 'app_list_tile.dart';
+export 'app_logo.dart';
 export 'app_refresh.dart';
 export 'app_scaffold.dart';
 export 'app_section.dart';

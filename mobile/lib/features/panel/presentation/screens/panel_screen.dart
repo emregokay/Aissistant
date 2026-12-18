@@ -183,8 +183,8 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-/// Greeting by the hour, then the date as the screen's title; a round
-/// "+" for a new task on the right.
+/// The brand mark, then the greeting by the hour and the date as the
+/// screen's title; a round "+" for a new task on the right.
 class _Header extends StatelessWidget {
   const _Header({required this.now, required this.onAdd});
   final DateTime now;
@@ -219,6 +219,8 @@ class _Header extends StatelessWidget {
     );
     return Row(
       children: [
+        const AppLogo(),
+        SizedBox(width: context.tokens.space.md),
         Expanded(child: title),
         SizedBox(width: context.tokens.space.md),
         AppCircleButton(

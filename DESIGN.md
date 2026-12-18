@@ -138,6 +138,7 @@ The system follows the iPhone's light/dark setting. Dark keeps the same structur
 - Grey small labels above bold tabular values.
 - Floating white pill tab bar, icons only.
 - iPhone only; Dynamic Type and Reduce Motion respected.
+- Brand mark: ink serif "P" with a peach dot on an off-white rounded tile (app icon, Bugün header, sign-in).
 
 ## Colors
 

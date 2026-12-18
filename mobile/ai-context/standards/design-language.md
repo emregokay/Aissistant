@@ -12,6 +12,10 @@ is the root `DESIGN.md` (+ `.impeccable/design.json`); this file is the code-sid
   decision, grey labels above bold numbers.
 - Feel: airy, not crowded; colour codes life areas only; the dark Sıradaki card is the one loud object.
 - Platform: iPhone only, system light/dark (`ThemeMode.system`), San Francisco (no bundled faces).
+- Brand mark (owner, 2026-12-18): an ink serif "P" holding a peach dot, on its own off-white square.
+  It is the app icon (iOS + Android, generated from one 512 px source) and `AppLogo` in the app
+  (`AppAssets.logo`, tile radius `logoCornerRatio`, card shadow): `logoSmall` beside Bugün's greeting,
+  `logoLarge` heading the sign-in screen. Always on its own tile, never cut out over the ground.
 
 ## Palette strategy
 
