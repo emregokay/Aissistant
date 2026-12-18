@@ -191,7 +191,7 @@ Depth is soft glass over colour, not borders. Cards sit on a wide, low-contrast 
 - **Card (light):** `0 1px 3px rgba(43,26,20,.05), 0 4px 12px rgba(43,26,20,.08), 0 20px 44px -6px rgba(43,26,20,.14)` (contact, lift, warm ambient; the earlier single 8% layer read as no shadow on the blobs, 2026-12-18).
 - **Card (dark):** `0 1px 3px rgba(0,0,0,.25), 0 14px 34px rgba(0,0,0,.45)`.
 - **Area badge:** `0 4px 10px` of the badge colour at 28% (35% in dark).
-- **Tab bar:** `0 10px 30px` of ink at 10% (`chrome.barShadow`).
+- **Tab bar:** `0 10px 30px` of ink at 10% (black 35% in dark, `chrome.barShadow`); the selected lens blooms vermilion (`0 0 18px`, spread -2).
 
 ### Named Rules
 **The Painted Glass Rule.** Translucency reads over painted radial blobs only. Never apply BackdropFilter blur.
@@ -221,7 +221,7 @@ Under Sıradaki on Bugün, each goal in its own glass card; Spor and Kilo share 
 44px glass circle with 0.5px edge, ink icon; used for header actions such as new task.
 
 ### Tab Bar
-White glass pill floating above the bottom inset (bar 64px, 8px padding, 48px circular items), icons only. Visual order: Hafta, Görevler, Bugün, Spor, Daha fazla. Glyphs: Hafta calendar with a solid header and today's cell, Görevler two stacked cards with a tick, Bugün a sun with alternating rays, Spor a dumbbell, Daha fazla three tiles and a circle. Glyphs are Altek vermilion (#FF4B32), like the backdrop glow. Selected item is a filled vermilion circle whose glyph turns white duotone with a small pop (fade + scale from 0.7, 200ms), then wiggles once (damped rotation, about 14° at most, 460ms; none under reduced motion); idle glyphs are 1.7-unit vermilion line drawings. Selection triggers a light haptic; it ignores text scaling.
+Frosted glass pill floating above the bottom inset (background blur 24, white 72% / graphite 65% in dark, hairline edge; bar 64px, 8px padding, 56×48 slots), icons only. Visual order: Hafta, Görevler, Bugün, Spor, Daha fazla. Glyphs: Hafta calendar with a solid header and today's cell, Görevler two stacked cards with a tick, Bugün a sun with alternating rays, Spor a dumbbell, Daha fazla three tiles and a circle. Idle glyphs are 1.7-unit line drawings in a quiet grey. The selected item sits in a stadium lens of faint Altek vermilion (#FF4B32 at 10%, 16% in dark) with a soft vermilion bloom; the lens slides to a newly selected tab, leading edge first, so it stretches and settles (420ms). The selected glyph turns vermilion duotone with a small pop (fade + scale from 0.7, 200ms), then wiggles once (damped rotation, about 14° at most, 460ms). A pressed glyph sinks to 86%. No slide or wiggle under reduced motion. (2026-12-19: owner found solid orange icons and circle too loud.) Selection triggers a light haptic; it ignores text scaling.
 
 ### Buttons
 Filled buttons are ink pills (50px minimum height); snackbars invert (ink on light, chalk on dark).

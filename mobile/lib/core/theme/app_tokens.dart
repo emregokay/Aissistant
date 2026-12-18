@@ -146,6 +146,7 @@ final class ChromeColors {
     required this.selected,
     required this.onSelected,
     required this.idle,
+    required this.selectedGlow,
     required this.barShadow,
     required this.chartTrack,
   });
@@ -159,11 +160,12 @@ final class ChromeColors {
     onHero: Color(0xFFFFFFFF),
     onHeroMuted: Color(0xFFABABB2),
     heroChip: Color(0x1FFFFFFF),
-    bar: Color(0xF2FFFFFF),
-    barEdge: Color(0xB3FFFFFF),
-    selected: Color(0xFFFF4B32),
-    onSelected: Color(0xFFFFFFFF),
-    idle: Color(0xFFFF4B32),
+    bar: Color(0xB8FFFFFF),
+    barEdge: Color(0xCCFFFFFF),
+    selected: Color(0x1AFF4B32),
+    onSelected: Color(0xFFFF4B32),
+    idle: Color(0xFF7C7C82),
+    selectedGlow: Color(0x2EFF4B32),
     barShadow: Color(0x1A17171A),
     chartTrack: Color(0x1417171A),
   );
@@ -177,12 +179,13 @@ final class ChromeColors {
     onHero: Color(0xFFFFFFFF),
     onHeroMuted: Color(0xFFB4B4BB),
     heroChip: Color(0x1FFFFFFF),
-    bar: Color(0xF2212126),
-    barEdge: Color(0x1AFFFFFF),
-    selected: Color(0xFFFF4B32),
-    onSelected: Color(0xFFFFFFFF),
-    idle: Color(0xFFFF4B32),
-    barShadow: Color(0x1AF5F4F2),
+    bar: Color(0xA618181C),
+    barEdge: Color(0x1FFFFFFF),
+    selected: Color(0x29FF4B32),
+    onSelected: Color(0xFFFF5A42),
+    idle: Color(0xFF8E8E95),
+    selectedGlow: Color(0x59FF4B32),
+    barShadow: Color(0x59000000),
     chartTrack: Color(0x1FFFFFFF),
   );
 
@@ -201,12 +204,14 @@ final class ChromeColors {
   final Color bar;
   final Color barEdge;
 
-  /// Tab bar: the selected destination's filled circle and the idle glyphs
-  /// in Altek vermilion (#FF4B32), like the backdrop glow; the selected
-  /// glyph is white on its circle.
+  /// Tab bar: the frosted pill's fill and edge are [bar] and [barEdge]; the
+  /// selected destination sits in a sliding lens of faint Altek vermilion
+  /// ([selected]) with a soft bloom ([selectedGlow]), its glyph vermilion
+  /// ([onSelected]); idle glyphs are a quiet grey ([idle]).
   final Color selected;
   final Color onSelected;
   final Color idle;
+  final Color selectedGlow;
 
   /// The tab bar pill's soft drop shadow.
   final Color barShadow;
@@ -312,9 +317,17 @@ class AppTokens extends ThemeExtension<AppTokens> {
   double get columnChartHeight => 88;
   double get lineChartHeight => 64;
 
-  /// Floating tab bar: pill height and one destination's circle.
+  /// Floating tab bar: pill height, a destination's height and width (the
+  /// lens slides slot to slot), and the frosted glass blur.
   double get tabBarHeight => 64;
   double get tabItem => 48;
+  double get tabSlot => 56;
+  double get tabBarBlur => 24;
+
+  /// The selected lens's bloom: vermilion light, blurred, never offset.
+  List<BoxShadow> get tabLensGlow => [
+    BoxShadow(color: chrome.selectedGlow, blurRadius: 18, spreadRadius: -2),
+  ];
 
   List<BoxShadow> get tabBarShadow => [
     BoxShadow(
