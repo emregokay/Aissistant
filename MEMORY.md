@@ -31,7 +31,7 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   from error red, beslenme green, kişisel lavender). System light/dark, iPhone only, SF font (owner
   declined bundling Archivo). Icons (2026-12-17, owner asked for self-made modern icons): own glyph
   set `AppGlyph` drawn in code (line idle, duotone selected/areas); Lucide only for small utility
-  icons. Tab bar: white pill, icons only, selected in an ink circle; the orange raised Bugün button is gone (owner chose "like the image"); order Hafta ·
+  icons. Tab bar: white pill, icons only, vermilion glyphs, selected in a vermilion circle with a wiggle (2026-12-19); the orange raised Bugün button is gone (owner chose "like the image"); order Hafta ·
   Görevler · Bugün · Spor · Daha fazla. Areas stay grouped, never mixed (owner, 2026-12-16).
   Source: root `DESIGN.md` + `.impeccable/design.json`; product truth `PRODUCT.md`; code recipe
   `mobile/ai-context/standards/design-language.md`.
@@ -146,6 +146,9 @@ tags #iş #ders #spor #kişisel #dinlenme, "ok" = done as planned), tasks, proje
   pastel blobs are gone; `AppBackdrop` paints one radial glow of Altek vermilion #FF4B32 from the
   top-right corner into the ground (`chrome.glow`, dark 95% / light 50%). Checked in the simulator
   (dark); light not looked at yet.
+- Tab bar vermilion 2026-12-19 (owner): glyphs + selected circle #FF4B32 (white glyph on it), selected
+  glyph wiggles once (`AppMotion.shake`, not under reduced motion); `chrome.barShadow` keeps the pill
+  shadow neutral. Checked in the simulator (light); new `test/core/widgets/app_tab_bar_test.dart`.
 - Next: remaining screens (Hafta, Spor/Antrenman Kartı, Ders, Beslenme, Notlar) in the Pastel world →
   read models if needed → deploy (after D2).
 

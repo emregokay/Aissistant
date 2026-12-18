@@ -16,8 +16,9 @@ class AppTab {
 }
 
 /// The floating tab bar: a white glass pill (graphite in dark), the app's
-/// own glyphs only; the selected destination sits in a filled ink circle
-/// and its glyph turns duotone with a small pop.
+/// own glyphs only, in Altek vermilion; the selected destination sits in a
+/// filled vermilion circle, its glyph turns white duotone with a small pop
+/// and wiggles briefly (not under reduced motion).
 class AppTabBar extends StatelessWidget {
   const AppTabBar({
     required this.tabs,
@@ -79,23 +80,67 @@ class AppTabBar extends StatelessWidget {
   }
 }
 
-class _Item extends StatelessWidget {
+class _Item extends StatefulWidget {
   const _Item({required this.tab, required this.selected, required this.onTap});
   final AppTab tab;
   final bool selected;
   final VoidCallback onTap;
 
   @override
+  State<_Item> createState() => _ItemState();
+}
+
+class _ItemState extends State<_Item> with SingleTickerProviderStateMixin {
+  late final AnimationController _shake = AnimationController(
+    vsync: this,
+    duration: AppMotion.shake,
+  );
+
+  /// A damped wiggle in turns: left, right, smaller each swing, rest.
+  late final Animation<double> _turns = TweenSequence<double>([
+    for (final (a, b) in const [
+      (0.0, -0.04),
+      (-0.04, 0.035),
+      (0.035, -0.022),
+      (-0.022, 0.01),
+      (0.01, 0.0),
+    ])
+      TweenSequenceItem(
+        tween: Tween(
+          begin: a,
+          end: b,
+        ).chain(CurveTween(curve: Curves.easeInOut)),
+        weight: 1,
+      ),
+  ]).animate(_shake);
+
+  @override
+  void didUpdateWidget(_Item old) {
+    super.didUpdateWidget(old);
+    if (widget.selected && !old.selected) {
+      if (MediaQuery.disableAnimationsOf(context)) return;
+      _shake.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _shake.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final chrome = tokens.chrome;
+    final selected = widget.selected;
     return Semantics(
       button: true,
       selected: selected,
-      label: tab.label,
+      label: widget.tab.label,
       excludeSemantics: true,
       child: InkResponse(
-        onTap: onTap,
+        onTap: widget.onTap,
         customBorder: const CircleBorder(),
         radius: tokens.tabItem / 2,
         child: AnimatedContainer(
@@ -114,20 +159,23 @@ class _Item extends StatelessWidget {
               size: tokens.iconMd,
               color: selected ? chrome.onSelected : chrome.idle,
             ),
-            child: AnimatedSwitcher(
-              duration: AppMotion.of(context, AppMotion.dim),
-              switchInCurve: AppMotion.easeOut,
-              transitionBuilder: (child, t) => FadeTransition(
-                opacity: t,
-                child: ScaleTransition(
-                  scale: Tween<double>(begin: 0.7, end: 1).animate(t),
-                  child: child,
+            child: RotationTransition(
+              turns: _turns,
+              child: AnimatedSwitcher(
+                duration: AppMotion.of(context, AppMotion.dim),
+                switchInCurve: AppMotion.easeOut,
+                transitionBuilder: (child, t) => FadeTransition(
+                  opacity: t,
+                  child: ScaleTransition(
+                    scale: Tween<double>(begin: 0.7, end: 1).animate(t),
+                    child: child,
+                  ),
                 ),
-              ),
-              child: AppGlyphIcon(
-                tab.glyph,
-                key: ValueKey(selected),
-                duotone: selected,
+                child: AppGlyphIcon(
+                  widget.tab.glyph,
+                  key: ValueKey(selected),
+                  duotone: selected,
+                ),
               ),
             ),
           ),

@@ -17,6 +17,9 @@ abstract final class AppMotion {
   /// Siblings dimming while a stack is open.
   static const dim = Duration(milliseconds: 200);
 
+  /// A tab glyph's small wiggle as its destination becomes selected.
+  static const shake = Duration(milliseconds: 460);
+
   static const Curve easeOut = Curves.easeOutCubic;
 
   /// [d], or zero when the user asked for reduced motion.

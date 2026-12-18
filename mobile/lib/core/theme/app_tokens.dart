@@ -146,6 +146,7 @@ final class ChromeColors {
     required this.selected,
     required this.onSelected,
     required this.idle,
+    required this.barShadow,
     required this.chartTrack,
   });
 
@@ -160,9 +161,10 @@ final class ChromeColors {
     heroChip: Color(0x1FFFFFFF),
     bar: Color(0xF2FFFFFF),
     barEdge: Color(0xB3FFFFFF),
-    selected: Color(0xFF17171A),
+    selected: Color(0xFFFF4B32),
     onSelected: Color(0xFFFFFFFF),
-    idle: Color(0xFF5C5C61),
+    idle: Color(0xFFFF4B32),
+    barShadow: Color(0x1A17171A),
     chartTrack: Color(0x1417171A),
   );
 
@@ -177,9 +179,10 @@ final class ChromeColors {
     heroChip: Color(0x1FFFFFFF),
     bar: Color(0xF2212126),
     barEdge: Color(0x1AFFFFFF),
-    selected: Color(0xFFF5F4F2),
-    onSelected: Color(0xFF17171A),
-    idle: Color(0xFF9C9CA3),
+    selected: Color(0xFFFF4B32),
+    onSelected: Color(0xFFFFFFFF),
+    idle: Color(0xFFFF4B32),
+    barShadow: Color(0x1AF5F4F2),
     chartTrack: Color(0x1FFFFFFF),
   );
 
@@ -197,9 +200,16 @@ final class ChromeColors {
   final Color heroChip;
   final Color bar;
   final Color barEdge;
+
+  /// Tab bar: the selected destination's filled circle and the idle glyphs
+  /// in Altek vermilion (#FF4B32), like the backdrop glow; the selected
+  /// glyph is white on its circle.
   final Color selected;
   final Color onSelected;
   final Color idle;
+
+  /// The tab bar pill's soft drop shadow.
+  final Color barShadow;
 
   /// The unfilled part of a chart that is not an area's (the week plan).
   final Color chartTrack;
@@ -308,7 +318,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   List<BoxShadow> get tabBarShadow => [
     BoxShadow(
-      color: chrome.selected.withValues(alpha: 0.10),
+      color: chrome.barShadow,
       blurRadius: 30,
       offset: const Offset(0, 10),
     ),
